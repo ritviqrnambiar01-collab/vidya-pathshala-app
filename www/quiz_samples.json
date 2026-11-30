@@ -1,0 +1,442 @@
+[
+  [
+    1,
+    "How many sides does a triangle have?",
+    [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "Triangles: the original three-pointer."
+  ],
+  [
+    1,
+    "Which animal says “moo”?",
+    [
+      "Cow",
+      "Cat",
+      "Dog",
+      "Duck"
+    ],
+    "Cows never need a microphone."
+  ],
+  [
+    1,
+    "5 + 3 = ?",
+    [
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    "Eight is just a snowman made of numbers."
+  ],
+  [
+    1,
+    "Which of these is a fruit?",
+    [
+      "Mango",
+      "Chair",
+      "Pencil",
+      "Shoe"
+    ],
+    "Please do not bite the chair."
+  ],
+  [
+    2,
+    "10 − 4 = ?",
+    [
+      "6",
+      "14",
+      "5",
+      "7"
+    ],
+    "Subtraction is just addition walking backwards."
+  ],
+  [
+    2,
+    "Which letter is a vowel?",
+    [
+      "E",
+      "B",
+      "K",
+      "T"
+    ],
+    "The vowels are A, E, I, O, U. Five friends, many words."
+  ],
+  [
+    2,
+    "How many days are in a week?",
+    [
+      "7",
+      "5",
+      "6",
+      "8"
+    ],
+    "Seven days, and only one of them is Sunday."
+  ],
+  [
+    2,
+    "What do plants need to grow?",
+    [
+      "Water and sunlight",
+      "Ice cream",
+      "Video games",
+      "Only shade"
+    ],
+    "Plants are on a very healthy diet."
+  ],
+  [
+    3,
+    "6 × 4 = ?",
+    [
+      "24",
+      "10",
+      "20",
+      "28"
+    ],
+    "Learn the tables once and they pay you back forever."
+  ],
+  [
+    3,
+    "What is the plural of “child”?",
+    [
+      "Children",
+      "Childs",
+      "Childes",
+      "Childrens"
+    ],
+    "English is strange. Children are not."
+  ],
+  [
+    3,
+    "Which is the biggest animal on land?",
+    [
+      "Elephant",
+      "Lion",
+      "Horse",
+      "Giraffe"
+    ],
+    "Elephants never forget, so do not tease them."
+  ],
+  [
+    3,
+    "1 metre = ? centimetres",
+    [
+      "100",
+      "10",
+      "1000",
+      "50"
+    ],
+    "A metre has 100 cm. Centi means hundred."
+  ],
+  [
+    4,
+    "Perimeter of a square with side 5 cm?",
+    [
+      "20 cm",
+      "25 cm",
+      "10 cm",
+      "15 cm"
+    ],
+    "Perimeter: walk around the edge. 4 × 5 = 20."
+  ],
+  [
+    4,
+    "Which one is a herbivore?",
+    [
+      "Cow",
+      "Lion",
+      "Tiger",
+      "Wolf"
+    ],
+    "Herbivores order salad at every meal."
+  ],
+  [
+    4,
+    "7 × 8 = ?",
+    [
+      "56",
+      "54",
+      "63",
+      "48"
+    ],
+    "Trick: 5, 6, 7, 8 → 56 = 7 × 8."
+  ],
+  [
+    4,
+    "Opposite of “ancient”?",
+    [
+      "Modern",
+      "Old",
+      "Tiny",
+      "Slow"
+    ],
+    "Ancient: before Wi-Fi."
+  ],
+  [
+    5,
+    "25% of 200 = ?",
+    [
+      "50",
+      "25",
+      "75",
+      "100"
+    ],
+    "25% is a quarter. A quarter of 200 is 50."
+  ],
+  [
+    5,
+    "Which gas do plants take in for food-making?",
+    [
+      "Carbon dioxide",
+      "Oxygen",
+      "Hydrogen",
+      "Helium"
+    ],
+    "Plants breathe in what we breathe out. Great teamwork."
+  ],
+  [
+    5,
+    "What is the capital of Karnataka?",
+    [
+      "Bengaluru",
+      "Mysuru",
+      "Hubballi",
+      "Mangaluru"
+    ],
+    "Home of traffic and great filter coffee."
+  ],
+  [
+    5,
+    "HCF of 12 and 18?",
+    [
+      "6",
+      "3",
+      "36",
+      "12"
+    ],
+    "Largest number that divides both exactly: 6."
+  ],
+  [
+    6,
+    "The smallest prime number is…",
+    [
+      "2",
+      "1",
+      "0",
+      "3"
+    ],
+    "2 is the only even prime. Very exclusive."
+  ],
+  [
+    6,
+    "How many planets are in our solar system?",
+    [
+      "8",
+      "7",
+      "9",
+      "10"
+    ],
+    "Eight planets and one Moon to light the way."
+  ],
+  [
+    6,
+    "LCM of 4 and 6 is…",
+    [
+      "12",
+      "24",
+      "10",
+      "2"
+    ],
+    "Multiples of 4: 4, 8, 12. Multiples of 6: 6, 12."
+  ],
+  [
+    6,
+    "How do plants make their food?",
+    [
+      "Photosynthesis",
+      "Digestion",
+      "Evaporation",
+      "Respiration"
+    ],
+    "Sunlight + water + CO₂ → food. No restaurant needed."
+  ],
+  [
+    7,
+    "(−5) × (−3) = ?",
+    [
+      "15",
+      "−15",
+      "8",
+      "−8"
+    ],
+    "Two negatives make a positive. Like two wrongs making a groan."
+  ],
+  [
+    7,
+    "A car goes 120 km in 2 hours. Speed?",
+    [
+      "60 km/h",
+      "240 km/h",
+      "30 km/h",
+      "122 km/h"
+    ],
+    "Speed = distance ÷ time = 120 ÷ 2."
+  ],
+  [
+    7,
+    "Acid turns blue litmus paper…",
+    [
+      "Red",
+      "Green",
+      "Yellow",
+      "It stays blue"
+    ],
+    "Acids make blue litmus blush red."
+  ],
+  [
+    7,
+    "Who founded the Vijayanagara Empire?",
+    [
+      "Harihara and Bukka",
+      "Akbar and Birbal",
+      "Babur and Humayun",
+      "Ashoka and Kanishka"
+    ],
+    "Capital: Hampi, in our very own Karnataka."
+  ],
+  [
+    8,
+    "(a + b)² = ?",
+    [
+      "a² + 2ab + b²",
+      "a² + b²",
+      "a² − 2ab + b²",
+      "2a + 2b"
+    ],
+    "Do not forget the middle term. It is the sneaky one."
+  ],
+  [
+    8,
+    "What is the SI unit of force?",
+    [
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    "Named after Sir Isaac Newton and his famous apple."
+  ],
+  [
+    8,
+    "√169 = ?",
+    [
+      "13",
+      "12",
+      "14",
+      "11"
+    ],
+    "13 × 13 = 169. Lucky number for squares."
+  ],
+  [
+    8,
+    "Who discovered the cell?",
+    [
+      "Robert Hooke",
+      "Isaac Newton",
+      "Charles Darwin",
+      "Louis Pasteur"
+    ],
+    "He looked at cork under a microscope and said cells."
+  ],
+  [
+    9,
+    "Which of these is an irrational number?",
+    [
+      "√2",
+      "0.5",
+      "4",
+      "3/7"
+    ],
+    "√2 goes on forever without repeating."
+  ],
+  [
+    9,
+    "A car starts from rest, a = 2 m/s², t = 5 s. Final speed v = u + at is…",
+    [
+      "10 m/s",
+      "7 m/s",
+      "2.5 m/s",
+      "25 m/s"
+    ],
+    "u = 0, so v = 2 × 5 = 10."
+  ],
+  [
+    9,
+    "What is the zero of the polynomial x − 3?",
+    [
+      "3",
+      "−3",
+      "0",
+      "1/3"
+    ],
+    "Zero means the value of x that makes it 0."
+  ],
+  [
+    9,
+    "The French Revolution began in…",
+    [
+      "1789",
+      "1857",
+      "1947",
+      "1914"
+    ],
+    "Liberty, equality, fraternity. Great slogan, long year."
+  ],
+  [
+    10,
+    "Discriminant of x² − 5x + 6 = 0?",
+    [
+      "1",
+      "49",
+      "25",
+      "−1"
+    ],
+    "b² − 4ac = 25 − 24 = 1. Two real roots!"
+  ],
+  [
+    10,
+    "sin 30° = ?",
+    [
+      "1/2",
+      "1",
+      "√3/2",
+      "0"
+    ],
+    "Remember the sine table: 0, ½, 1/√2, √3/2, 1."
+  ],
+  [
+    10,
+    "V = IR. If I = 2 A and R = 5 Ω, then V = ?",
+    [
+      "10 V",
+      "2.5 V",
+      "7 V",
+      "3 V"
+    ],
+    "Ohm’s law: the voltage always pays the bill."
+  ],
+  [
+    10,
+    "Sum of the first 10 natural numbers?",
+    [
+      "55",
+      "50",
+      "45",
+      "100"
+    ],
+    "n(n + 1)/2 = 10 × 11 / 2 = 55."
+  ]
+]

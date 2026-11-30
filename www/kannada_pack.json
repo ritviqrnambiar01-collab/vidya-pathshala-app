@@ -1,0 +1,1381 @@
+{
+ "note": "Kannada pack for the Brain Break website. Written by an AI and NOT yet reviewed by a Kannada teacher. Have a native speaker or Kannada-medium teacher check it, especially the glossary (textbook terms differ slightly between books).",
+ "language_codes": {
+  "english": "en",
+  "kannada": "kn"
+ },
+ "ui_strings": {
+  "en": {
+   "app_title": "Brain Break",
+   "app_sub": "Quizzes and games for Class 1 to 10. Pick your class, then play for five minutes before the next period.",
+   "your_class": "Your class",
+   "class_n": "Class {c}",
+   "class_quiz": "Class Quiz",
+   "number_dash": "Number Dash",
+   "quiz_intro": "{n} questions picked for your class, with a joke or tip after each one. Options shuffle every time.",
+   "start_quiz": "Start quiz",
+   "question_x_of_y": "Question {i} of {n}",
+   "score": "Score",
+   "next_question": "Next question",
+   "see_result": "See my result",
+   "play_again": "Play again",
+   "dash_intro": "45 seconds. Solve as many sums as you can. Build a streak for bonus points. A wrong answer breaks your streak and costs 3 seconds.",
+   "dash_level": "Sums are set for Class {c}. Best score: {b}",
+   "start_dash": "Start dash",
+   "streak": "Streak",
+   "time_up": "Time’s up!",
+   "dash_summary": "{ok} correct out of {n} tries. Best for Class {c}: {b}",
+   "dash_tip": "Tip: keys 1 to 4 also work.",
+   "correct": "Correct!",
+   "streak_msg": "{n} in a row! Teacher: “Who taught you this?”",
+   "wrong_dash": "Oops! −3 seconds. Shake it off.",
+   "language": "Language",
+   "english": "English",
+   "kannada": "ಕನ್ನಡ",
+   "home": "Home",
+   "quiz": "Quiz",
+   "games": "Games",
+   "study": "Study notes",
+   "formulas": "Formulas",
+   "subject": "Subject",
+   "chapter": "Chapter",
+   "summary": "Summary",
+   "tips": "Tips",
+   "maths": "Maths",
+   "science": "Science",
+   "social_science": "Social Science",
+   "english_subject": "English",
+   "evs": "EVS",
+   "kannada_subject": "Kannada"
+  },
+  "kn": {
+   "app_title": "ಬ್ರೇನ್ ಬ್ರೇಕ್",
+   "app_sub": "1ರಿಂದ 10ನೇ ತರಗತಿಯ ರಸಪ್ರಶ್ನೆ ಮತ್ತು ಆಟಗಳು. ನಿಮ್ಮ ತರಗತಿ ಆರಿಸಿ, ಮುಂದಿನ ಪಿರಿಯಡ್ ಮೊದಲು ಐದು ನಿಮಿಷ ಆಡಿ.",
+   "your_class": "ನಿಮ್ಮ ತರಗತಿ",
+   "class_n": "{c}ನೇ ತರಗತಿ",
+   "class_quiz": "ತರಗತಿ ರಸಪ್ರಶ್ನೆ",
+   "number_dash": "ನಂಬರ್ ಡ್ಯಾಶ್",
+   "quiz_intro": "ನಿಮ್ಮ ತರಗತಿಗೆ {n} ಪ್ರಶ್ನೆಗಳು. ಪ್ರತಿ ಉತ್ತರದ ನಂತರ ಒಂದು ತಮಾಷೆ ಅಥವಾ ಸಲಹೆ ಇದೆ. ಆಯ್ಕೆಗಳು ಪ್ರತಿ ಬಾರಿ ಅದಲು ಬದಲಾಗುತ್ತವೆ.",
+   "start_quiz": "ರಸಪ್ರಶ್ನೆ ಆರಂಭಿಸಿ",
+   "question_x_of_y": "ಪ್ರಶ್ನೆ {i} / {n}",
+   "score": "ಅಂಕ",
+   "next_question": "ಮುಂದಿನ ಪ್ರಶ್ನೆ",
+   "see_result": "ನನ್ನ ಫಲಿತಾಂಶ ನೋಡಿ",
+   "play_again": "ಮತ್ತೆ ಆಡಿ",
+   "dash_intro": "45 ಸೆಕೆಂಡು. ಸಾಧ್ಯವಾದಷ್ಟು ಲೆಕ್ಕಗಳನ್ನು ಬಿಡಿಸಿ. ಸತತ ಸರಿ ಉತ್ತರಗಳಿಗೆ ಹೆಚ್ಚುವರಿ ಅಂಕ ಸಿಗುತ್ತದೆ. ತಪ್ಪು ಉತ್ತರ ನಿಮ್ಮ ಸರಣಿಯನ್ನು ಮುರಿದು 3 ಸೆಕೆಂಡು ಕಳೆಯುತ್ತದೆ.",
+   "dash_level": "ಲೆಕ್ಕಗಳು {c}ನೇ ತರಗತಿಗೆ ಅನುಗುಣವಾಗಿವೆ. ಅತ್ಯುತ್ತಮ ಅಂಕ: {b}",
+   "start_dash": "ಆಟ ಆರಂಭಿಸಿ",
+   "streak": "ಸತತ ಸರಿ",
+   "time_up": "ಸಮಯ ಮುಗಿಯಿತು!",
+   "dash_summary": "{n} ಪ್ರಯತ್ನಗಳಲ್ಲಿ {ok} ಸರಿ. {c}ನೇ ತರಗತಿಯ ಅತ್ಯುತ್ತಮ ಅಂಕ: {b}",
+   "dash_tip": "ಸಲಹೆ: 1 ರಿಂದ 4 ಕೀಲಿಗಳೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+   "correct": "ಸರಿ!",
+   "streak_msg": "ಸತತ {n} ಸರಿ! ಶಿಕ್ಷಕರು: “ನಿನಗೆ ಇದನ್ನು ಯಾರು ಕಲಿಸಿದರು?”",
+   "wrong_dash": "ಅಯ್ಯೋ! −3 ಸೆಕೆಂಡು. ಬಿಡಿ, ಮುಂದೆ ಸಾಗಿ.",
+   "language": "ಭಾಷೆ",
+   "english": "English",
+   "kannada": "ಕನ್ನಡ",
+   "home": "ಮುಖಪುಟ",
+   "quiz": "ರಸಪ್ರಶ್ನೆ",
+   "games": "ಆಟಗಳು",
+   "study": "ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು",
+   "formulas": "ಸೂತ್ರಗಳು",
+   "subject": "ವಿಷಯ",
+   "chapter": "ಅಧ್ಯಾಯ",
+   "summary": "ಸಾರಾಂಶ",
+   "tips": "ಸಲಹೆಗಳು",
+   "maths": "ಗಣಿತ",
+   "science": "ವಿಜ್ಞಾನ",
+   "social_science": "ಸಮಾಜ ವಿಜ್ಞಾನ",
+   "english_subject": "ಇಂಗ್ಲಿಷ್",
+   "evs": "ಪರಿಸರ ಅಧ್ಯಯನ",
+   "kannada_subject": "ಕನ್ನಡ"
+  }
+ },
+ "feedback_lines": {
+  "good_en": [
+   "Boom! Your teacher is smiling somewhere.",
+   "Nailed it!",
+   "Brain 1, Boredom 0.",
+   "Chalk-star answer!",
+   "Correct. Tell your friends, not your marks."
+  ],
+  "good_kn": [
+   "ಭೇಷ್! ನಿಮ್ಮ ಶಿಕ್ಷಕರು ಎಲ್ಲೋ ನಗುತ್ತಿದ್ದಾರೆ.",
+   "ಸರಿಯಾದ ಉತ್ತರ!",
+   "ಮೆದುಳು 1, ಬೇಸರ 0.",
+   "ಚಾಕ್‌ಪೀಸ್ ಸ್ಟಾರ್ ಉತ್ತರ!",
+   "ಸರಿ! ಸ್ನೇಹಿತರಿಗೆ ಹೇಳಿ, ಅಂಕಗಳ ಬಗ್ಗೆ ಅಲ್ಲ."
+  ],
+  "bad_en": [
+   "Oops! Even calculators blink sometimes.",
+   "Close, but not quite.",
+   "Tomorrow’s you will get this one.",
+   "Wrong, but you are still brilliant. Next!"
+  ],
+  "bad_kn": [
+   "ಅಯ್ಯೋ! ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೂ ಒಮ್ಮೊಮ್ಮೆ ತಪ್ಪಾಗುತ್ತದೆ.",
+   "ಹತ್ತಿರ ಬಂದಿರಿ, ಆದರೆ ಸರಿಯಲ್ಲ.",
+   "ನಾಳೆಯ ನೀವು ಇದನ್ನು ಖಂಡಿತ ಕಲಿಯುತ್ತೀರಿ.",
+   "ತಪ್ಪಾಯಿತು, ಆದರೂ ನೀವು ಅದ್ಭುತ. ಮುಂದಿನದು!"
+  ],
+  "quiz_result_kn": {
+   "100": "ತರಗತಿಯ ಟಾಪರ್! ಶಿಕ್ಷಕರು ನಿಮ್ಮ ಆಟೋಗ್ರಾಫ್ ಕೇಳುತ್ತಾರೆ.",
+   "75": "ಟಾಪರ್‌ಗೆ ಹತ್ತಿರ. ಇನ್ನೊಂದಿಷ್ಟು ಅಭ್ಯಾಸ ಸಾಕು.",
+   "50": "ಒಳ್ಳೆಯ ಪ್ರಯತ್ನ. ಇನ್ನೊಮ್ಮೆ ಪುನರಾವರ್ತನೆ ಮಾಡಿ, ಗುರಿ ತಲುಪುತ್ತೀರಿ.",
+   "0": "ವಾರ್ಮ್‌ಅಪ್ ಸುತ್ತು ಮುಗಿಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಚಾಂಪಿಯನ್!"
+  },
+  "dash_result_kn": {
+   "300": "ಮಾನವ ಕ್ಯಾಲ್ಕುಲೇಟರ್! ದಯವಿಟ್ಟು ನಿಧಾನಿಸಿ, ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗೆ ಭಯವಾಗಿದೆ.",
+   "150": "ವೇಗದ ಬೆರಳುಗಳು! ನಿಮ್ಮ ಮೆದುಳು ಟರ್ಬೋ ಮೋಡ್‌ನಲ್ಲಿದೆ.",
+   "0": "ಒಳ್ಳೆಯ ವಾರ್ಮ್‌ಅಪ್. ಮುಂದಿನ ಬಾರಿ ಇದನ್ನು ಮೀರಿಸಿ!"
+  }
+ },
+ "glossary_en_to_kn": [
+  {
+   "en": "number",
+   "kn": "ಸಂಖ್ಯೆ",
+   "subject": "Maths"
+  },
+  {
+   "en": "natural numbers",
+   "kn": "ಸ್ವಾಭಾವಿಕ ಸಂಖ್ಯೆಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "whole numbers",
+   "kn": "ಪೂರ್ಣ ಸಂಖ್ಯೆಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "integers",
+   "kn": "ಪೂರ್ಣಾಂಕಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "rational numbers",
+   "kn": "ಭಾಗಲಬ್ಧ ಸಂಖ್ಯೆಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "irrational numbers",
+   "kn": "ಅಭಾಗಲಬ್ಧ ಸಂಖ್ಯೆಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "prime number",
+   "kn": "ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ",
+   "subject": "Maths"
+  },
+  {
+   "en": "composite number",
+   "kn": "ಭಾಜ್ಯ ಸಂಖ್ಯೆ",
+   "subject": "Maths"
+  },
+  {
+   "en": "HCF",
+   "kn": "ಮ.ಸಾ.ಅ (ಮಹತ್ತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತನ)",
+   "subject": "Maths"
+  },
+  {
+   "en": "LCM",
+   "kn": "ಲ.ಸಾ.ಅ (ಲಘುತ್ತಮ ಸಾಮಾನ್ಯ ಅಪವರ್ತ್ಯ)",
+   "subject": "Maths"
+  },
+  {
+   "en": "factor",
+   "kn": "ಅಪವರ್ತನ",
+   "subject": "Maths"
+  },
+  {
+   "en": "multiple",
+   "kn": "ಅಪವರ್ತ್ಯ",
+   "subject": "Maths"
+  },
+  {
+   "en": "fraction",
+   "kn": "ಭಿನ್ನರಾಶಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "decimal",
+   "kn": "ದಶಮಾಂಶ",
+   "subject": "Maths"
+  },
+  {
+   "en": "percentage",
+   "kn": "ಶೇಕಡಾ",
+   "subject": "Maths"
+  },
+  {
+   "en": "ratio",
+   "kn": "ಅನುಪಾತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "proportion",
+   "kn": "ಸಮಾನುಪಾತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "polynomial",
+   "kn": "ಬಹುಪದೋಕ್ತಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "degree",
+   "kn": "ಘಾತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "zero of a polynomial",
+   "kn": "ಬಹುಪದೋಕ್ತಿಯ ಶೂನ್ಯ",
+   "subject": "Maths"
+  },
+  {
+   "en": "equation",
+   "kn": "ಸಮೀಕರಣ",
+   "subject": "Maths"
+  },
+  {
+   "en": "variable",
+   "kn": "ಚರಾಕ್ಷರ",
+   "subject": "Maths"
+  },
+  {
+   "en": "linear equation",
+   "kn": "ರೇಖಾತ್ಮಕ ಸಮೀಕರಣ",
+   "subject": "Maths"
+  },
+  {
+   "en": "quadratic equation",
+   "kn": "ವರ್ಗ ಸಮೀಕರಣ",
+   "subject": "Maths"
+  },
+  {
+   "en": "roots",
+   "kn": "ಮೂಲಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "discriminant",
+   "kn": "ವಿವೇಚಕ",
+   "subject": "Maths"
+  },
+  {
+   "en": "arithmetic progression",
+   "kn": "ಸಮಾಂತರ ಶ್ರೇಢಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "common difference",
+   "kn": "ಸಾಮಾನ್ಯ ವ್ಯತ್ಯಾಸ",
+   "subject": "Maths"
+  },
+  {
+   "en": "nth term",
+   "kn": "n ನೇ ಪದ",
+   "subject": "Maths"
+  },
+  {
+   "en": "sum of n terms",
+   "kn": "n ಪದಗಳ ಮೊತ್ತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "triangle",
+   "kn": "ತ್ರಿಭುಜ",
+   "subject": "Maths"
+  },
+  {
+   "en": "quadrilateral",
+   "kn": "ಚತುರ್ಭುಜ",
+   "subject": "Maths"
+  },
+  {
+   "en": "similar triangles",
+   "kn": "ಸಮರೂಪ ತ್ರಿಭುಜಗಳು",
+   "subject": "Maths"
+  },
+  {
+   "en": "congruent",
+   "kn": "ಸರ್ವಸಮ",
+   "subject": "Maths"
+  },
+  {
+   "en": "angle",
+   "kn": "ಕೋನ",
+   "subject": "Maths"
+  },
+  {
+   "en": "parallel",
+   "kn": "ಸಮಾಂತರ",
+   "subject": "Maths"
+  },
+  {
+   "en": "perpendicular",
+   "kn": "ಲಂಬ",
+   "subject": "Maths"
+  },
+  {
+   "en": "circle",
+   "kn": "ವೃತ್ತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "radius",
+   "kn": "ತ್ರಿಜ್ಯ",
+   "subject": "Maths"
+  },
+  {
+   "en": "diameter",
+   "kn": "ವ್ಯಾಸ",
+   "subject": "Maths"
+  },
+  {
+   "en": "chord",
+   "kn": "ಜ್ಯಾ",
+   "subject": "Maths"
+  },
+  {
+   "en": "tangent",
+   "kn": "ಸ್ಪರ್ಶಕ",
+   "subject": "Maths"
+  },
+  {
+   "en": "perimeter",
+   "kn": "ಸುತ್ತಳತೆ",
+   "subject": "Maths"
+  },
+  {
+   "en": "circumference",
+   "kn": "ಪರಿಧಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "area",
+   "kn": "ವಿಸ್ತೀರ್ಣ",
+   "subject": "Maths"
+  },
+  {
+   "en": "volume",
+   "kn": "ಘನಫಲ",
+   "subject": "Maths"
+  },
+  {
+   "en": "surface area",
+   "kn": "ಮೇಲ್ಮೈ ವಿಸ್ತೀರ್ಣ",
+   "subject": "Maths"
+  },
+  {
+   "en": "cone",
+   "kn": "ಶಂಕು",
+   "subject": "Maths"
+  },
+  {
+   "en": "cylinder",
+   "kn": "ಸಿಲಿಂಡರ್",
+   "subject": "Maths"
+  },
+  {
+   "en": "sphere",
+   "kn": "ಗೋಳ",
+   "subject": "Maths"
+  },
+  {
+   "en": "hemisphere",
+   "kn": "ಅರ್ಧಗೋಳ",
+   "subject": "Maths"
+  },
+  {
+   "en": "coordinate geometry",
+   "kn": "ನಿರ್ದೇಶಾಂಕ ರೇಖಾಗಣಿತ",
+   "subject": "Maths"
+  },
+  {
+   "en": "distance",
+   "kn": "ದೂರ",
+   "subject": "Maths"
+  },
+  {
+   "en": "midpoint",
+   "kn": "ಮಧ್ಯಬಿಂದು",
+   "subject": "Maths"
+  },
+  {
+   "en": "section formula",
+   "kn": "ವಿಭಜನಾ ಸೂತ್ರ",
+   "subject": "Maths"
+  },
+  {
+   "en": "trigonometry",
+   "kn": "ತ್ರಿಕೋನಮಿತಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "angle of elevation",
+   "kn": "ಉನ್ನತ ಕೋನ",
+   "subject": "Maths"
+  },
+  {
+   "en": "angle of depression",
+   "kn": "ಅವನತ ಕೋನ",
+   "subject": "Maths"
+  },
+  {
+   "en": "mean",
+   "kn": "ಸರಾಸರಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "median",
+   "kn": "ಮಧ್ಯಾಂಕ",
+   "subject": "Maths"
+  },
+  {
+   "en": "mode",
+   "kn": "ಬಹುಲಕ",
+   "subject": "Maths"
+  },
+  {
+   "en": "probability",
+   "kn": "ಸಂಭವನೀಯತೆ",
+   "subject": "Maths"
+  },
+  {
+   "en": "statistics",
+   "kn": "ಅಂಕಿಅಂಶ",
+   "subject": "Maths"
+  },
+  {
+   "en": "frequency",
+   "kn": "ಆವೃತ್ತಿ",
+   "subject": "Maths"
+  },
+  {
+   "en": "force",
+   "kn": "ಬಲ",
+   "subject": "Science"
+  },
+  {
+   "en": "motion",
+   "kn": "ಚಲನೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "acceleration",
+   "kn": "ವೇಗೋತ್ಕರ್ಷ",
+   "subject": "Science"
+  },
+  {
+   "en": "work",
+   "kn": "ಕೆಲಸ",
+   "subject": "Science"
+  },
+  {
+   "en": "energy",
+   "kn": "ಶಕ್ತಿ",
+   "subject": "Science"
+  },
+  {
+   "en": "power",
+   "kn": "ಸಾಮರ್ಥ್ಯ",
+   "subject": "Science"
+  },
+  {
+   "en": "electric current",
+   "kn": "ವಿದ್ಯುತ್ ಪ್ರವಾಹ",
+   "subject": "Science"
+  },
+  {
+   "en": "resistance",
+   "kn": "ರೋಧ",
+   "subject": "Science"
+  },
+  {
+   "en": "potential difference",
+   "kn": "ವಿಭವಾಂತರ",
+   "subject": "Science"
+  },
+  {
+   "en": "fuse",
+   "kn": "ಫ್ಯೂಸ್",
+   "subject": "Science"
+  },
+  {
+   "en": "magnet",
+   "kn": "ಆಯಸ್ಕಾಂತ",
+   "subject": "Science"
+  },
+  {
+   "en": "magnetic field",
+   "kn": "ಕಾಂತಕ್ಷೇತ್ರ",
+   "subject": "Science"
+  },
+  {
+   "en": "electromagnet",
+   "kn": "ವಿದ್ಯುತ್ಕಾಂತ",
+   "subject": "Science"
+  },
+  {
+   "en": "lens",
+   "kn": "ಮಸೂರ",
+   "subject": "Science"
+  },
+  {
+   "en": "mirror",
+   "kn": "ದರ್ಪಣ",
+   "subject": "Science"
+  },
+  {
+   "en": "reflection",
+   "kn": "ಪರಾವರ್ತನೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "refraction",
+   "kn": "ವಕ್ರೀಭವನ",
+   "subject": "Science"
+  },
+  {
+   "en": "focal length",
+   "kn": "ನಾಭಿದೂರ",
+   "subject": "Science"
+  },
+  {
+   "en": "image",
+   "kn": "ಪ್ರತಿಬಿಂಬ",
+   "subject": "Science"
+  },
+  {
+   "en": "concave",
+   "kn": "ನಿಮ್ನ",
+   "subject": "Science"
+  },
+  {
+   "en": "convex",
+   "kn": "ಪೀನ",
+   "subject": "Science"
+  },
+  {
+   "en": "acid",
+   "kn": "ಆಮ್ಲ",
+   "subject": "Science"
+  },
+  {
+   "en": "base",
+   "kn": "ಪ್ರತ್ಯಾಮ್ಲ",
+   "subject": "Science"
+  },
+  {
+   "en": "salt",
+   "kn": "ಲವಣ",
+   "subject": "Science"
+  },
+  {
+   "en": "metal",
+   "kn": "ಲೋಹ",
+   "subject": "Science"
+  },
+  {
+   "en": "non-metal",
+   "kn": "ಅಲೋಹ",
+   "subject": "Science"
+  },
+  {
+   "en": "alloy",
+   "kn": "ಮಿಶ್ರಲೋಹ",
+   "subject": "Science"
+  },
+  {
+   "en": "carbon",
+   "kn": "ಇಂಗಾಲ",
+   "subject": "Science"
+  },
+  {
+   "en": "chemical reaction",
+   "kn": "ರಾಸಾಯನಿಕ ಕ್ರಿಯೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "chemical equation",
+   "kn": "ರಾಸಾಯನಿಕ ಸಮೀಕರಣ",
+   "subject": "Science"
+  },
+  {
+   "en": "oxidation",
+   "kn": "ಉತ್ಕರ್ಷಣ",
+   "subject": "Science"
+  },
+  {
+   "en": "reduction",
+   "kn": "ಅಪಕರ್ಷಣ",
+   "subject": "Science"
+  },
+  {
+   "en": "periodic table",
+   "kn": "ಆವರ್ತ ಕೋಷ್ಟಕ",
+   "subject": "Science"
+  },
+  {
+   "en": "cell",
+   "kn": "ಜೀವಕೋಶ",
+   "subject": "Science"
+  },
+  {
+   "en": "tissue",
+   "kn": "ಅಂಗಾಂಶ",
+   "subject": "Science"
+  },
+  {
+   "en": "photosynthesis",
+   "kn": "ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "respiration",
+   "kn": "ಉಸಿರಾಟ",
+   "subject": "Science"
+  },
+  {
+   "en": "digestion",
+   "kn": "ಜೀರ್ಣಕ್ರಿಯೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "enzyme",
+   "kn": "ಕಿಣ್ವ",
+   "subject": "Science"
+  },
+  {
+   "en": "blood",
+   "kn": "ರಕ್ತ",
+   "subject": "Science"
+  },
+  {
+   "en": "heart",
+   "kn": "ಹೃದಯ",
+   "subject": "Science"
+  },
+  {
+   "en": "artery",
+   "kn": "ಅಪಧಮನಿ",
+   "subject": "Science"
+  },
+  {
+   "en": "vein",
+   "kn": "ಅಭಿಧಮನಿ",
+   "subject": "Science"
+  },
+  {
+   "en": "neuron",
+   "kn": "ನರಕೋಶ",
+   "subject": "Science"
+  },
+  {
+   "en": "hormone",
+   "kn": "ಹಾರ್ಮೋನ್",
+   "subject": "Science"
+  },
+  {
+   "en": "reflex action",
+   "kn": "ಪ್ರತಿವರ್ತನ ಕ್ರಿಯೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "heredity",
+   "kn": "ಅನುವಂಶೀಯತೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "evolution",
+   "kn": "ವಿಕಾಸ",
+   "subject": "Science"
+  },
+  {
+   "en": "chromosome",
+   "kn": "ವರ್ಣತಂತು",
+   "subject": "Science"
+  },
+  {
+   "en": "gene",
+   "kn": "ಜೀನ್",
+   "subject": "Science"
+  },
+  {
+   "en": "reproduction",
+   "kn": "ಸಂತಾನೋತ್ಪತ್ತಿ",
+   "subject": "Science"
+  },
+  {
+   "en": "ecosystem",
+   "kn": "ಪರಿಸರ ವ್ಯವಸ್ಥೆ",
+   "subject": "Science"
+  },
+  {
+   "en": "food chain",
+   "kn": "ಆಹಾರ ಸರಪಳಿ",
+   "subject": "Science"
+  },
+  {
+   "en": "ozone layer",
+   "kn": "ಓಜೋನ್ ಪದರ",
+   "subject": "Science"
+  },
+  {
+   "en": "history",
+   "kn": "ಇತಿಹಾಸ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "civics / political science",
+   "kn": "ರಾಜ್ಯಶಾಸ್ತ್ರ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "geography",
+   "kn": "ಭೂಗೋಳ ಶಾಸ್ತ್ರ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "economics",
+   "kn": "ಅರ್ಥಶಾಸ್ತ್ರ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "sociology",
+   "kn": "ಸಮಾಜಶಾಸ್ತ್ರ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "constitution",
+   "kn": "ಸಂವಿಧಾನ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "fundamental rights",
+   "kn": "ಮೂಲಭೂತ ಹಕ್ಕುಗಳು",
+   "subject": "Social Science"
+  },
+  {
+   "en": "fundamental duties",
+   "kn": "ಮೂಲಭೂತ ಕರ್ತವ್ಯಗಳು",
+   "subject": "Social Science"
+  },
+  {
+   "en": "parliament",
+   "kn": "ಸಂಸತ್ತು",
+   "subject": "Social Science"
+  },
+  {
+   "en": "Lok Sabha",
+   "kn": "ಲೋಕಸಭೆ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "Rajya Sabha",
+   "kn": "ರಾಜ್ಯಸಭೆ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "President",
+   "kn": "ರಾಷ್ಟ್ರಪತಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "Prime Minister",
+   "kn": "ಪ್ರಧಾನ ಮಂತ್ರಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "Governor",
+   "kn": "ರಾಜ್ಯಪಾಲ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "Chief Minister",
+   "kn": "ಮುಖ್ಯಮಂತ್ರಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "democracy",
+   "kn": "ಪ್ರಜಾಪ್ರಭುತ್ವ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "election",
+   "kn": "ಚುನಾವಣೆ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "revolution",
+   "kn": "ಕ್ರಾಂತಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "empire",
+   "kn": "ಸಾಮ್ರಾಜ್ಯ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "treaty",
+   "kn": "ಒಪ್ಪಂದ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "freedom struggle",
+   "kn": "ಸ್ವಾತಂತ್ರ್ಯ ಹೋರಾಟ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "soil",
+   "kn": "ಮಣ್ಣು",
+   "subject": "Social Science"
+  },
+  {
+   "en": "river",
+   "kn": "ನದಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "climate",
+   "kn": "ಹವಾಗುಣ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "weather",
+   "kn": "ಹವಾಮಾನ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "monsoon",
+   "kn": "ಮಾನ್ಸೂನ್ (ಮುಂಗಾರು)",
+   "subject": "Social Science"
+  },
+  {
+   "en": "cyclone",
+   "kn": "ಚಂಡಮಾರುತ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "natural resources",
+   "kn": "ನೈಸರ್ಗಿಕ ಸಂಪನ್ಮೂಲಗಳು",
+   "subject": "Social Science"
+  },
+  {
+   "en": "agriculture",
+   "kn": "ಕೃಷಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "industry",
+   "kn": "ಕೈಗಾರಿಕೆ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "bank",
+   "kn": "ಬ್ಯಾಂಕ್",
+   "subject": "Social Science"
+  },
+  {
+   "en": "tax",
+   "kn": "ತೆರಿಗೆ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "entrepreneur",
+   "kn": "ಉದ್ಯಮಿ",
+   "subject": "Social Science"
+  },
+  {
+   "en": "consumer",
+   "kn": "ಗ್ರಾಹಕ",
+   "subject": "Social Science"
+  }
+ ],
+ "quiz_brain_break_kn": {
+  "how_to_read": "'index' is the position (0 to 39) of the question in the Q array in the HTML code (PART 3). options_kn[0] is the correct answer; shuffle at runtime. Numbers and maths symbols stay as in English.",
+  "questions": [
+   {
+    "index": 0,
+    "class": 1,
+    "q_kn": "ತ್ರಿಭುಜಕ್ಕೆ ಎಷ್ಟು ಬದಿಗಳಿವೆ?",
+    "options_kn": [
+     "3",
+     "4",
+     "5",
+     "2"
+    ],
+    "tip_kn": "ತ್ರಿಭುಜ ಅಂದರೆ ಮೂರು ಮೂಲೆ, ಮೂರು ಬದಿ."
+   },
+   {
+    "index": 1,
+    "class": 1,
+    "q_kn": "‘ಅಂಬಾ’ ಎಂದು ಕೂಗುವ ಪ್ರಾಣಿ ಯಾವುದು?",
+    "options_kn": [
+     "ಹಸು",
+     "ಬೆಕ್ಕು",
+     "ನಾಯಿ",
+     "ಬಾತುಕೋಳಿ"
+    ],
+    "tip_kn": "ಹಸುವಿಗೆ ಮೈಕ್ ಬೇಡ."
+   },
+   {
+    "index": 2,
+    "class": 1,
+    "q_kn": "5 + 3 = ?",
+    "options_kn": [
+     "8",
+     "7",
+     "9",
+     "6"
+    ],
+    "tip_kn": "ಎಂಟು ಅಂದರೆ ಸಂಖ್ಯೆಗಳ ಹಿಮಮಾನವ."
+   },
+   {
+    "index": 3,
+    "class": 1,
+    "q_kn": "ಇವುಗಳಲ್ಲಿ ಹಣ್ಣು ಯಾವುದು?",
+    "options_kn": [
+     "ಮಾವಿನಹಣ್ಣು",
+     "ಕುರ್ಚಿ",
+     "ಪೆನ್ಸಿಲ್",
+     "ಶೂ"
+    ],
+    "tip_kn": "ದಯವಿಟ್ಟು ಕುರ್ಚಿಯನ್ನು ಕಚ್ಚಬೇಡಿ."
+   },
+   {
+    "index": 4,
+    "class": 2,
+    "q_kn": "10 − 4 = ?",
+    "options_kn": [
+     "6",
+     "14",
+     "5",
+     "7"
+    ],
+    "tip_kn": "ವ್ಯವಕಲನ ಅಂದರೆ ಕೂಡುವಿಕೆ ಹಿಂದಕ್ಕೆ ನಡೆಯುವುದು."
+   },
+   {
+    "index": 5,
+    "class": 2,
+    "q_kn": "ಇವುಗಳಲ್ಲಿ ಇಂಗ್ಲಿಷ್ ಸ್ವರಾಕ್ಷರ ಯಾವುದು?",
+    "options_kn": [
+     "E",
+     "B",
+     "K",
+     "T"
+    ],
+    "tip_kn": "ಇಂಗ್ಲಿಷ್ ಸ್ವರಗಳು A, E, I, O, U."
+   },
+   {
+    "index": 6,
+    "class": 2,
+    "q_kn": "ಒಂದು ವಾರದಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳಿವೆ?",
+    "options_kn": [
+     "7",
+     "5",
+     "6",
+     "8"
+    ],
+    "tip_kn": "ಏಳು ದಿನಗಳಲ್ಲಿ ಭಾನುವಾರ ಒಂದೇ."
+   },
+   {
+    "index": 7,
+    "class": 2,
+    "q_kn": "ಸಸ್ಯಗಳು ಬೆಳೆಯಲು ಏನು ಬೇಕು?",
+    "options_kn": [
+     "ನೀರು ಮತ್ತು ಸೂರ್ಯನ ಬೆಳಕು",
+     "ಐಸ್‌ಕ್ರೀಂ",
+     "ವಿಡಿಯೋ ಗೇಮ್",
+     "ಕೇವಲ ನೆರಳು"
+    ],
+    "tip_kn": "ಸಸ್ಯಗಳದ್ದು ತುಂಬಾ ಆರೋಗ್ಯಕರ ಆಹಾರ."
+   },
+   {
+    "index": 8,
+    "class": 3,
+    "q_kn": "6 × 4 = ?",
+    "options_kn": [
+     "24",
+     "10",
+     "20",
+     "28"
+    ],
+    "tip_kn": "ಮಗ್ಗಿ ಒಮ್ಮೆ ಕಲಿತರೆ ಜೀವನವಿಡೀ ಉಪಯೋಗವಾಗುತ್ತದೆ."
+   },
+   {
+    "index": 9,
+    "class": 3,
+    "q_kn": "‘child’ ಪದದ ಬಹುವಚನ ರೂಪ ಯಾವುದು?",
+    "options_kn": [
+     "Children",
+     "Childs",
+     "Childes",
+     "Childrens"
+    ],
+    "tip_kn": "ಇಂಗ್ಲಿಷ್ ವಿಚಿತ್ರ. ಮಕ್ಕಳು ಅಲ್ಲ."
+   },
+   {
+    "index": 10,
+    "class": 3,
+    "q_kn": "ಭೂಮಿಯ ಮೇಲಿನ ಅತಿ ದೊಡ್ಡ ಪ್ರಾಣಿ ಯಾವುದು?",
+    "options_kn": [
+     "ಆನೆ",
+     "ಸಿಂಹ",
+     "ಕುದುರೆ",
+     "ಜಿರಾಫೆ"
+    ],
+    "tip_kn": "ಆನೆ ಮರೆಯುವುದಿಲ್ಲ, ಹಾಗಾಗಿ ಕೆಣಕಬೇಡಿ."
+   },
+   {
+    "index": 11,
+    "class": 3,
+    "q_kn": "1 ಮೀಟರ್ = ಎಷ್ಟು ಸೆಂಟಿಮೀಟರ್?",
+    "options_kn": [
+     "100",
+     "10",
+     "1000",
+     "50"
+    ],
+    "tip_kn": "ಸೆಂಟಿ ಎಂದರೆ ನೂರು."
+   },
+   {
+    "index": 12,
+    "class": 4,
+    "q_kn": "5 ಸೆಂ.ಮೀ ಬದಿಯ ಚೌಕದ ಸುತ್ತಳತೆ ಎಷ್ಟು?",
+    "options_kn": [
+     "20 ಸೆಂ.ಮೀ",
+     "25 ಸೆಂ.ಮೀ",
+     "10 ಸೆಂ.ಮೀ",
+     "15 ಸೆಂ.ಮೀ"
+    ],
+    "tip_kn": "ಸುತ್ತಳತೆ: ಅಂಚಿನ ಸುತ್ತ ನಡೆಯಿರಿ. 4 × 5 = 20."
+   },
+   {
+    "index": 13,
+    "class": 4,
+    "q_kn": "ಇವುಗಳಲ್ಲಿ ಸಸ್ಯಾಹಾರಿ ಯಾವುದು?",
+    "options_kn": [
+     "ಹಸು",
+     "ಸಿಂಹ",
+     "ಹುಲಿ",
+     "ತೋಳ"
+    ],
+    "tip_kn": "ಸಸ್ಯಾಹಾರಿಗಳು ಪ್ರತಿ ಊಟಕ್ಕೂ ಸಲಾಡ್ ಕೇಳುತ್ತವೆ."
+   },
+   {
+    "index": 14,
+    "class": 4,
+    "q_kn": "7 × 8 = ?",
+    "options_kn": [
+     "56",
+     "54",
+     "63",
+     "48"
+    ],
+    "tip_kn": "ಉಪಾಯ: 5, 6, 7, 8 → 56 = 7 × 8."
+   },
+   {
+    "index": 15,
+    "class": 4,
+    "q_kn": "‘ಪ್ರಾಚೀನ’ ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ ಯಾವುದು?",
+    "options_kn": [
+     "ಆಧುನಿಕ",
+     "ಹಳೆಯ",
+     "ಚಿಕ್ಕ",
+     "ನಿಧಾನ"
+    ],
+    "tip_kn": "ಪ್ರಾಚೀನ: ವೈ-ಫೈ ಇಲ್ಲದ ಕಾಲ."
+   },
+   {
+    "index": 16,
+    "class": 5,
+    "q_kn": "200ರ 25% ಎಷ್ಟು?",
+    "options_kn": [
+     "50",
+     "25",
+     "75",
+     "100"
+    ],
+    "tip_kn": "25% ಅಂದರೆ ಕಾಲು ಭಾಗ. 200ರ ಕಾಲು ಭಾಗ 50."
+   },
+   {
+    "index": 17,
+    "class": 5,
+    "q_kn": "ಆಹಾರ ತಯಾರಿಸಲು ಸಸ್ಯಗಳು ಯಾವ ಅನಿಲವನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ?",
+    "options_kn": [
+     "ಇಂಗಾಲದ ಡೈಆಕ್ಸೈಡ್",
+     "ಆಮ್ಲಜನಕ",
+     "ಜಲಜನಕ",
+     "ಹೀಲಿಯಂ"
+    ],
+    "tip_kn": "ನಾವು ಹೊರಬಿಡುವುದನ್ನು ಸಸ್ಯಗಳು ಒಳಗೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ. ಒಳ್ಳೆಯ ತಂಡ."
+   },
+   {
+    "index": 18,
+    "class": 5,
+    "q_kn": "ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?",
+    "options_kn": [
+     "ಬೆಂಗಳೂರು",
+     "ಮೈಸೂರು",
+     "ಹುಬ್ಬಳ್ಳಿ",
+     "ಮಂಗಳೂರು"
+    ],
+    "tip_kn": "ಟ್ರಾಫಿಕ್ ಮತ್ತು ಒಳ್ಳೆಯ ಫಿಲ್ಟರ್ ಕಾಫಿಯ ಊರು."
+   },
+   {
+    "index": 19,
+    "class": 5,
+    "q_kn": "12 ಮತ್ತು 18ರ ಮ.ಸಾ.ಅ ಎಷ್ಟು?",
+    "options_kn": [
+     "6",
+     "3",
+     "36",
+     "12"
+    ],
+    "tip_kn": "ಎರಡನ್ನೂ ಭಾಗಿಸುವ ದೊಡ್ಡ ಸಂಖ್ಯೆ: 6."
+   },
+   {
+    "index": 20,
+    "class": 6,
+    "q_kn": "ಅತಿ ಚಿಕ್ಕ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ ಯಾವುದು?",
+    "options_kn": [
+     "2",
+     "1",
+     "0",
+     "3"
+    ],
+    "tip_kn": "2 ಒಂದೇ ಸಮ ಅವಿಭಾಜ್ಯ ಸಂಖ್ಯೆ. ಬಹಳ ವಿಶೇಷ."
+   },
+   {
+    "index": 21,
+    "class": 6,
+    "q_kn": "ನಮ್ಮ ಸೌರಮಂಡಲದಲ್ಲಿ ಎಷ್ಟು ಗ್ರಹಗಳಿವೆ?",
+    "options_kn": [
+     "8",
+     "7",
+     "9",
+     "10"
+    ],
+    "tip_kn": "ಎಂಟು ಗ್ರಹಗಳು ಮತ್ತು ಬೆಳಕು ಕೊಡಲು ಒಂದು ಚಂದ್ರ."
+   },
+   {
+    "index": 22,
+    "class": 6,
+    "q_kn": "4 ಮತ್ತು 6ರ ಲ.ಸಾ.ಅ ಎಷ್ಟು?",
+    "options_kn": [
+     "12",
+     "24",
+     "10",
+     "2"
+    ],
+    "tip_kn": "4ರ ಗುಣಕಗಳು: 4, 8, 12. 6ರ ಗುಣಕಗಳು: 6, 12."
+   },
+   {
+    "index": 23,
+    "class": 6,
+    "q_kn": "ಸಸ್ಯಗಳು ತಮ್ಮ ಆಹಾರವನ್ನು ಹೇಗೆ ತಯಾರಿಸುತ್ತವೆ?",
+    "options_kn": [
+     "ದ್ಯುತಿಸಂಶ್ಲೇಷಣೆ",
+     "ಜೀರ್ಣಕ್ರಿಯೆ",
+     "ಆವಿಯಾಗುವಿಕೆ",
+     "ಉಸಿರಾಟ"
+    ],
+    "tip_kn": "ಸೂರ್ಯನ ಬೆಳಕು + ನೀರು + CO₂ → ಆಹಾರ. ಹೋಟೆಲ್ ಬೇಡ."
+   },
+   {
+    "index": 24,
+    "class": 7,
+    "q_kn": "(−5) × (−3) = ?",
+    "options_kn": [
+     "15",
+     "−15",
+     "8",
+     "−8"
+    ],
+    "tip_kn": "ಎರಡು ಋಣ ಸೇರಿದರೆ ಧನ."
+   },
+   {
+    "index": 25,
+    "class": 7,
+    "q_kn": "ಒಂದು ಕಾರು 2 ಗಂಟೆಯಲ್ಲಿ 120 ಕಿ.ಮೀ ಚಲಿಸುತ್ತದೆ. ಅದರ ವೇಗ ಎಷ್ಟು?",
+    "options_kn": [
+     "60 ಕಿ.ಮೀ/ಗಂ",
+     "240 ಕಿ.ಮೀ/ಗಂ",
+     "30 ಕಿ.ಮೀ/ಗಂ",
+     "122 ಕಿ.ಮೀ/ಗಂ"
+    ],
+    "tip_kn": "ವೇಗ = ದೂರ ÷ ಸಮಯ = 120 ÷ 2."
+   },
+   {
+    "index": 26,
+    "class": 7,
+    "q_kn": "ಆಮ್ಲವು ನೀಲಿ ಲಿಟ್ಮಸ್ ಕಾಗದವನ್ನು ಯಾವ ಬಣ್ಣಕ್ಕೆ ಬದಲಾಯಿಸುತ್ತದೆ?",
+    "options_kn": [
+     "ಕೆಂಪು",
+     "ಹಸಿರು",
+     "ಹಳದಿ",
+     "ನೀಲಿಯಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ"
+    ],
+    "tip_kn": "ಆಮ್ಲ ನೀಲಿ ಲಿಟ್ಮಸ್ ಅನ್ನು ಕೆಂಪಾಗಿಸುತ್ತದೆ."
+   },
+   {
+    "index": 27,
+    "class": 7,
+    "q_kn": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯವನ್ನು ಸ್ಥಾಪಿಸಿದವರು ಯಾರು?",
+    "options_kn": [
+     "ಹರಿಹರ ಮತ್ತು ಬುಕ್ಕರಾಯ",
+     "ಅಕ್ಬರ್ ಮತ್ತು ಬೀರಬಲ್",
+     "ಬಾಬರ್ ಮತ್ತು ಹುಮಾಯೂನ್",
+     "ಅಶೋಕ ಮತ್ತು ಕನಿಷ್ಕ"
+    ],
+    "tip_kn": "ರಾಜಧಾನಿ: ಹಂಪಿ, ನಮ್ಮ ಕರ್ನಾಟಕದಲ್ಲೇ."
+   },
+   {
+    "index": 28,
+    "class": 8,
+    "q_kn": "(a + b)² = ?",
+    "options_kn": [
+     "a² + 2ab + b²",
+     "a² + b²",
+     "a² − 2ab + b²",
+     "2a + 2b"
+    ],
+    "tip_kn": "ಮಧ್ಯದ ಪದವನ್ನು ಮರೆಯಬೇಡಿ. ಅದೇ ಕಳ್ಳ."
+   },
+   {
+    "index": 29,
+    "class": 8,
+    "q_kn": "ಬಲದ SI ಏಕಮಾನ ಯಾವುದು?",
+    "options_kn": [
+     "ನ್ಯೂಟನ್",
+     "ಜೂಲ್",
+     "ವ್ಯಾಟ್",
+     "ಪ್ಯಾಸ್ಕಲ್"
+    ],
+    "tip_kn": "ಸರ್ ಐಸಾಕ್ ನ್ಯೂಟನ್ ಹೆಸರಿನಲ್ಲಿದೆ."
+   },
+   {
+    "index": 30,
+    "class": 8,
+    "q_kn": "√169 = ?",
+    "options_kn": [
+     "13",
+     "12",
+     "14",
+     "11"
+    ],
+    "tip_kn": "13 × 13 = 169."
+   },
+   {
+    "index": 31,
+    "class": 8,
+    "q_kn": "ಜೀವಕೋಶವನ್ನು ಕಂಡುಹಿಡಿದವರು ಯಾರು?",
+    "options_kn": [
+     "ರಾಬರ್ಟ್ ಹುಕ್",
+     "ಐಸಾಕ್ ನ್ಯೂಟನ್",
+     "ಚಾರ್ಲ್ಸ್ ಡಾರ್ವಿನ್",
+     "ಲೂಯಿ ಪಾಶ್ಚರ್"
+    ],
+    "tip_kn": "ಅವರು ಬಿರಡೆಯನ್ನು ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ನೋಡಿ ‘ಕೋಶ’ ಎಂದರು."
+   },
+   {
+    "index": 32,
+    "class": 9,
+    "q_kn": "ಇವುಗಳಲ್ಲಿ ಅಭಾಗಲಬ್ಧ ಸಂಖ್ಯೆ ಯಾವುದು?",
+    "options_kn": [
+     "√2",
+     "0.5",
+     "4",
+     "3/7"
+    ],
+    "tip_kn": "√2 ಪುನರಾವರ್ತನೆ ಇಲ್ಲದೆ ಅಂತ್ಯವಿಲ್ಲದೆ ಸಾಗುತ್ತದೆ."
+   },
+   {
+    "index": 33,
+    "class": 9,
+    "q_kn": "ವಿಶ್ರಾಂತಿಯಿಂದ ಹೊರಟ ಕಾರಿನ ವೇಗೋತ್ಕರ್ಷ a = 2 m/s² ಮತ್ತು ಸಮಯ t = 5 s. v = u + at ಪ್ರಕಾರ ಅಂತಿಮ ವೇಗ ಎಷ್ಟು?",
+    "options_kn": [
+     "10 m/s",
+     "7 m/s",
+     "2.5 m/s",
+     "25 m/s"
+    ],
+    "tip_kn": "u = 0, ಆದ್ದರಿಂದ v = 2 × 5 = 10."
+   },
+   {
+    "index": 34,
+    "class": 9,
+    "q_kn": "x − 3 ಬಹುಪದೋಕ್ತಿಯ ಶೂನ್ಯ ಯಾವುದು?",
+    "options_kn": [
+     "3",
+     "−3",
+     "0",
+     "1/3"
+    ],
+    "tip_kn": "ಶೂನ್ಯ ಅಂದರೆ ಬಹುಪದೋಕ್ತಿಯ ಬೆಲೆಯನ್ನು 0 ಮಾಡುವ x ನ ಬೆಲೆ."
+   },
+   {
+    "index": 35,
+    "class": 9,
+    "q_kn": "ಫ್ರೆಂಚ್ ಕ್ರಾಂತಿ ಯಾವ ವರ್ಷ ಆರಂಭವಾಯಿತು?",
+    "options_kn": [
+     "1789",
+     "1857",
+     "1947",
+     "1914"
+    ],
+    "tip_kn": "ಸ್ವಾತಂತ್ರ್ಯ, ಸಮಾನತೆ, ಭ್ರಾತೃತ್ವ."
+   },
+   {
+    "index": 36,
+    "class": 10,
+    "q_kn": "x² − 5x + 6 = 0 ಸಮೀಕರಣದ ವಿವೇಚಕ ಎಷ್ಟು?",
+    "options_kn": [
+     "1",
+     "49",
+     "25",
+     "−1"
+    ],
+    "tip_kn": "b² − 4ac = 25 − 24 = 1. ಎರಡು ನೈಜ ಮೂಲಗಳು!"
+   },
+   {
+    "index": 37,
+    "class": 10,
+    "q_kn": "sin 30° = ?",
+    "options_kn": [
+     "1/2",
+     "1",
+     "√3/2",
+     "0"
+    ],
+    "tip_kn": "ಸೈನ್ ಪಟ್ಟಿ ನೆನಪಿಡಿ: 0, ½, 1/√2, √3/2, 1."
+   },
+   {
+    "index": 38,
+    "class": 10,
+    "q_kn": "V = IR. I = 2 A ಮತ್ತು R = 5 Ω ಆದರೆ V = ?",
+    "options_kn": [
+     "10 V",
+     "2.5 V",
+     "7 V",
+     "3 V"
+    ],
+    "tip_kn": "ಓಮ್ ನಿಯಮ: ವೋಲ್ಟೇಜ್ ಯಾವಾಗಲೂ ಬಿಲ್ ಪಾವತಿಸುತ್ತದೆ."
+   },
+   {
+    "index": 39,
+    "class": 10,
+    "q_kn": "ಮೊದಲ 10 ಸ್ವಾಭಾವಿಕ ಸಂಖ್ಯೆಗಳ ಮೊತ್ತ ಎಷ್ಟು?",
+    "options_kn": [
+     "55",
+     "50",
+     "45",
+     "100"
+    ],
+    "tip_kn": "n(n + 1)/2 = 10 × 11 / 2 = 55."
+   }
+  ]
+ }
+}

@@ -9,7 +9,9 @@
     "tip": "Convert to compatible units before substituting. Do not mix cm with m or minutes with seconds.",
     "explanation": "Length: use this relationship in the topic 'Units'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 3,
+    "name": "Length"
   },
   {
     "id": "vp-c3-mat-units-liquid",
@@ -21,7 +23,9 @@
     "tip": "Convert to compatible units before substituting. Do not mix cm with m or minutes with seconds.",
     "explanation": "Liquid: use this relationship in the topic 'Units'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 3,
+    "name": "Liquid"
   },
   {
     "id": "vp-c3-mat-units-weight",
@@ -33,7 +37,9 @@
     "tip": "Convert to compatible units before substituting. Do not mix cm with m or minutes with seconds.",
     "explanation": "Weight: use this relationship in the topic 'Units'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 3,
+    "name": "Weight"
   },
   {
     "id": "vp-c4-mat-perimete-areaofrectan",
@@ -45,7 +51,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of rectangle: use this relationship in the topic 'Perimeter and Area'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 4,
+    "name": "Area of rectangle"
   },
   {
     "id": "vp-c4-mat-perimete-areaofsquare",
@@ -57,7 +65,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of square: use this relationship in the topic 'Perimeter and Area'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 4,
+    "name": "Area of square"
   },
   {
     "id": "vp-c4-mat-perimete-perimeterofr",
@@ -70,7 +80,9 @@
     "explanation": "Opposite sides are equal. Add length and breadth, then multiply by 2 for perimeter.",
     "example": "l = 8 cm, b = 5 cm → Area = 40 cm²; Perimeter = 26 cm.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 4,
+    "name": "Perimeter of rectangle"
   },
   {
     "id": "vp-c4-mat-perimete-perimeterofs",
@@ -83,7 +95,9 @@
     "explanation": "All four sides are equal. Area uses square units; perimeter uses linear units.",
     "example": "Side = 6 cm → Area = 36 cm²; Perimeter = 24 cm.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 4,
+    "name": "Perimeter of square"
   },
   {
     "id": "vp-c5-mat-averagea-areaoftriang",
@@ -96,7 +110,9 @@
     "explanation": "Height must be perpendicular (90°) to the chosen base.",
     "example": "base = 10 cm, height = 6 cm → Area = 30 cm².",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 5,
+    "name": "Area of triangle"
   },
   {
     "id": "vp-c5-mat-averagea-average",
@@ -108,7 +124,9 @@
     "tip": "Add all the values first, then divide by how many values there are.",
     "explanation": "Average: use this relationship in the topic 'Average and Triangle'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 5,
+    "name": "Average"
   },
   {
     "id": "vp-c6-mat-basics-areaofrectan",
@@ -120,7 +138,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of rectangle: use this relationship in the topic 'Basics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 6,
+    "name": "Area of rectangle"
   },
   {
     "id": "vp-c6-mat-basics-perimeterofs",
@@ -132,7 +152,9 @@
     "tip": "Perimeter or circumference measures the distance around the outside. Use linear units (cm, m).",
     "explanation": "Perimeter of square: use this relationship in the topic 'Basics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 6,
+    "name": "Perimeter of square"
   },
   {
     "id": "vp-c6-mat-basics-ratio",
@@ -144,7 +166,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Basics.",
     "explanation": "Ratio: use this relationship in the topic 'Basics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 6,
+    "name": "Ratio"
   },
   {
     "id": "vp-c6-sci-motion-speed",
@@ -156,7 +180,9 @@
     "tip": "Remember: speed = distance ÷ time. Convert units consistently before calculating.",
     "explanation": "Speed: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 6,
+    "name": "Speed"
   },
   {
     "id": "vp-c7-mat-legacy-circlecircumferenc",
@@ -169,7 +195,9 @@
     "explanation": "r is radius and d is diameter (d = 2r). Use π ≈ 22/7 or 3.14.",
     "example": "r = 7 cm → Circumference = 44 cm; Area = 154 cm².",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 7,
+    "name": "Circle Circumference & Area"
   },
   {
     "id": "vp-c7-mat-geometry-anglesumoftr",
@@ -181,7 +209,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Geometry and Mensuration.",
     "explanation": "Angle sum of triangle: use this relationship in the topic 'Geometry and Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Angle sum of triangle"
   },
   {
     "id": "vp-c7-mat-geometry-areaofcircle",
@@ -193,7 +223,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of circle: use this relationship in the topic 'Geometry and Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Area of circle"
   },
   {
     "id": "vp-c7-mat-geometry-areaofparall",
@@ -206,7 +238,9 @@
     "explanation": "Use the perpendicular height, not the slant side.",
     "example": "base = 8 cm, height = 5 cm → Area = 40 cm².",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 7,
+    "name": "Area of parallelogram"
   },
   {
     "id": "vp-c7-mat-geometry-areaoftriang",
@@ -218,7 +252,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of triangle: use this relationship in the topic 'Geometry and Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Area of triangle"
   },
   {
     "id": "vp-c7-mat-geometry-circumferenc",
@@ -230,7 +266,9 @@
     "tip": "Perimeter or circumference measures the distance around the outside. Use linear units (cm, m).",
     "explanation": "Circumference of circle: use this relationship in the topic 'Geometry and Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Circumference of circle"
   },
   {
     "id": "vp-c7-mat-geometry-pythagoras",
@@ -243,7 +281,9 @@
     "explanation": "Applies only to right-angled triangles. c is the hypotenuse, opposite the 90° angle.",
     "example": "a = 3, b = 4 → c = √(9 + 16) = 5.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 7,
+    "name": "Pythagoras"
   },
   {
     "id": "vp-c7-mat-percenta-amount",
@@ -255,7 +295,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Percentage and Interest.",
     "explanation": "Amount: use this relationship in the topic 'Percentage and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Amount"
   },
   {
     "id": "vp-c7-mat-percenta-percentage",
@@ -268,7 +310,9 @@
     "explanation": "Percent means per hundred.",
     "example": "25 out of 100 = 25%.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 7,
+    "name": "Percentage"
   },
   {
     "id": "vp-c7-mat-percenta-simpleintere",
@@ -281,7 +325,9 @@
     "explanation": "P = principal, R = annual rate in percent, T = time in years.",
     "example": "P = ₹1000, R = 5%, T = 2 years → SI = ₹100.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 7,
+    "name": "Simple interest"
   },
   {
     "id": "vp-c7-sci-motion-averagespeed",
@@ -293,7 +339,9 @@
     "tip": "Remember: speed = distance ÷ time. Convert units consistently before calculating.",
     "explanation": "Average speed: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Average speed"
   },
   {
     "id": "vp-c7-sci-motion-speed",
@@ -305,7 +353,9 @@
     "tip": "Remember: speed = distance ÷ time. Convert units consistently before calculating.",
     "explanation": "Speed: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 7,
+    "name": "Speed"
   },
   {
     "id": "vp-c8-mat-legacy-cubesurfaceareavol",
@@ -318,7 +368,9 @@
     "explanation": "A cube has six equal square faces. Volume is in cubic units.",
     "example": "a = 4 cm → TSA = 96 cm²; Volume = 64 cm³.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Cube: Surface Area & Volume"
   },
   {
     "id": "vp-c8-mat-legacy-cuboidsurfaceareav",
@@ -331,7 +383,9 @@
     "explanation": "l = length, b = breadth, h = height. LSA covers the four side faces.",
     "example": "l = 5 cm, b = 3 cm, h = 2 cm → Volume = 30 cm³; TSA = 62 cm².",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Cuboid: Surface Area & Volume"
   },
   {
     "id": "vp-c8-mat-legacy-rightcircularcylin",
@@ -344,7 +398,9 @@
     "explanation": "CSA is the curved surface. TSA includes the two circular ends.",
     "example": "r = 7 cm, h = 10 cm → Volume = 1540 cm³.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Right Circular Cylinder"
   },
   {
     "id": "vp-c8-mat-legacy-corealgebraicident",
@@ -357,7 +413,9 @@
     "explanation": "Use these identities to expand expressions or factorise without long multiplication.",
     "example": "102² = (100 + 2)² = 10404.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Core Algebraic Identities"
   },
   {
     "id": "vp-c8-mat-algebrai-ab2",
@@ -369,7 +427,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(a+b)^2: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "(a+b)^2"
   },
   {
     "id": "vp-c8-mat-algebrai-xaxb",
@@ -381,7 +441,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(x+a)(x+b): use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "(x+a)(x+b)"
   },
   {
     "id": "vp-c8-mat-algebrai-a2b2",
@@ -393,7 +455,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "a^2 - b^2: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "a^2 - b^2"
   },
   {
     "id": "vp-c8-mat-exponent-negativepowe",
@@ -405,7 +469,9 @@
     "tip": "Match the expression to the identity or exponent law before expanding or simplifying.",
     "explanation": "Negative power: use this relationship in the topic 'Exponents'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Negative power"
   },
   {
     "id": "vp-c8-mat-exponent-powerofpower",
@@ -417,7 +483,9 @@
     "tip": "Match the expression to the identity or exponent law before expanding or simplifying.",
     "explanation": "Power of power: use this relationship in the topic 'Exponents'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Power of power"
   },
   {
     "id": "vp-c8-mat-exponent-product",
@@ -429,7 +497,9 @@
     "tip": "Match the expression to the identity or exponent law before expanding or simplifying.",
     "explanation": "Product: use this relationship in the topic 'Exponents'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Product"
   },
   {
     "id": "vp-c8-mat-exponent-quotient",
@@ -441,7 +511,9 @@
     "tip": "Match the expression to the identity or exponent law before expanding or simplifying.",
     "explanation": "Quotient: use this relationship in the topic 'Exponents'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Quotient"
   },
   {
     "id": "vp-c8-mat-exponent-zeropower",
@@ -453,7 +525,9 @@
     "tip": "Match the expression to the identity or exponent law before expanding or simplifying.",
     "explanation": "Zero power: use this relationship in the topic 'Exponents'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Zero power"
   },
   {
     "id": "vp-c8-mat-mensurat-areaofrhombu",
@@ -465,7 +539,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of rhombus: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Area of rhombus"
   },
   {
     "id": "vp-c8-mat-mensurat-areaoftrapez",
@@ -478,7 +554,9 @@
     "explanation": "a and b are the parallel sides; h is the perpendicular distance between them.",
     "example": "a = 6 cm, b = 10 cm, h = 4 cm → Area = 32 cm².",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Area of trapezium"
   },
   {
     "id": "vp-c8-mat-mensurat-cubecsa",
@@ -490,7 +568,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cube CSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cube CSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cubetsa",
@@ -502,7 +582,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cube TSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cube TSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cubevolume",
@@ -514,7 +596,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cube volume: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cube volume"
   },
   {
     "id": "vp-c8-mat-mensurat-cuboidcsa",
@@ -526,7 +610,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cuboid CSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cuboid CSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cuboidtsa",
@@ -538,7 +624,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cuboid TSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cuboid TSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cuboidvolume",
@@ -550,7 +638,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cuboid volume: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cuboid volume"
   },
   {
     "id": "vp-c8-mat-mensurat-cylindercsa",
@@ -562,7 +652,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder CSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cylinder CSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cylindertsa",
@@ -574,7 +666,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder TSA: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cylinder TSA"
   },
   {
     "id": "vp-c8-mat-mensurat-cylindervolu",
@@ -586,7 +680,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cylinder volume: use this relationship in the topic 'Mensuration'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Cylinder volume"
   },
   {
     "id": "vp-c8-mat-profitlo-compoundinte",
@@ -598,7 +694,9 @@
     "tip": "Check that the rate is per year and the time is in years before substituting.",
     "explanation": "Compound interest amount: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Compound interest amount"
   },
   {
     "id": "vp-c8-mat-profitlo-compoundinte-2",
@@ -610,7 +708,9 @@
     "tip": "Check that the rate is per year and the time is in years before substituting.",
     "explanation": "Compound interest: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Compound interest"
   },
   {
     "id": "vp-c8-mat-profitlo-discount",
@@ -622,7 +722,9 @@
     "tip": "Percent means 'out of 100'. For profit or loss percentage, use cost price as the base.",
     "explanation": "Discount %: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Discount %"
   },
   {
     "id": "vp-c8-mat-profitlo-discount-2",
@@ -634,7 +736,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Profit, Loss and Interest.",
     "explanation": "Discount: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Discount"
   },
   {
     "id": "vp-c8-mat-profitlo-loss",
@@ -646,7 +750,9 @@
     "tip": "Percent means 'out of 100'. For profit or loss percentage, use cost price as the base.",
     "explanation": "Loss %: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Loss %"
   },
   {
     "id": "vp-c8-mat-profitlo-loss-2",
@@ -658,7 +764,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Profit, Loss and Interest.",
     "explanation": "Loss: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Loss"
   },
   {
     "id": "vp-c8-mat-profitlo-profit",
@@ -670,7 +778,9 @@
     "tip": "Percent means 'out of 100'. For profit or loss percentage, use cost price as the base.",
     "explanation": "Profit %: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Profit %"
   },
   {
     "id": "vp-c8-mat-profitlo-profit-2",
@@ -683,7 +793,9 @@
     "explanation": "CP = cost price and SP = selling price. Profit/loss percentage is calculated on CP.",
     "example": "CP = ₹200, SP = ₹250 → Profit = ₹50; Profit% = 25%.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Profit"
   },
   {
     "id": "vp-c8-mat-profitlo-simpleintere",
@@ -695,7 +807,9 @@
     "tip": "Check that the rate is per year and the time is in years before substituting.",
     "explanation": "Simple interest: use this relationship in the topic 'Profit, Loss and Interest'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Simple interest"
   },
   {
     "id": "vp-c8-mat-proporti-directpropor",
@@ -707,7 +821,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Proportion.",
     "explanation": "Direct proportion: use this relationship in the topic 'Proportion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Direct proportion"
   },
   {
     "id": "vp-c8-mat-proporti-inversepropo",
@@ -719,7 +835,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Proportion.",
     "explanation": "Inverse proportion: use this relationship in the topic 'Proportion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Inverse proportion"
   },
   {
     "id": "vp-c8-sci-forceand-pressure",
@@ -732,7 +850,9 @@
     "explanation": "The same force produces greater pressure when applied over a smaller area.",
     "example": "Force = 100 N over 2 m² → Pressure = 50 Pa.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 8,
+    "name": "Pressure"
   },
   {
     "id": "vp-c8-sci-forceand-speed",
@@ -744,7 +864,9 @@
     "tip": "Remember: speed = distance ÷ time. Convert units consistently before calculating.",
     "explanation": "Speed: use this relationship in the topic 'Force and Pressure'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 8,
+    "name": "Speed"
   },
   {
     "id": "vp-c9-mat-legacy-conesurfaceareavol",
@@ -757,7 +879,9 @@
     "explanation": "Use slant height l for curved surface area; use vertical height h for volume.",
     "example": "A cone has one-third the volume of a cylinder with the same base radius and height.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Cone: Surface Area & Volume"
   },
   {
     "id": "vp-c9-mat-algebrai-ab2",
@@ -769,7 +893,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(a+b)^2: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "(a+b)^2"
   },
   {
     "id": "vp-c9-mat-algebrai-ab3",
@@ -781,7 +907,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(a+b)^3: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "(a+b)^3"
   },
   {
     "id": "vp-c9-mat-algebrai-abc2",
@@ -793,7 +921,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(a+b+c)^2: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "(a+b+c)^2"
   },
   {
     "id": "vp-c9-mat-algebrai-xaxb",
@@ -805,7 +935,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "(x+a)(x+b): use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "(x+a)(x+b)"
   },
   {
     "id": "vp-c9-mat-algebrai-a2b2",
@@ -817,7 +949,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "a^2 - b^2: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "a^2 - b^2"
   },
   {
     "id": "vp-c9-mat-algebrai-a3b3",
@@ -829,7 +963,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "a^3 + b^3: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "a^3 + b^3"
   },
   {
     "id": "vp-c9-mat-algebrai-ifabc0",
@@ -841,7 +977,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Algebraic Identities.",
     "explanation": "If a+b+c = 0: use this relationship in the topic 'Algebraic Identities'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "If a+b+c = 0"
   },
   {
     "id": "vp-c9-mat-areaandh-areaoftriang",
@@ -853,7 +991,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of triangle: use this relationship in the topic 'Area and Heron's Formula'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Area of triangle"
   },
   {
     "id": "vp-c9-mat-areaandh-equilateralt",
@@ -865,7 +1005,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Equilateral triangle: use this relationship in the topic 'Area and Heron's Formula'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Equilateral triangle"
   },
   {
     "id": "vp-c9-mat-areaandh-heronsformul",
@@ -877,7 +1019,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Area and Heron's Formula.",
     "explanation": "Heron's formula: use this relationship in the topic 'Area and Heron's Formula'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Heron's formula"
   },
   {
     "id": "vp-c9-mat-areaandh-semiperimete",
@@ -889,7 +1033,9 @@
     "tip": "Perimeter or circumference measures the distance around the outside. Use linear units (cm, m).",
     "explanation": "Semi-perimeter: use this relationship in the topic 'Area and Heron's Formula'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Semi-perimeter"
   },
   {
     "id": "vp-c9-mat-statisti-mean",
@@ -901,7 +1047,9 @@
     "tip": "Add all the values first, then divide by how many values there are.",
     "explanation": "Mean: use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Mean"
   },
   {
     "id": "vp-c9-mat-statisti-range",
@@ -913,7 +1061,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Statistics.",
     "explanation": "Range: use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Range"
   },
   {
     "id": "vp-c9-mat-surfacea-conecsa",
@@ -925,7 +1075,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cone CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cone CSA"
   },
   {
     "id": "vp-c9-mat-surfacea-coneslanthei",
@@ -937,7 +1089,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Surface Areas and Volumes.",
     "explanation": "Cone slant height: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cone slant height"
   },
   {
     "id": "vp-c9-mat-surfacea-conetsa",
@@ -949,7 +1103,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cone TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cone TSA"
   },
   {
     "id": "vp-c9-mat-surfacea-conevolume",
@@ -961,7 +1117,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cone volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cone volume"
   },
   {
     "id": "vp-c9-mat-surfacea-cylindercsa",
@@ -973,7 +1131,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cylinder CSA"
   },
   {
     "id": "vp-c9-mat-surfacea-cylindertsa",
@@ -985,7 +1145,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cylinder TSA"
   },
   {
     "id": "vp-c9-mat-surfacea-cylindervolu",
@@ -997,7 +1159,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cylinder volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Cylinder volume"
   },
   {
     "id": "vp-c9-mat-surfacea-hemispherecs",
@@ -1009,7 +1173,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Hemisphere CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Hemisphere CSA"
   },
   {
     "id": "vp-c9-mat-surfacea-hemispherets",
@@ -1021,7 +1187,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Hemisphere TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Hemisphere TSA"
   },
   {
     "id": "vp-c9-mat-surfacea-hemispherevo",
@@ -1033,7 +1201,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Hemisphere volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Hemisphere volume"
   },
   {
     "id": "vp-c9-mat-surfacea-spheresurfac",
@@ -1046,7 +1216,9 @@
     "explanation": "A sphere has one curved surface and no flat faces.",
     "example": "For r = 3 cm, surface area = 36π cm² and volume = 36π cm³.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Sphere surface area"
   },
   {
     "id": "vp-c9-mat-surfacea-spherevolume",
@@ -1058,7 +1230,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Sphere volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Sphere volume"
   },
   {
     "id": "vp-c9-sci-atomsand-moles",
@@ -1070,7 +1244,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Atoms and Molecules.",
     "explanation": "Moles: use this relationship in the topic 'Atoms and Molecules'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Moles"
   },
   {
     "id": "vp-c9-sci-atomsand-numberofpart",
@@ -1082,7 +1258,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Atoms and Molecules.",
     "explanation": "Number of particles: use this relationship in the topic 'Atoms and Molecules'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Number of particles"
   },
   {
     "id": "vp-c9-sci-forcegra-density",
@@ -1095,7 +1273,9 @@
     "explanation": "Use consistent units. The SI units are mol for amount, kg/m³ for density and m³ for volume.",
     "example": "Water density is approximately 1000 kg/m³.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Density"
   },
   {
     "id": "vp-c9-sci-forcegra-force",
@@ -1107,7 +1287,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Force: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Force"
   },
   {
     "id": "vp-c9-sci-forcegra-gravitation",
@@ -1119,7 +1301,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Gravitation: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Gravitation"
   },
   {
     "id": "vp-c9-sci-forcegra-kineticenerg",
@@ -1132,7 +1316,9 @@
     "explanation": "m is mass in kg and v is speed in m/s. Velocity is squared.",
     "example": "Doubling speed makes kinetic energy four times as large.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Kinetic energy"
   },
   {
     "id": "vp-c9-sci-forcegra-momentum",
@@ -1145,7 +1331,9 @@
     "explanation": "Momentum and impulse have the same SI unit: kg·m/s or N·s.",
     "example": "m = 2 kg, v = 3 m/s → p = 6 kg·m/s.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Momentum"
   },
   {
     "id": "vp-c9-sci-forcegra-potentialene",
@@ -1157,7 +1345,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Potential energy: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Potential energy"
   },
   {
     "id": "vp-c9-sci-forcegra-power",
@@ -1169,7 +1359,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Power: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Power"
   },
   {
     "id": "vp-c9-sci-forcegra-pressure",
@@ -1181,7 +1373,9 @@
     "tip": "Pressure = force ÷ area. The same force produces greater pressure over a smaller area.",
     "explanation": "Pressure: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Pressure"
   },
   {
     "id": "vp-c9-sci-forcegra-weight",
@@ -1193,7 +1387,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Weight: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Weight"
   },
   {
     "id": "vp-c9-sci-forcegra-work",
@@ -1205,7 +1401,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Force, Gravitation, Work and Energy.",
     "explanation": "Work: use this relationship in the topic 'Force, Gravitation, Work and Energy'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Work"
   },
   {
     "id": "vp-c9-sci-legacy-specificheatcapaci",
@@ -1218,7 +1416,9 @@
     "explanation": "Q is heat energy, m is mass, c is specific heat capacity, and ΔT is temperature change.",
     "example": "Use kg for mass and K or °C for a temperature interval.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Specific Heat Capacity"
   },
   {
     "id": "vp-c9-sci-motion-acceleration",
@@ -1230,7 +1430,9 @@
     "tip": "Write down the known values with units first. Keep u (initial velocity), v (final velocity), a (acceleration), t (time), and s (displacement) distinct.",
     "explanation": "Acceleration: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Acceleration"
   },
   {
     "id": "vp-c9-sci-motion-distance",
@@ -1242,7 +1444,9 @@
     "tip": "Write down the known values with units first. Keep u (initial velocity), v (final velocity), a (acceleration), t (time), and s (displacement) distinct.",
     "explanation": "Distance: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Distance"
   },
   {
     "id": "vp-c9-sci-motion-speed",
@@ -1254,7 +1458,9 @@
     "tip": "Remember: speed = distance ÷ time. Convert units consistently before calculating.",
     "explanation": "Speed: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Speed"
   },
   {
     "id": "vp-c9-sci-motion-thirdequatio",
@@ -1266,7 +1472,9 @@
     "tip": "Write down the known values with units first. Keep u (initial velocity), v (final velocity), a (acceleration), t (time), and s (displacement) distinct.",
     "explanation": "Third equation: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Third equation"
   },
   {
     "id": "vp-c9-sci-motion-velocity",
@@ -1278,7 +1486,9 @@
     "tip": "Write down the known values with units first. Keep u (initial velocity), v (final velocity), a (acceleration), t (time), and s (displacement) distinct.",
     "explanation": "Velocity: use this relationship in the topic 'Motion'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 9,
+    "name": "Velocity"
   },
   {
     "id": "vp-c9-sci-legacy-frequencyandsiunit",
@@ -1291,7 +1501,9 @@
     "explanation": "Frequency tells how many complete vibrations occur each second.",
     "example": "20 vibrations in 4 s → 5 Hz.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 9,
+    "name": "Frequency and SI Unit"
   },
   {
     "id": "vp-c10-mat-areasrel-arclength",
@@ -1303,7 +1515,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Areas Related to Circles.",
     "explanation": "Arc length: use this relationship in the topic 'Areas Related to Circles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Arc length"
   },
   {
     "id": "vp-c10-mat-areasrel-areaofcircle",
@@ -1315,7 +1529,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of circle: use this relationship in the topic 'Areas Related to Circles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Area of circle"
   },
   {
     "id": "vp-c10-mat-areasrel-circumferenc",
@@ -1327,7 +1543,9 @@
     "tip": "Perimeter or circumference measures the distance around the outside. Use linear units (cm, m).",
     "explanation": "Circumference: use this relationship in the topic 'Areas Related to Circles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Circumference"
   },
   {
     "id": "vp-c10-mat-areasrel-sectorarea",
@@ -1339,7 +1557,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Sector area: use this relationship in the topic 'Areas Related to Circles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sector area"
   },
   {
     "id": "vp-c10-mat-areasrel-segmentarea",
@@ -1351,7 +1571,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Segment area: use this relationship in the topic 'Areas Related to Circles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Segment area"
   },
   {
     "id": "vp-c10-mat-legacy-arithmeticprogress",
@@ -1364,7 +1586,9 @@
     "explanation": "a is the first term, d is the common difference, and n is the term number.",
     "example": "2, 5, 8, 11... → a = 2, d = 3; fifth term = 14.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Arithmetic Progression (AP)"
   },
   {
     "id": "vp-c10-mat-arithmet-nthterm",
@@ -1376,7 +1600,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Arithmetic Progressions.",
     "explanation": "nth term: use this relationship in the topic 'Arithmetic Progressions'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "nth term"
   },
   {
     "id": "vp-c10-mat-arithmet-sumofnterms",
@@ -1388,7 +1614,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Arithmetic Progressions.",
     "explanation": "Sum of n terms: use this relationship in the topic 'Arithmetic Progressions'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sum of n terms"
   },
   {
     "id": "vp-c10-mat-arithmet-sumwithlastt",
@@ -1400,7 +1628,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Arithmetic Progressions.",
     "explanation": "Sum with last term: use this relationship in the topic 'Arithmetic Progressions'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sum with last term"
   },
   {
     "id": "vp-c10-mat-coordina-areaoftriang",
@@ -1412,7 +1642,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area of triangle: use this relationship in the topic 'Coordinate Geometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Area of triangle"
   },
   {
     "id": "vp-c10-mat-coordina-distance",
@@ -1424,7 +1656,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Coordinate Geometry.",
     "explanation": "Distance: use this relationship in the topic 'Coordinate Geometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Distance"
   },
   {
     "id": "vp-c10-mat-coordina-midpoint",
@@ -1436,7 +1670,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Coordinate Geometry.",
     "explanation": "Midpoint: use this relationship in the topic 'Coordinate Geometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Midpoint"
   },
   {
     "id": "vp-c10-mat-coordina-sectionformu",
@@ -1448,7 +1684,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Coordinate Geometry.",
     "explanation": "Section formula: use this relationship in the topic 'Coordinate Geometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Section formula"
   },
   {
     "id": "vp-c10-mat-pairofli-infinitesolu",
@@ -1460,7 +1698,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Pair of Linear Equations.",
     "explanation": "Infinite solutions: use this relationship in the topic 'Pair of Linear Equations'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Infinite solutions"
   },
   {
     "id": "vp-c10-mat-pairofli-nosolution",
@@ -1472,7 +1712,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Pair of Linear Equations.",
     "explanation": "No solution: use this relationship in the topic 'Pair of Linear Equations'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "No solution"
   },
   {
     "id": "vp-c10-mat-pairofli-uniquesoluti",
@@ -1484,7 +1726,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Pair of Linear Equations.",
     "explanation": "Unique solution: use this relationship in the topic 'Pair of Linear Equations'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Unique solution"
   },
   {
     "id": "vp-c10-mat-polynomi-productofzer",
@@ -1496,7 +1740,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Polynomials.",
     "explanation": "Product of zeros: use this relationship in the topic 'Polynomials'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Product of zeros"
   },
   {
     "id": "vp-c10-mat-polynomi-sumofzeros",
@@ -1508,7 +1754,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Polynomials.",
     "explanation": "Sum of zeros: use this relationship in the topic 'Polynomials'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sum of zeros"
   },
   {
     "id": "vp-c10-mat-probabil-complement",
@@ -1520,7 +1768,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Probability.",
     "explanation": "Complement: use this relationship in the topic 'Probability'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Complement"
   },
   {
     "id": "vp-c10-mat-probabil-probability",
@@ -1532,7 +1782,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Probability.",
     "explanation": "Probability: use this relationship in the topic 'Probability'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Probability"
   },
   {
     "id": "vp-c10-mat-probabil-range",
@@ -1544,7 +1796,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Probability.",
     "explanation": "Range: use this relationship in the topic 'Probability'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Range"
   },
   {
     "id": "vp-c10-mat-legacy-quadraticformula",
@@ -1557,7 +1811,9 @@
     "explanation": "For ax² + bx + c = 0, first calculate D = b² − 4ac to determine the nature of roots.",
     "example": "For x² − 5x + 6 = 0, D = 1 and roots are 2 and 3.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Quadratic Formula"
   },
   {
     "id": "vp-c10-mat-quadrati-discriminant",
@@ -1569,7 +1825,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Quadratic Equations.",
     "explanation": "Discriminant: use this relationship in the topic 'Quadratic Equations'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Discriminant"
   },
   {
     "id": "vp-c10-mat-quadrati-roots",
@@ -1581,7 +1839,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Quadratic Equations.",
     "explanation": "Roots: use this relationship in the topic 'Quadratic Equations'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Roots"
   },
   {
     "id": "vp-c10-mat-realnumb-euclidsdivis",
@@ -1593,7 +1853,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Real Numbers.",
     "explanation": "Euclid's division: use this relationship in the topic 'Real Numbers'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Euclid's division"
   },
   {
     "id": "vp-c10-mat-realnumb-hcflcmrelati",
@@ -1605,7 +1867,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Real Numbers.",
     "explanation": "HCF-LCM relation: use this relationship in the topic 'Real Numbers'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "HCF-LCM relation"
   },
   {
     "id": "vp-c10-mat-statisti-empiricalrel",
@@ -1617,7 +1881,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Statistics.",
     "explanation": "Empirical relation: use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Empirical relation"
   },
   {
     "id": "vp-c10-mat-statisti-meanassumedm",
@@ -1629,7 +1895,9 @@
     "tip": "Add all the values first, then divide by how many values there are.",
     "explanation": "Mean (assumed mean): use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Mean (assumed mean)"
   },
   {
     "id": "vp-c10-mat-statisti-meandirect",
@@ -1641,7 +1909,9 @@
     "tip": "Add all the values first, then divide by how many values there are.",
     "explanation": "Mean (direct): use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Mean (direct)"
   },
   {
     "id": "vp-c10-mat-statisti-median",
@@ -1653,7 +1923,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Statistics.",
     "explanation": "Median: use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Median"
   },
   {
     "id": "vp-c10-mat-statisti-mode",
@@ -1665,7 +1937,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Statistics.",
     "explanation": "Mode: use this relationship in the topic 'Statistics'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Mode"
   },
   {
     "id": "vp-c10-mat-surfacea-conecsa",
@@ -1677,7 +1951,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cone CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cone CSA"
   },
   {
     "id": "vp-c10-mat-surfacea-coneslanthei",
@@ -1689,7 +1965,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Surface Areas and Volumes.",
     "explanation": "Cone slant height: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cone slant height"
   },
   {
     "id": "vp-c10-mat-surfacea-conetsa",
@@ -1701,7 +1979,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cone TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cone TSA"
   },
   {
     "id": "vp-c10-mat-surfacea-conevolume",
@@ -1713,7 +1993,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cone volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cone volume"
   },
   {
     "id": "vp-c10-mat-surfacea-cylindercsa",
@@ -1725,7 +2007,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cylinder CSA"
   },
   {
     "id": "vp-c10-mat-surfacea-cylindertsa",
@@ -1737,7 +2021,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Cylinder TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cylinder TSA"
   },
   {
     "id": "vp-c10-mat-surfacea-cylindervolu",
@@ -1749,7 +2035,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Cylinder volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Cylinder volume"
   },
   {
     "id": "vp-c10-mat-surfacea-hemispherecs",
@@ -1761,7 +2049,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Hemisphere CSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Hemisphere CSA"
   },
   {
     "id": "vp-c10-mat-surfacea-hemispherets",
@@ -1773,7 +2063,9 @@
     "tip": "Surface area is measured in square units. Identify whether the question asks for curved/lateral area or total area.",
     "explanation": "Hemisphere TSA: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Hemisphere TSA"
   },
   {
     "id": "vp-c10-mat-surfacea-hemispherevo",
@@ -1785,7 +2077,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Hemisphere volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Hemisphere volume"
   },
   {
     "id": "vp-c10-mat-surfacea-spheresurfac",
@@ -1797,7 +2091,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Sphere surface area: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sphere surface area"
   },
   {
     "id": "vp-c10-mat-surfacea-spherevolume",
@@ -1809,7 +2105,9 @@
     "tip": "Volume measures the space occupied. Write the answer in cubic units (for example, cm³).",
     "explanation": "Sphere volume: use this relationship in the topic 'Surface Areas and Volumes'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Sphere volume"
   },
   {
     "id": "vp-c10-mat-triangle-arearatioofs",
@@ -1821,7 +2119,9 @@
     "tip": "Check that all measurements use the same unit. Area is written in square units (for example, cm²).",
     "explanation": "Area ratio of similar triangles: use this relationship in the topic 'Triangles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Area ratio of similar triangles"
   },
   {
     "id": "vp-c10-mat-triangle-bpt",
@@ -1833,7 +2133,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Triangles.",
     "explanation": "BPT: use this relationship in the topic 'Triangles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "BPT"
   },
   {
     "id": "vp-c10-mat-triangle-pythagoras",
@@ -1845,7 +2147,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Triangles.",
     "explanation": "Pythagoras: use this relationship in the topic 'Triangles'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Pythagoras"
   },
   {
     "id": "vp-c10-mat-legacy-basictrigonometric",
@@ -1858,7 +2162,9 @@
     "explanation": "For an acute angle in a right triangle: P = opposite, B = adjacent, H = hypotenuse.",
     "example": "Also: 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ.",
     "source": "existing_formulas.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Basic Trigonometric Ratios & Identities"
   },
   {
     "id": "vp-c10-mat-trigonom-complementar",
@@ -1870,7 +2176,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "Complementary angles: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Complementary angles"
   },
   {
     "id": "vp-c10-mat-trigonom-cosa",
@@ -1882,7 +2190,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "cos A: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "cos A"
   },
   {
     "id": "vp-c10-mat-trigonom-heightfromdi",
@@ -1894,7 +2204,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "Height from distance: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Height from distance"
   },
   {
     "id": "vp-c10-mat-trigonom-identity1",
@@ -1906,7 +2218,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "Identity 1: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Identity 1"
   },
   {
     "id": "vp-c10-mat-trigonom-identity2",
@@ -1918,7 +2232,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "Identity 2: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Identity 2"
   },
   {
     "id": "vp-c10-mat-trigonom-identity3",
@@ -1930,7 +2246,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "Identity 3: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Identity 3"
   },
   {
     "id": "vp-c10-mat-trigonom-sina",
@@ -1942,7 +2260,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "sin A: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "sin A"
   },
   {
     "id": "vp-c10-mat-trigonom-tana",
@@ -1954,7 +2274,9 @@
     "tip": "Use SOH–CAH–TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
     "explanation": "tan A: use this relationship in the topic 'Trigonometry'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "tan A"
   },
   {
     "id": "vp-c10-sci-electric-1kwh",
@@ -1966,7 +2288,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "1 kWh: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "1 kWh"
   },
   {
     "id": "vp-c10-sci-electric-current",
@@ -1978,7 +2302,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "Current: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Current"
   },
   {
     "id": "vp-c10-sci-electric-energy",
@@ -1990,7 +2316,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "Energy: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Energy"
   },
   {
     "id": "vp-c10-sci-electric-heatingeffec",
@@ -2002,7 +2330,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "Heating effect: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Heating effect"
   },
   {
     "id": "vp-c10-sci-electric-ohmslaw",
@@ -2015,7 +2345,9 @@
     "explanation": "V = voltage (volt), I = current (ampere), R = resistance (ohm).",
     "example": "I = 2 A and R = 5 Ω → V = 10 V.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Ohm's law"
   },
   {
     "id": "vp-c10-sci-electric-parallel",
@@ -2027,7 +2359,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "Parallel: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Parallel"
   },
   {
     "id": "vp-c10-sci-electric-power",
@@ -2040,7 +2374,9 @@
     "explanation": "Convert focal length to metres before calculating lens power. Convex lenses have positive power.",
     "example": "f = +0.5 m → P = +2 D.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Power"
   },
   {
     "id": "vp-c10-sci-electric-resistance",
@@ -2053,7 +2389,9 @@
     "explanation": "Resistance is measured in Ω; resistivity is a material property measured in Ω·m.",
     "example": "If R = 2 Ω, A = 0.5 m² and l = 1 m, then ρ = 1 Ω·m.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Resistance"
   },
   {
     "id": "vp-c10-sci-electric-series",
@@ -2065,7 +2403,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Electricity.",
     "explanation": "Series: use this relationship in the topic 'Electricity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Series"
   },
   {
     "id": "vp-c10-sci-environm-10percentlaw",
@@ -2077,7 +2417,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Environment.",
     "explanation": "10 percent law: use this relationship in the topic 'Environment'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "10 percent law"
   },
   {
     "id": "vp-c10-sci-heredity-dihybridf2ra",
@@ -2089,7 +2431,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Heredity.",
     "explanation": "Dihybrid F2 ratio: use this relationship in the topic 'Heredity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Dihybrid F2 ratio"
   },
   {
     "id": "vp-c10-sci-heredity-monohybridf2",
@@ -2101,7 +2445,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Heredity.",
     "explanation": "Monohybrid F2 genotype ratio: use this relationship in the topic 'Heredity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Monohybrid F2 genotype ratio"
   },
   {
     "id": "vp-c10-sci-heredity-monohybridf2-2",
@@ -2113,7 +2459,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Heredity.",
     "explanation": "Monohybrid F2 phenotype ratio: use this relationship in the topic 'Heredity'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Monohybrid F2 phenotype ratio"
   },
   {
     "id": "vp-c10-sci-light-lensformula",
@@ -2125,7 +2473,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Lens formula: use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Lens formula"
   },
   {
     "id": "vp-c10-sci-light-magnificatio",
@@ -2137,7 +2487,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Magnification (lens): use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Magnification (lens)"
   },
   {
     "id": "vp-c10-sci-light-magnificatio-2",
@@ -2149,7 +2501,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Magnification (mirror): use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Magnification (mirror)"
   },
   {
     "id": "vp-c10-sci-light-mirrorfocall",
@@ -2161,7 +2515,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Mirror focal length: use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Mirror focal length"
   },
   {
     "id": "vp-c10-sci-light-mirrorformul",
@@ -2174,7 +2530,9 @@
     "explanation": "Use the Cartesian sign convention consistently for mirrors.",
     "example": "Magnification compares image height with object height.",
     "source": "important_formulas_class3_to_10.json",
-    "legacy_enriched": true
+    "legacy_enriched": true,
+    "class": 10,
+    "name": "Mirror formula"
   },
   {
     "id": "vp-c10-sci-light-poweroflens",
@@ -2186,7 +2544,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Power of lens: use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Power of lens"
   },
   {
     "id": "vp-c10-sci-light-refractivein",
@@ -2198,7 +2558,9 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Refractive index: use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Refractive index"
   },
   {
     "id": "vp-c10-sci-light-snellslaw",
@@ -2210,6 +2572,932 @@
     "tip": "Read the symbols carefully and substitute the given values in the correct places. Topic: Light.",
     "explanation": "Snell's law: use this relationship in the topic 'Light'.",
     "example": "",
-    "source": "important_formulas_class3_to_10.json"
+    "source": "important_formulas_class3_to_10.json",
+    "class": 10,
+    "name": "Snell's law"
+  },
+  {
+    "class": 3,
+    "subject": "Maths",
+    "topic": "Units",
+    "name": "Length",
+    "formula": "1 m = 100 cm"
+  },
+  {
+    "class": 3,
+    "subject": "Maths",
+    "topic": "Units",
+    "name": "Weight",
+    "formula": "1 kg = 1000 g"
+  },
+  {
+    "class": 3,
+    "subject": "Maths",
+    "topic": "Units",
+    "name": "Liquid",
+    "formula": "1 l = 1000 ml"
+  },
+  {
+    "class": 4,
+    "subject": "Maths",
+    "topic": "Perimeter and Area",
+    "name": "Perimeter of rectangle",
+    "formula": "2 x (l + b)"
+  },
+  {
+    "class": 4,
+    "subject": "Maths",
+    "topic": "Perimeter and Area",
+    "name": "Area of rectangle",
+    "formula": "l x b"
+  },
+  {
+    "class": 4,
+    "subject": "Maths",
+    "topic": "Perimeter and Area",
+    "name": "Perimeter of square",
+    "formula": "4 x side"
+  },
+  {
+    "class": 4,
+    "subject": "Maths",
+    "topic": "Perimeter and Area",
+    "name": "Area of square",
+    "formula": "side x side"
+  },
+  {
+    "class": 5,
+    "subject": "Maths",
+    "topic": "Average and Triangle",
+    "name": "Average",
+    "formula": "Sum of values / number of values"
+  },
+  {
+    "class": 5,
+    "subject": "Maths",
+    "topic": "Average and Triangle",
+    "name": "Area of triangle",
+    "formula": "1/2 x base x height"
+  },
+  {
+    "class": 6,
+    "subject": "Maths",
+    "topic": "Basics",
+    "name": "Ratio",
+    "formula": "a : b = a/b"
+  },
+  {
+    "class": 6,
+    "subject": "Maths",
+    "topic": "Basics",
+    "name": "Perimeter of square",
+    "formula": "4 x side"
+  },
+  {
+    "class": 6,
+    "subject": "Maths",
+    "topic": "Basics",
+    "name": "Area of rectangle",
+    "formula": "l x b"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Percentage and Interest",
+    "name": "Percentage",
+    "formula": "(Part / Whole) x 100"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Percentage and Interest",
+    "name": "Simple interest",
+    "formula": "SI = P x R x T / 100"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Percentage and Interest",
+    "name": "Amount",
+    "formula": "A = P + SI"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Pythagoras",
+    "formula": "h^2 = b^2 + p^2"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Angle sum of triangle",
+    "formula": "A + B + C = 180 deg"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Area of parallelogram",
+    "formula": "base x height"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Area of triangle",
+    "formula": "1/2 x b x h"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Circumference of circle",
+    "formula": "2 x pi x r"
+  },
+  {
+    "class": 7,
+    "subject": "Maths",
+    "topic": "Geometry and Mensuration",
+    "name": "Area of circle",
+    "formula": "pi x r^2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Exponents",
+    "name": "Product",
+    "formula": "a^m x a^n = a^(m+n)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Exponents",
+    "name": "Quotient",
+    "formula": "a^m / a^n = a^(m-n)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Exponents",
+    "name": "Power of power",
+    "formula": "(a^m)^n = a^(mn)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Exponents",
+    "name": "Zero power",
+    "formula": "a^0 = 1"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Exponents",
+    "name": "Negative power",
+    "formula": "a^(-m) = 1 / a^m"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a+b)^2",
+    "formula": "a^2 + 2ab + b^2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a-b)^2",
+    "formula": "a^2 - 2ab + b^2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "a^2 - b^2",
+    "formula": "(a+b)(a-b)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(x+a)(x+b)",
+    "formula": "x^2 + (a+b)x + ab"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Profit",
+    "formula": "SP - CP"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Loss",
+    "formula": "CP - SP"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Profit %",
+    "formula": "(Profit / CP) x 100"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Loss %",
+    "formula": "(Loss / CP) x 100"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Discount",
+    "formula": "Marked price - Selling price"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Discount %",
+    "formula": "(Discount / Marked price) x 100"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Simple interest",
+    "formula": "SI = P x R x T / 100"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Compound interest amount",
+    "formula": "A = P (1 + R/100)^n"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Profit, Loss and Interest",
+    "name": "Compound interest",
+    "formula": "CI = A - P"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Area of trapezium",
+    "formula": "1/2 x (a + b) x h"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Area of rhombus",
+    "formula": "1/2 x d1 x d2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cuboid volume",
+    "formula": "l x b x h"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cuboid TSA",
+    "formula": "2(lb + bh + hl)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cuboid CSA",
+    "formula": "2h(l + b)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cube volume",
+    "formula": "a^3"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cube TSA",
+    "formula": "6a^2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cube CSA",
+    "formula": "4a^2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cylinder volume",
+    "formula": "pi r^2 h"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cylinder CSA",
+    "formula": "2 pi r h"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Mensuration",
+    "name": "Cylinder TSA",
+    "formula": "2 pi r (r + h)"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Proportion",
+    "name": "Direct proportion",
+    "formula": "x1 / y1 = x2 / y2"
+  },
+  {
+    "class": 8,
+    "subject": "Maths",
+    "topic": "Proportion",
+    "name": "Inverse proportion",
+    "formula": "x1 x y1 = x2 x y2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a+b)^2",
+    "formula": "a^2 + 2ab + b^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a-b)^2",
+    "formula": "a^2 - 2ab + b^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "a^2 - b^2",
+    "formula": "(a+b)(a-b)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(x+a)(x+b)",
+    "formula": "x^2 + (a+b)x + ab"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a+b+c)^2",
+    "formula": "a^2 + b^2 + c^2 + 2ab + 2bc + 2ca"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a+b)^3",
+    "formula": "a^3 + b^3 + 3ab(a+b)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "(a-b)^3",
+    "formula": "a^3 - b^3 - 3ab(a-b)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "a^3 + b^3",
+    "formula": "(a+b)(a^2 - ab + b^2)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "a^3 - b^3",
+    "formula": "(a-b)(a^2 + ab + b^2)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Algebraic Identities",
+    "name": "If a+b+c = 0",
+    "formula": "a^3 + b^3 + c^3 = 3abc"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Area and Heron's Formula",
+    "name": "Area of triangle",
+    "formula": "1/2 x b x h"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Area and Heron's Formula",
+    "name": "Semi-perimeter",
+    "formula": "s = (a + b + c) / 2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Area and Heron's Formula",
+    "name": "Heron's formula",
+    "formula": "Area = sqrt(s(s-a)(s-b)(s-c))"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Area and Heron's Formula",
+    "name": "Equilateral triangle",
+    "formula": "Area = (sqrt3 / 4) x a^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder CSA",
+    "formula": "2 pi r h"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder TSA",
+    "formula": "2 pi r (r + h)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder volume",
+    "formula": "pi r^2 h"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone slant height",
+    "formula": "l = sqrt(r^2 + h^2)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone CSA",
+    "formula": "pi r l"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone TSA",
+    "formula": "pi r (r + l)"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone volume",
+    "formula": "1/3 pi r^2 h"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Sphere surface area",
+    "formula": "4 pi r^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Sphere volume",
+    "formula": "4/3 pi r^3"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere CSA",
+    "formula": "2 pi r^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere TSA",
+    "formula": "3 pi r^2"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere volume",
+    "formula": "2/3 pi r^3"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Mean",
+    "formula": "Sum of values / number of values"
+  },
+  {
+    "class": 9,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Range",
+    "formula": "Highest value - Lowest value"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Real Numbers",
+    "name": "HCF-LCM relation",
+    "formula": "HCF x LCM = a x b"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Real Numbers",
+    "name": "Euclid's division",
+    "formula": "a = bq + r"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Polynomials",
+    "name": "Sum of zeros",
+    "formula": "alpha + beta = -b/a"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Polynomials",
+    "name": "Product of zeros",
+    "formula": "alpha x beta = c/a"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Quadratic Equations",
+    "name": "Discriminant",
+    "formula": "D = b^2 - 4ac"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Quadratic Equations",
+    "name": "Roots",
+    "formula": "x = (-b +- sqrt(D)) / 2a"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Arithmetic Progressions",
+    "name": "nth term",
+    "formula": "an = a + (n-1)d"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Arithmetic Progressions",
+    "name": "Sum of n terms",
+    "formula": "Sn = n/2 [2a + (n-1)d]"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Arithmetic Progressions",
+    "name": "Sum with last term",
+    "formula": "Sn = n/2 (a + l)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Pair of Linear Equations",
+    "name": "Unique solution",
+    "formula": "a1/a2 != b1/b2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Pair of Linear Equations",
+    "name": "No solution",
+    "formula": "a1/a2 = b1/b2 != c1/c2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Pair of Linear Equations",
+    "name": "Infinite solutions",
+    "formula": "a1/a2 = b1/b2 = c1/c2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Triangles",
+    "name": "BPT",
+    "formula": "AD/DB = AE/EC"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Triangles",
+    "name": "Area ratio of similar triangles",
+    "formula": "ar(T1)/ar(T2) = (side1/side2)^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Triangles",
+    "name": "Pythagoras",
+    "formula": "h^2 = b^2 + p^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Coordinate Geometry",
+    "name": "Distance",
+    "formula": "sqrt((x2-x1)^2 + (y2-y1)^2)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Coordinate Geometry",
+    "name": "Midpoint",
+    "formula": "((x1+x2)/2, (y1+y2)/2)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Coordinate Geometry",
+    "name": "Section formula",
+    "formula": "((m1x2+m2x1)/(m1+m2), (m1y2+m2y1)/(m1+m2))"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Coordinate Geometry",
+    "name": "Area of triangle",
+    "formula": "1/2 |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "sin A",
+    "formula": "opposite / hypotenuse"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "cos A",
+    "formula": "adjacent / hypotenuse"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "tan A",
+    "formula": "opposite / adjacent = sin A / cos A"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "Identity 1",
+    "formula": "sin^2 A + cos^2 A = 1"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "Identity 2",
+    "formula": "1 + tan^2 A = sec^2 A"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "Identity 3",
+    "formula": "1 + cot^2 A = cosec^2 A"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "Complementary angles",
+    "formula": "sin(90-A) = cos A, tan(90-A) = cot A"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Trigonometry",
+    "name": "Height from distance",
+    "formula": "h = d x tan(theta)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Areas Related to Circles",
+    "name": "Circumference",
+    "formula": "2 pi r"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Areas Related to Circles",
+    "name": "Area of circle",
+    "formula": "pi r^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Areas Related to Circles",
+    "name": "Arc length",
+    "formula": "(theta/360) x 2 pi r"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Areas Related to Circles",
+    "name": "Sector area",
+    "formula": "(theta/360) x pi r^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Areas Related to Circles",
+    "name": "Segment area",
+    "formula": "Sector area - Triangle area"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder CSA",
+    "formula": "2 pi r h"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder TSA",
+    "formula": "2 pi r (r + h)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cylinder volume",
+    "formula": "pi r^2 h"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone slant height",
+    "formula": "l = sqrt(r^2 + h^2)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone CSA",
+    "formula": "pi r l"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone TSA",
+    "formula": "pi r (r + l)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Cone volume",
+    "formula": "1/3 pi r^2 h"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Sphere surface area",
+    "formula": "4 pi r^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Sphere volume",
+    "formula": "4/3 pi r^3"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere CSA",
+    "formula": "2 pi r^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere TSA",
+    "formula": "3 pi r^2"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Surface Areas and Volumes",
+    "name": "Hemisphere volume",
+    "formula": "2/3 pi r^3"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Mean (direct)",
+    "formula": "sum(fx) / sum(f)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Mean (assumed mean)",
+    "formula": "a + sum(fd) / sum(f)"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Median",
+    "formula": "l + ((n/2 - cf) / f) x h"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Mode",
+    "formula": "l + ((f1 - f0) / (2f1 - f0 - f2)) x h"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Statistics",
+    "name": "Empirical relation",
+    "formula": "Mode = 3 Median - 2 Mean"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Probability",
+    "name": "Probability",
+    "formula": "P(E) = favourable outcomes / total outcomes"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Probability",
+    "name": "Range",
+    "formula": "0 <= P(E) <= 1"
+  },
+  {
+    "class": 10,
+    "subject": "Maths",
+    "topic": "Probability",
+    "name": "Complement",
+    "formula": "P(E) + P(not E) = 1"
   }
 ]

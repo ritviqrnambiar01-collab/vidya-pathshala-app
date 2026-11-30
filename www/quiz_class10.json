@@ -1,0 +1,1546 @@
+{
+  "board": "Karnataka State Board (SSLC / Class 10)",
+  "class": 10,
+  "how_to_read": "options[0] is always the correct answer. Shuffle the options at runtime. Every question has a short explanation and a light-hearted 'fun' line to show after answering.",
+  "source_note": "Questions are original. They were written to match the topics and the style of the Karnataka SSLC model question papers 2026-27 (Maths 81-E, Science 83-E, Social Science 85-E, Kannada Second Language 33K). Not copied from the papers. Please verify before release.",
+  "exam_pattern_from_model_papers": {
+    "Maths": {
+      "total_questions": 38,
+      "max_marks": 80,
+      "time": "3 hours 15 minutes (includes 15 minutes reading)",
+      "sections": [
+        {
+          "section": "I",
+          "type": "MCQ",
+          "questions": 8,
+          "marks_each": 1
+        },
+        {
+          "section": "II",
+          "type": "One-line answers",
+          "questions": 8,
+          "marks_each": 1
+        },
+        {
+          "section": "III",
+          "type": "Short answers",
+          "questions": 8,
+          "marks_each": 2
+        },
+        {
+          "section": "IV",
+          "type": "Medium answers",
+          "questions": 9,
+          "marks_each": 3
+        },
+        {
+          "section": "V",
+          "type": "Long answers",
+          "questions": 4,
+          "marks_each": 4
+        },
+        {
+          "section": "VI",
+          "type": "Very long answer",
+          "questions": 1,
+          "marks_each": 5
+        }
+      ]
+    },
+    "Social Science": {
+      "total_questions": 38,
+      "max_marks": 80,
+      "time": "3 hours 15 minutes (includes 15 minutes reading)",
+      "sections": [
+        {
+          "section": "I",
+          "type": "MCQ",
+          "questions": 8,
+          "marks_each": 1
+        },
+        {
+          "section": "II",
+          "type": "One-sentence answers",
+          "questions": 8,
+          "marks_each": 1
+        },
+        {
+          "section": "III",
+          "type": "Two to four sentences",
+          "questions": 8,
+          "marks_each": 2
+        },
+        {
+          "section": "IV",
+          "type": "About six sentences",
+          "questions": 9,
+          "marks_each": 3
+        },
+        {
+          "section": "V",
+          "type": "About eight sentences",
+          "questions": 4,
+          "marks_each": 4
+        },
+        {
+          "section": "VI",
+          "type": "Map marking (any 5 of 10)",
+          "questions": 5,
+          "marks_each": 1
+        }
+      ]
+    },
+    "Science": {
+      "total_questions": 38,
+      "max_marks": 80,
+      "time": "3 hours 15 minutes (includes 15 minutes reading)",
+      "parts": [
+        "Part A Physics",
+        "Part B Chemistry",
+        "Part C Biology"
+      ],
+      "note": "Each part has MCQs, one-line answers and short and long answers. Exact section marks not confirmed."
+    },
+    "Kannada (Second Language)": {
+      "total_questions": 38,
+      "max_marks": 80,
+      "time": "3 hours (includes 15 minutes reading)"
+    }
+  },
+  "subjects": [
+    {
+      "subject": "Maths",
+      "questions": [
+        {
+          "topic": "Pair of Linear Equations",
+          "difficulty": "easy",
+          "q": "If a1/a2 is not equal to b1/b2, the pair of linear equations has…",
+          "options": [
+            "exactly one solution",
+            "no solution",
+            "infinitely many solutions",
+            "exactly two solutions"
+          ],
+          "explanation": "Different ratios mean the two lines cross at a single point.",
+          "fun": "Two lines that disagree meet once, like two friends choosing a canteen snack.",
+          "id": "c10_m_q01"
+        },
+        {
+          "topic": "Polynomials",
+          "difficulty": "easy",
+          "q": "The graph of a linear polynomial cuts the x-axis at (5, 0). The polynomial is…",
+          "options": [
+            "p(x) = x − 5",
+            "p(x) = x + 5",
+            "p(x) = 5x",
+            "p(x) = 5"
+          ],
+          "explanation": "The zero is x = 5, so (x − 5) is the factor.",
+          "fun": "Zero means where the graph says hello to the x-axis.",
+          "id": "c10_m_q02"
+        },
+        {
+          "topic": "Quadratic Equations",
+          "difficulty": "medium",
+          "q": "If x² + 8x + k = 0 has real and equal roots, then k = ?",
+          "options": [
+            "16",
+            "8",
+            "64",
+            "−16"
+          ],
+          "explanation": "Equal roots mean D = 0: 64 − 4k = 0, so k = 16.",
+          "fun": "D = 0: the roots are twins.",
+          "id": "c10_m_q03"
+        },
+        {
+          "topic": "Arithmetic Progressions",
+          "difficulty": "easy",
+          "q": "The common difference of the AP 12, 9, 6, 3, … is",
+          "options": [
+            "−3",
+            "3",
+            "9",
+            "−12"
+          ],
+          "explanation": "d = second term − first term = 9 − 12 = −3.",
+          "fun": "The numbers are walking downstairs, so d is negative.",
+          "id": "c10_m_q04"
+        },
+        {
+          "topic": "Arithmetic Progressions",
+          "difficulty": "medium",
+          "q": "The 10th term of the AP 2, 5, 8, … is",
+          "options": [
+            "29",
+            "32",
+            "27",
+            "30"
+          ],
+          "explanation": "a10 = a + 9d = 2 + 9 × 3 = 29.",
+          "fun": "Nine jumps of 3 from 2, and you land on 29.",
+          "id": "c10_m_q05"
+        },
+        {
+          "topic": "Trigonometry",
+          "difficulty": "easy",
+          "q": "sin 30° × cos 60° = ?",
+          "options": [
+            "1/4",
+            "1/2",
+            "1",
+            "3/4"
+          ],
+          "explanation": "(1/2) × (1/2) = 1/4.",
+          "fun": "Half of a half is a quarter. Samosa maths.",
+          "id": "c10_m_q06"
+        },
+        {
+          "topic": "Surface Areas and Volumes",
+          "difficulty": "medium",
+          "q": "A cone and a cylinder have the same radius and equal volumes. If the cylinder is 9 cm tall, the cone’s height is",
+          "options": [
+            "27 cm",
+            "3 cm",
+            "9 cm",
+            "18 cm"
+          ],
+          "explanation": "πr²h = (1/3)πr²H gives H = 3h = 27 cm.",
+          "fun": "A cone needs to be three times taller to carry the same load.",
+          "id": "c10_m_q07"
+        },
+        {
+          "topic": "Statistics",
+          "difficulty": "easy",
+          "q": "Class intervals 0–10, 10–20, 20–30, 30–40 have frequencies 5, 9, 14, 6. The lower limit of the modal class is",
+          "options": [
+            "20",
+            "10",
+            "30",
+            "0"
+          ],
+          "explanation": "Highest frequency 14 is in 20–30, so the lower limit is 20.",
+          "fun": "The modal class is the most popular kid in the table.",
+          "id": "c10_m_q08"
+        },
+        {
+          "topic": "Real Numbers",
+          "difficulty": "easy",
+          "q": "The LCM of 12 and 18 is",
+          "options": [
+            "36",
+            "6",
+            "72",
+            "216"
+          ],
+          "explanation": "12 = 2²×3 and 18 = 2×3². LCM = 2²×3² = 36.",
+          "fun": "HCF is small and shy, LCM is big and loud.",
+          "id": "c10_m_q09"
+        },
+        {
+          "topic": "Real Numbers",
+          "difficulty": "easy",
+          "q": "Which of these is an irrational number?",
+          "options": [
+            "√3",
+            "0.25",
+            "7",
+            "22/7"
+          ],
+          "explanation": "√3 is a non-terminating, non-repeating decimal.",
+          "fun": "22/7 is only pi’s lookalike. It is rational.",
+          "id": "c10_m_q10"
+        },
+        {
+          "topic": "Polynomials",
+          "difficulty": "easy",
+          "q": "The degree of 2x⁵ − x³ + 7 is",
+          "options": [
+            "5",
+            "3",
+            "7",
+            "2"
+          ],
+          "explanation": "Degree is the highest power of x.",
+          "fun": "Look for the tallest power, like the tallest student in the line.",
+          "id": "c10_m_q11"
+        },
+        {
+          "topic": "Polynomials",
+          "difficulty": "medium",
+          "q": "The zeroes of x² − 9 are",
+          "options": [
+            "3 and −3",
+            "9 and −9",
+            "only 3",
+            "0 and 9"
+          ],
+          "explanation": "x² − 9 = (x − 3)(x + 3).",
+          "fun": "A difference of squares always splits into two friends.",
+          "id": "c10_m_q12"
+        },
+        {
+          "topic": "Polynomials",
+          "difficulty": "medium",
+          "q": "For 2x² − 8x + 6, the sum of the zeroes is",
+          "options": [
+            "4",
+            "−4",
+            "3",
+            "−3"
+          ],
+          "explanation": "Sum = −b/a = 8/2 = 4.",
+          "fun": "Remember the minus sign. It likes to sneak away.",
+          "id": "c10_m_q13"
+        },
+        {
+          "topic": "Quadratic Equations",
+          "difficulty": "easy",
+          "q": "Which of these is a quadratic equation?",
+          "options": [
+            "2x² − 3x + 1 = 0",
+            "x + 5 = 0",
+            "x³ + x = 0",
+            "3x − 2y = 1"
+          ],
+          "explanation": "A quadratic has the highest power 2 in one variable.",
+          "fun": "Quad means square, not four.",
+          "id": "c10_m_q14"
+        },
+        {
+          "topic": "Quadratic Equations",
+          "difficulty": "medium",
+          "q": "The roots of x² − 5x + 6 = 0 are",
+          "options": [
+            "2 and 3",
+            "−2 and −3",
+            "1 and 6",
+            "−1 and −6"
+          ],
+          "explanation": "x² − 5x + 6 = (x − 2)(x − 3).",
+          "fun": "Two numbers add to 5 and multiply to 6: easy.",
+          "id": "c10_m_q15"
+        },
+        {
+          "topic": "Coordinate Geometry",
+          "difficulty": "easy",
+          "q": "The distance between (0, 0) and (3, 4) is",
+          "options": [
+            "5",
+            "7",
+            "1",
+            "12"
+          ],
+          "explanation": "√(3² + 4²) = √25 = 5.",
+          "fun": "The famous 3-4-5 triangle shows up again.",
+          "id": "c10_m_q16"
+        },
+        {
+          "topic": "Coordinate Geometry",
+          "difficulty": "easy",
+          "q": "The midpoint of (2, 6) and (8, 10) is",
+          "options": [
+            "(5, 8)",
+            "(10, 16)",
+            "(6, 4)",
+            "(3, 2)"
+          ],
+          "explanation": "((2+8)/2, (6+10)/2) = (5, 8).",
+          "fun": "Midpoint means the average. Fair to both sides.",
+          "id": "c10_m_q17"
+        },
+        {
+          "topic": "Coordinate Geometry",
+          "difficulty": "medium",
+          "q": "The distance of (−5, 12) from the origin is",
+          "options": [
+            "13",
+            "17",
+            "7",
+            "169"
+          ],
+          "explanation": "√(25 + 144) = √169 = 13.",
+          "fun": "5-12-13 is another favourite triple.",
+          "id": "c10_m_q18"
+        },
+        {
+          "topic": "Triangles",
+          "difficulty": "medium",
+          "q": "Two similar triangles have sides in the ratio 1 : 2. Their areas are in the ratio",
+          "options": [
+            "1 : 4",
+            "1 : 2",
+            "2 : 1",
+            "1 : 8"
+          ],
+          "explanation": "The ratio of areas is the square of the ratio of sides.",
+          "fun": "Double the side, quadruple the area. Pizza logic.",
+          "id": "c10_m_q19"
+        },
+        {
+          "topic": "Circles",
+          "difficulty": "easy",
+          "q": "A tangent to a circle makes what angle with the radius at the point of contact?",
+          "options": [
+            "90°",
+            "45°",
+            "60°",
+            "180°"
+          ],
+          "explanation": "A tangent is perpendicular to the radius at the point of contact.",
+          "fun": "A tangent just touches, then leaves politely at 90°.",
+          "id": "c10_m_q20"
+        },
+        {
+          "topic": "Circles",
+          "difficulty": "hard",
+          "q": "A point is 13 cm from the centre of a circle of radius 5 cm. The length of the tangent from it is",
+          "options": [
+            "12 cm",
+            "8 cm",
+            "18 cm",
+            "10 cm"
+          ],
+          "explanation": "√(13² − 5²) = √144 = 12.",
+          "fun": "5-12-13 yet again. The board loves this triple.",
+          "id": "c10_m_q21"
+        },
+        {
+          "topic": "Trigonometry",
+          "difficulty": "medium",
+          "q": "If sin θ = 3/5 and cos θ = 4/5, then tan θ = ?",
+          "options": [
+            "3/4",
+            "4/3",
+            "5/3",
+            "3/5"
+          ],
+          "explanation": "tan θ = sin θ ÷ cos θ = 3/4.",
+          "fun": "Tan is sin sitting on top of cos.",
+          "id": "c10_m_q22"
+        },
+        {
+          "topic": "Trigonometry",
+          "difficulty": "easy",
+          "q": "1 + tan²θ equals",
+          "options": [
+            "sec²θ",
+            "cosec²θ",
+            "cot²θ",
+            "sin²θ"
+          ],
+          "explanation": "Standard identity: 1 + tan²θ = sec²θ.",
+          "fun": "Write this on your hand before the exam. Kidding. Learn it.",
+          "id": "c10_m_q23"
+        },
+        {
+          "topic": "Applications of Trigonometry",
+          "difficulty": "medium",
+          "q": "From a point 20 m from the foot of a tower, the angle of elevation of the top is 45°. The tower’s height is",
+          "options": [
+            "20 m",
+            "10 m",
+            "20√3 m",
+            "40 m"
+          ],
+          "explanation": "tan 45° = 1, so height = 20 m.",
+          "fun": "At 45° the tower is exactly as tall as you are far.",
+          "id": "c10_m_q24"
+        },
+        {
+          "topic": "Surface Areas and Volumes",
+          "difficulty": "medium",
+          "q": "Surface area of a sphere of radius 7 cm (π = 22/7)?",
+          "options": [
+            "616 cm²",
+            "154 cm²",
+            "308 cm²",
+            "1232 cm²"
+          ],
+          "explanation": "4πr² = 4 × 22/7 × 49 = 616 cm².",
+          "fun": "Four circles’ worth of skin on a ball.",
+          "id": "c10_m_q25"
+        },
+        {
+          "topic": "Surface Areas and Volumes",
+          "difficulty": "hard",
+          "q": "Volume of a cylinder with radius 7 cm and height 10 cm (π = 22/7)?",
+          "options": [
+            "1540 cm³",
+            "440 cm³",
+            "154 cm³",
+            "3080 cm³"
+          ],
+          "explanation": "πr²h = 22/7 × 49 × 10 = 1540 cm³.",
+          "fun": "Base area times height, like stacking coins.",
+          "id": "c10_m_q26"
+        },
+        {
+          "topic": "Statistics",
+          "difficulty": "easy",
+          "q": "The mean of 2, 4, 6, 8, 10 is",
+          "options": [
+            "6",
+            "5",
+            "8",
+            "30"
+          ],
+          "explanation": "Sum 30 ÷ 5 values = 6.",
+          "fun": "Add all, divide by how many. Done.",
+          "id": "c10_m_q27"
+        },
+        {
+          "topic": "Statistics",
+          "difficulty": "easy",
+          "q": "The mode of 2, 3, 3, 4, 5 is",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "explanation": "Mode is the most frequent value.",
+          "fun": "The mode is whoever shows up the most.",
+          "id": "c10_m_q28"
+        },
+        {
+          "topic": "Probability",
+          "difficulty": "easy",
+          "q": "The probability of getting an even number when a die is rolled once is",
+          "options": [
+            "1/2",
+            "1/3",
+            "1/6",
+            "2/3"
+          ],
+          "explanation": "Favourable 2, 4, 6 out of 6 = 1/2.",
+          "fun": "Three of six faces are even. Fair game.",
+          "id": "c10_m_q29"
+        },
+        {
+          "topic": "Probability",
+          "difficulty": "medium",
+          "q": "The probability that two dice show a sum of 12 is",
+          "options": [
+            "1/36",
+            "1/12",
+            "1/6",
+            "1/18"
+          ],
+          "explanation": "Only (6, 6) gives 12 out of 36 outcomes.",
+          "fun": "Needs two sixes. Good luck.",
+          "id": "c10_m_q30"
+        },
+        {
+          "topic": "Pair of Linear Equations",
+          "difficulty": "medium",
+          "q": "If x + y = 7 and x − y = 3, then x = ?",
+          "options": [
+            "5",
+            "4",
+            "2",
+            "10"
+          ],
+          "explanation": "Add the equations: 2x = 10, so x = 5 (and y = 2).",
+          "fun": "Elimination: adding two equations is like merging two queues.",
+          "id": "c10_m_q31"
+        },
+        {
+          "topic": "Arithmetic Progressions",
+          "difficulty": "medium",
+          "q": "The sum of the first 5 terms of 2, 4, 6, 8, 10 using n/2 (a + l) is",
+          "options": [
+            "30",
+            "25",
+            "20",
+            "60"
+          ],
+          "explanation": "5/2 × (2 + 10) = 30.",
+          "fun": "Gauss did this at age 10, so you can too.",
+          "id": "c10_m_q32"
+        }
+      ]
+    },
+    {
+      "subject": "Science",
+      "questions": [
+        {
+          "topic": "Physics: Electricity",
+          "difficulty": "easy",
+          "q": "Which device protects a circuit from overloading?",
+          "options": [
+            "Fuse",
+            "Switch",
+            "Ammeter",
+            "Voltmeter"
+          ],
+          "explanation": "A fuse wire melts when too much current flows, breaking the circuit.",
+          "fun": "A fuse sacrifices itself to save your fridge.",
+          "id": "c10_s_q01"
+        },
+        {
+          "topic": "Physics: Electricity",
+          "difficulty": "easy",
+          "q": "The SI unit of electrical resistance is",
+          "options": [
+            "ohm",
+            "ampere",
+            "volt",
+            "watt"
+          ],
+          "explanation": "Resistance is measured in ohms (Ω).",
+          "fun": "Ohm is where the resistance is.",
+          "id": "c10_s_q02"
+        },
+        {
+          "topic": "Physics: Electricity",
+          "difficulty": "medium",
+          "q": "A current of 3 A flows through a resistor of 4 Ω. The potential difference is",
+          "options": [
+            "12 V",
+            "7 V",
+            "0.75 V",
+            "1.3 V"
+          ],
+          "explanation": "V = IR = 3 × 4 = 12 V.",
+          "fun": "V = IR: Very Important Rule.",
+          "id": "c10_s_q03"
+        },
+        {
+          "topic": "Physics: Light",
+          "difficulty": "medium",
+          "q": "The power of a lens of focal length 0.5 m (convex) is",
+          "options": [
+            "+2 D",
+            "−2 D",
+            "0.5 D",
+            "5 D"
+          ],
+          "explanation": "P = 1/f = 1/0.5 = +2 D for a convex lens.",
+          "fun": "Short focal length means powerful lens.",
+          "id": "c10_s_q04"
+        },
+        {
+          "topic": "Physics: Light",
+          "difficulty": "easy",
+          "q": "The image formed by a plane mirror is",
+          "options": [
+            "virtual, erect and same size",
+            "real and inverted",
+            "virtual and magnified",
+            "real and diminished"
+          ],
+          "explanation": "A plane mirror gives a virtual, erect, same-size image behind it.",
+          "fun": "Your mirror friend copies you exactly, just flipped.",
+          "id": "c10_s_q05"
+        },
+        {
+          "topic": "Physics: Light",
+          "difficulty": "medium",
+          "q": "The speed of light in a medium is 2 × 10⁸ m/s. Its refractive index is (c = 3 × 10⁸ m/s)",
+          "options": [
+            "1.5",
+            "0.67",
+            "2",
+            "6"
+          ],
+          "explanation": "n = c/v = 3/2 = 1.5.",
+          "fun": "Light slows down in glass. Very traffic-like.",
+          "id": "c10_s_q06"
+        },
+        {
+          "topic": "Physics: Human Eye",
+          "difficulty": "easy",
+          "q": "Myopia is corrected using a",
+          "options": [
+            "concave lens",
+            "convex lens",
+            "plane mirror",
+            "cylindrical lens"
+          ],
+          "explanation": "A concave lens diverges the rays so the image forms on the retina.",
+          "fun": "Concave for near-sighted, convex for far-sighted.",
+          "id": "c10_s_q07"
+        },
+        {
+          "topic": "Physics: Magnetism",
+          "difficulty": "easy",
+          "q": "The direction of force on a current-carrying conductor in a magnetic field is given by",
+          "options": [
+            "Fleming’s left-hand rule",
+            "Fleming’s right-hand rule",
+            "Ohm’s law",
+            "Snell’s law"
+          ],
+          "explanation": "The left-hand rule is used for motors.",
+          "fun": "Left for motors, right for generators.",
+          "id": "c10_s_q08"
+        },
+        {
+          "topic": "Physics: Electricity",
+          "difficulty": "medium",
+          "q": "Heat produced by 2 A flowing through 5 Ω for 10 s is",
+          "options": [
+            "200 J",
+            "100 J",
+            "50 J",
+            "20 J"
+          ],
+          "explanation": "H = I²Rt = 4 × 5 × 10 = 200 J.",
+          "fun": "The wire gets warm from all your hard work.",
+          "id": "c10_s_q09"
+        },
+        {
+          "topic": "Physics: Magnetism",
+          "difficulty": "easy",
+          "q": "A coil of insulated wire with many circular turns is called a",
+          "options": [
+            "solenoid",
+            "transformer",
+            "galvanometer",
+            "commutator"
+          ],
+          "explanation": "A current-carrying solenoid behaves like a bar magnet.",
+          "fun": "Put a soft iron core inside and it becomes an electromagnet.",
+          "id": "c10_s_q10"
+        },
+        {
+          "topic": "Chemistry: Acids and Bases",
+          "difficulty": "easy",
+          "q": "The pH of a neutral solution is",
+          "options": [
+            "7",
+            "0",
+            "14",
+            "1"
+          ],
+          "explanation": "pH below 7 is acidic and above 7 is basic.",
+          "fun": "Seven: perfectly balanced, like a good samosa.",
+          "id": "c10_s_q11"
+        },
+        {
+          "topic": "Chemistry: Metals",
+          "difficulty": "easy",
+          "q": "The only metal that is liquid at room temperature is",
+          "options": [
+            "mercury",
+            "iron",
+            "sodium",
+            "copper"
+          ],
+          "explanation": "Mercury is liquid at room temperature.",
+          "fun": "Mercury’s hobby: refusing to be solid.",
+          "id": "c10_s_q12"
+        },
+        {
+          "topic": "Chemistry: Acids and Bases",
+          "difficulty": "easy",
+          "q": "The chemical formula of baking soda is",
+          "options": [
+            "NaHCO₃",
+            "Na₂CO₃",
+            "NaOH",
+            "NaCl"
+          ],
+          "explanation": "Baking soda is sodium hydrogencarbonate.",
+          "fun": "It makes idlis fluffy.",
+          "id": "c10_s_q13"
+        },
+        {
+          "topic": "Chemistry: Carbon",
+          "difficulty": "easy",
+          "q": "The general formula of alkanes is",
+          "options": [
+            "CnH2n+2",
+            "CnH2n",
+            "CnH2n−2",
+            "CnHn"
+          ],
+          "explanation": "Alkanes are saturated hydrocarbons.",
+          "fun": "Alkane → alk + ane + lots of hydrogen.",
+          "id": "c10_s_q14"
+        },
+        {
+          "topic": "Chemistry: Reactions",
+          "difficulty": "easy",
+          "q": "Which gas is released when zinc reacts with dilute hydrochloric acid?",
+          "options": [
+            "hydrogen",
+            "oxygen",
+            "carbon dioxide",
+            "chlorine"
+          ],
+          "explanation": "Zn + 2HCl → ZnCl₂ + H₂ ↑",
+          "fun": "The pop test: a small pop means hydrogen.",
+          "id": "c10_s_q15"
+        },
+        {
+          "topic": "Chemistry: Reactions",
+          "difficulty": "easy",
+          "q": "Rusting of iron is an example of",
+          "options": [
+            "oxidation",
+            "reduction",
+            "neutralisation",
+            "sublimation"
+          ],
+          "explanation": "Iron combines with oxygen and moisture to form rust.",
+          "fun": "Rust never sleeps.",
+          "id": "c10_s_q16"
+        },
+        {
+          "topic": "Chemistry: Carbon",
+          "difficulty": "easy",
+          "q": "The functional group of alcohols is",
+          "options": [
+            "−OH",
+            "−COOH",
+            "−CHO",
+            "−Cl"
+          ],
+          "explanation": "Alcohols contain a hydroxyl group.",
+          "fun": "−OH is the alcohol’s ID card.",
+          "id": "c10_s_q17"
+        },
+        {
+          "topic": "Chemistry: Ionic Compounds",
+          "difficulty": "easy",
+          "q": "Ionic compounds generally have",
+          "options": [
+            "high melting points",
+            "low melting points",
+            "no ions",
+            "low boiling points always"
+          ],
+          "explanation": "Strong electrostatic forces need a lot of energy to break.",
+          "fun": "They are strongly attached. Like friends before holidays.",
+          "id": "c10_s_q18"
+        },
+        {
+          "topic": "Chemistry: Periodic Table",
+          "difficulty": "medium",
+          "q": "Across a period from left to right, the metallic character",
+          "options": [
+            "decreases",
+            "increases",
+            "stays the same",
+            "first increases then decreases"
+          ],
+          "explanation": "Atoms hold electrons more tightly, so they lose them less easily.",
+          "fun": "Metals on the left, non-metals on the right.",
+          "id": "c10_s_q19"
+        },
+        {
+          "topic": "Chemistry: Acids and Bases",
+          "difficulty": "medium",
+          "q": "The chemical formula of bleaching powder is",
+          "options": [
+            "CaOCl₂",
+            "CaCO₃",
+            "CaSO₄",
+            "Ca(OH)₂"
+          ],
+          "explanation": "Bleaching powder is calcium oxychloride.",
+          "fun": "It makes whites whiter.",
+          "id": "c10_s_q20"
+        },
+        {
+          "topic": "Biology: Heredity",
+          "difficulty": "easy",
+          "q": "The phenotypic ratio in the F₂ generation of a monohybrid cross is",
+          "options": [
+            "3 : 1",
+            "1 : 1",
+            "9 : 3 : 3 : 1",
+            "1 : 2 : 1"
+          ],
+          "explanation": "Three dominant to one recessive in F₂.",
+          "fun": "Mendel counted peas so you could count marks.",
+          "id": "c10_s_q21"
+        },
+        {
+          "topic": "Biology: Control and Coordination",
+          "difficulty": "easy",
+          "q": "The hormone that lowers blood sugar is",
+          "options": [
+            "insulin",
+            "thyroxin",
+            "adrenaline",
+            "testosterone"
+          ],
+          "explanation": "Insulin is secreted by the pancreas.",
+          "fun": "No insulin, no sugar control.",
+          "id": "c10_s_q22"
+        },
+        {
+          "topic": "Biology: Control and Coordination",
+          "difficulty": "easy",
+          "q": "The structural and functional unit of the nervous system is the",
+          "options": [
+            "neuron",
+            "nephron",
+            "alveolus",
+            "villus"
+          ],
+          "explanation": "Neurons carry electrical impulses.",
+          "fun": "Neurons: your brain’s group chat.",
+          "id": "c10_s_q23"
+        },
+        {
+          "topic": "Biology: Heredity",
+          "difficulty": "easy",
+          "q": "The sex chromosomes of a human male are",
+          "options": [
+            "XY",
+            "XX",
+            "YY",
+            "XO"
+          ],
+          "explanation": "Males have XY and females have XX.",
+          "fun": "The father decides. Biology, not blame.",
+          "id": "c10_s_q24"
+        },
+        {
+          "topic": "Biology: Life Processes",
+          "difficulty": "easy",
+          "q": "Photosynthesis takes place in the",
+          "options": [
+            "chloroplasts",
+            "mitochondria",
+            "nucleus",
+            "ribosomes"
+          ],
+          "explanation": "Chloroplasts hold chlorophyll that traps sunlight.",
+          "fun": "Mitochondria burn food, chloroplasts make it.",
+          "id": "c10_s_q25"
+        },
+        {
+          "topic": "Biology: Life Processes",
+          "difficulty": "medium",
+          "q": "The enzyme in saliva that begins the digestion of starch is",
+          "options": [
+            "salivary amylase",
+            "pepsin",
+            "trypsin",
+            "lipase"
+          ],
+          "explanation": "Amylase breaks starch into sugars.",
+          "fun": "Chew your chapati longer and it tastes sweet.",
+          "id": "c10_s_q26"
+        },
+        {
+          "topic": "Biology: Control and Coordination",
+          "difficulty": "easy",
+          "q": "The growth of a shoot towards light is called",
+          "options": [
+            "positive phototropism",
+            "negative geotropism",
+            "hydrotropism",
+            "chemotropism"
+          ],
+          "explanation": "Shoots bend toward the light source.",
+          "fun": "Plants love sunbathing.",
+          "id": "c10_s_q27"
+        },
+        {
+          "topic": "Biology: Our Environment",
+          "difficulty": "medium",
+          "q": "About what percentage of energy passes to the next trophic level?",
+          "options": [
+            "10%",
+            "50%",
+            "90%",
+            "1%"
+          ],
+          "explanation": "This is the 10 percent law.",
+          "fun": "Energy is like pocket money: much gets spent before passing on.",
+          "id": "c10_s_q28"
+        },
+        {
+          "topic": "Biology: Life Processes",
+          "difficulty": "medium",
+          "q": "The blood vessels that bring blood back to the heart are",
+          "options": [
+            "veins",
+            "arteries",
+            "capillaries",
+            "aortas"
+          ],
+          "explanation": "Veins carry blood towards the heart.",
+          "fun": "Veins are one-way streets heading home.",
+          "id": "c10_s_q29"
+        },
+        {
+          "topic": "Biology: Our Environment",
+          "difficulty": "easy",
+          "q": "The layer of the atmosphere that protects us from ultraviolet rays is the",
+          "options": [
+            "ozone layer",
+            "troposphere",
+            "ionosphere",
+            "stratosphere only"
+          ],
+          "explanation": "Ozone absorbs harmful UV radiation.",
+          "fun": "CFCs are the layer’s enemy.",
+          "id": "c10_s_q30"
+        }
+      ]
+    },
+    {
+      "subject": "Social Science",
+      "questions": [
+        {
+          "topic": "History: Anglo-Mysore Wars",
+          "difficulty": "medium",
+          "q": "The Second Anglo-Mysore War ended with the Treaty of",
+          "options": [
+            "Mangalore (1784)",
+            "Madras",
+            "Srirangapatna",
+            "Salbai"
+          ],
+          "explanation": "Tipu Sultan and the British signed the Treaty of Mangalore.",
+          "fun": "Tipu won peace on the coast, not just in the court.",
+          "id": "c10_ss_q01"
+        },
+        {
+          "topic": "History: Anglo-Mysore Wars",
+          "difficulty": "easy",
+          "q": "Tipu Sultan died in 1799 at",
+          "options": [
+            "Srirangapatna",
+            "Mysuru",
+            "Bengaluru",
+            "Hampi"
+          ],
+          "explanation": "He fell defending Srirangapatna in the Fourth Anglo-Mysore War.",
+          "fun": "The Tiger of Mysore, to the end.",
+          "id": "c10_ss_q02"
+        },
+        {
+          "topic": "History: British Rule",
+          "difficulty": "medium",
+          "q": "The Subsidiary Alliance system was introduced by",
+          "options": [
+            "Lord Wellesley",
+            "Lord Dalhousie",
+            "Lord Cornwallis",
+            "Warren Hastings"
+          ],
+          "explanation": "Wellesley used it to control Indian rulers.",
+          "fun": "Pay for the British army or lose your kingdom.",
+          "id": "c10_ss_q03"
+        },
+        {
+          "topic": "History: British Rule",
+          "difficulty": "medium",
+          "q": "The Doctrine of Lapse was introduced by",
+          "options": [
+            "Lord Dalhousie",
+            "Lord Wellesley",
+            "Lord Canning",
+            "Lord Curzon"
+          ],
+          "explanation": "Kingdoms without a natural heir were annexed.",
+          "fun": "No heir, no kingdom. Harsh.",
+          "id": "c10_ss_q04"
+        },
+        {
+          "topic": "History: 1857",
+          "difficulty": "easy",
+          "q": "The Revolt of 1857 began at",
+          "options": [
+            "Meerut",
+            "Delhi",
+            "Jhansi",
+            "Kanpur"
+          ],
+          "explanation": "Soldiers rebelled in Meerut on 10 May 1857.",
+          "fun": "It began with greased cartridges.",
+          "id": "c10_ss_q05"
+        },
+        {
+          "topic": "History: Freedom Struggle in Karnataka",
+          "difficulty": "easy",
+          "q": "Kittur Rani Chennamma fought the British in",
+          "options": [
+            "1824",
+            "1857",
+            "1799",
+            "1919"
+          ],
+          "explanation": "She resisted the British at Kittur in 1824.",
+          "fun": "One of India’s first women freedom fighters.",
+          "id": "c10_ss_q06"
+        },
+        {
+          "topic": "History: Reform Movements",
+          "difficulty": "easy",
+          "q": "The Brahmo Samaj was founded by",
+          "options": [
+            "Raja Ram Mohan Roy",
+            "Dayanand Saraswati",
+            "Jyotirao Phule",
+            "Swami Vivekananda"
+          ],
+          "explanation": "He founded it in 1828.",
+          "fun": "He campaigned to end sati.",
+          "id": "c10_ss_q07"
+        },
+        {
+          "topic": "History: Reform Movements",
+          "difficulty": "easy",
+          "q": "The Arya Samaj was founded by",
+          "options": [
+            "Dayananda Saraswati",
+            "Raja Ram Mohan Roy",
+            "Annie Besant",
+            "Ranade"
+          ],
+          "explanation": "It was founded in 1875.",
+          "fun": "The slogan: back to the Vedas.",
+          "id": "c10_ss_q08"
+        },
+        {
+          "topic": "History: World",
+          "difficulty": "easy",
+          "q": "The United Nations was founded in",
+          "options": [
+            "1945",
+            "1919",
+            "1939",
+            "1950"
+          ],
+          "explanation": "It replaced the failed League of Nations.",
+          "fun": "24 October is UN Day.",
+          "id": "c10_ss_q09"
+        },
+        {
+          "topic": "History: Freedom Struggle",
+          "difficulty": "easy",
+          "q": "The Quit India Movement was launched in",
+          "options": [
+            "1942",
+            "1930",
+            "1920",
+            "1947"
+          ],
+          "explanation": "Gandhi gave the call ‘Do or Die’.",
+          "fun": "One year makes a big difference: 1942.",
+          "id": "c10_ss_q10"
+        },
+        {
+          "topic": "History: Freedom Struggle",
+          "difficulty": "medium",
+          "q": "Subhash Chandra Bose led the",
+          "options": [
+            "Azad Hind Fauj (INA)",
+            "Home Rule League",
+            "Swaraj Party",
+            "Khilafat Movement"
+          ],
+          "explanation": "He built the Indian National Army to fight the British.",
+          "fun": "Netaji means respected leader.",
+          "id": "c10_ss_q11"
+        },
+        {
+          "topic": "Civics: Constitution",
+          "difficulty": "medium",
+          "q": "Article 21A of the Constitution guarantees",
+          "options": [
+            "free and compulsory education for ages 6–14",
+            "freedom of speech",
+            "equality before law",
+            "right to property"
+          ],
+          "explanation": "It was added by the 86th Amendment.",
+          "fun": "School for all, as a fundamental right.",
+          "id": "c10_ss_q12"
+        },
+        {
+          "topic": "Civics: Constitution",
+          "difficulty": "easy",
+          "q": "The minimum voting age in India is",
+          "options": [
+            "18 years",
+            "21 years",
+            "16 years",
+            "25 years"
+          ],
+          "explanation": "It was lowered from 21 to 18 in 1988.",
+          "fun": "Your first vote is a big day.",
+          "id": "c10_ss_q13"
+        },
+        {
+          "topic": "Civics: Planning",
+          "difficulty": "easy",
+          "q": "NITI Aayog replaced the",
+          "options": [
+            "Planning Commission",
+            "Finance Commission",
+            "Election Commission",
+            "UPSC"
+          ],
+          "explanation": "NITI Aayog was set up in 2015.",
+          "fun": "New name, new role: a policy think tank.",
+          "id": "c10_ss_q14"
+        },
+        {
+          "topic": "Civics: Constitution",
+          "difficulty": "medium",
+          "q": "The number of Fundamental Duties listed in the Constitution is",
+          "options": [
+            "11",
+            "6",
+            "8",
+            "10"
+          ],
+          "explanation": "The 11th duty (education for children) was added by the 86th Amendment.",
+          "fun": "Rights come with duties.",
+          "id": "c10_ss_q15"
+        },
+        {
+          "topic": "Geography: Soils",
+          "difficulty": "easy",
+          "q": "Black soil is best suited for",
+          "options": [
+            "cotton",
+            "tea",
+            "rice only",
+            "coffee"
+          ],
+          "explanation": "It holds moisture and is rich in lime and iron.",
+          "fun": "Also called regur soil.",
+          "id": "c10_ss_q16"
+        },
+        {
+          "topic": "Geography: Rivers",
+          "difficulty": "easy",
+          "q": "The Hirakud project is built on the river",
+          "options": [
+            "Mahanadi",
+            "Godavari",
+            "Krishna",
+            "Kaveri"
+          ],
+          "explanation": "Hirakud is in Odisha on the Mahanadi.",
+          "fun": "One of the longest dams in the world.",
+          "id": "c10_ss_q17"
+        },
+        {
+          "topic": "Geography: Agriculture",
+          "difficulty": "easy",
+          "q": "The leading coffee-producing state of India is",
+          "options": [
+            "Karnataka",
+            "Kerala",
+            "Tamil Nadu",
+            "Assam"
+          ],
+          "explanation": "Kodagu and Chikkamagaluru grow most of it.",
+          "fun": "Our state, our coffee.",
+          "id": "c10_ss_q18"
+        },
+        {
+          "topic": "Geography: India",
+          "difficulty": "medium",
+          "q": "India’s standard meridian is",
+          "options": [
+            "82°30′ E",
+            "77°30′ E",
+            "90° E",
+            "68°7′ E"
+          ],
+          "explanation": "It passes through Mirzapur and gives Indian Standard Time.",
+          "fun": "IST is 5 hours 30 minutes ahead of GMT.",
+          "id": "c10_ss_q19"
+        },
+        {
+          "topic": "Geography: Rivers",
+          "difficulty": "medium",
+          "q": "The Bhakra-Nangal project is on the river",
+          "options": [
+            "Sutlej",
+            "Beas",
+            "Ganga",
+            "Narmada"
+          ],
+          "explanation": "The dam is at Bhakra in Himachal Pradesh.",
+          "fun": "Nehru called it a temple of modern India.",
+          "id": "c10_ss_q20"
+        },
+        {
+          "topic": "Geography: Mountains",
+          "difficulty": "easy",
+          "q": "The highest peak in India is",
+          "options": [
+            "Kanchenjunga",
+            "Mount Everest",
+            "Nanda Devi",
+            "Mount Abu"
+          ],
+          "explanation": "Kanchenjunga is the highest peak within India.",
+          "fun": "Everest is in Nepal and China.",
+          "id": "c10_ss_q21"
+        },
+        {
+          "topic": "Geography: Technology",
+          "difficulty": "easy",
+          "q": "GPS stands for",
+          "options": [
+            "Global Positioning System",
+            "General Position Signal",
+            "Geo Planning System",
+            "Global Path Sensor"
+          ],
+          "explanation": "GPS uses satellites to give location and time.",
+          "fun": "Your maps app owes it everything.",
+          "id": "c10_ss_q22"
+        },
+        {
+          "topic": "Geography: Soils",
+          "difficulty": "easy",
+          "q": "Which soil is red because of iron oxide?",
+          "options": [
+            "Red soil",
+            "Black soil",
+            "Alluvial soil",
+            "Peat soil"
+          ],
+          "explanation": "Iron oxide gives red soil its colour.",
+          "fun": "Common across southern Karnataka.",
+          "id": "c10_ss_q23"
+        },
+        {
+          "topic": "Geography: Disasters",
+          "difficulty": "medium",
+          "q": "Cyclones that hit India mostly form over the",
+          "options": [
+            "Bay of Bengal",
+            "Arabian Sea only",
+            "Indian Ocean only",
+            "Caspian Sea"
+          ],
+          "explanation": "The Bay of Bengal produces more cyclones than the Arabian Sea.",
+          "fun": "The east coast sees most of them.",
+          "id": "c10_ss_q24"
+        },
+        {
+          "topic": "Economics: Banking",
+          "difficulty": "easy",
+          "q": "The central bank of India is the",
+          "options": [
+            "Reserve Bank of India",
+            "State Bank of India",
+            "NABARD",
+            "SEBI"
+          ],
+          "explanation": "RBI was set up in 1935.",
+          "fun": "It issues currency and controls credit.",
+          "id": "c10_ss_q25"
+        },
+        {
+          "topic": "Economics: Taxes",
+          "difficulty": "easy",
+          "q": "Which of these is a direct tax?",
+          "options": [
+            "Income tax",
+            "GST",
+            "Customs duty",
+            "Sales tax"
+          ],
+          "explanation": "Direct tax is paid straight to the government by the person it is levied on.",
+          "fun": "You cannot pass it on to anyone else.",
+          "id": "c10_ss_q26"
+        },
+        {
+          "topic": "Economics: Taxes",
+          "difficulty": "medium",
+          "q": "GST was introduced in India in",
+          "options": [
+            "2017",
+            "2005",
+            "2010",
+            "2020"
+          ],
+          "explanation": "It replaced many indirect taxes.",
+          "fun": "One nation, one tax.",
+          "id": "c10_ss_q27"
+        },
+        {
+          "topic": "Economics: Entrepreneurship",
+          "difficulty": "easy",
+          "q": "The word ‘entrepreneur’ comes from the French word",
+          "options": [
+            "entreprendre",
+            "entrer",
+            "enterprise",
+            "entreprise only"
+          ],
+          "explanation": "It means ‘to undertake’.",
+          "fun": "Entrepreneurs take risks, then take bows.",
+          "id": "c10_ss_q28"
+        },
+        {
+          "topic": "Economics: Consumer Rights",
+          "difficulty": "medium",
+          "q": "President John F. Kennedy announced consumer rights in",
+          "options": [
+            "1962",
+            "1947",
+            "1986",
+            "2019"
+          ],
+          "explanation": "He listed four rights: safety, information, choice and being heard.",
+          "fun": "15 March is World Consumer Rights Day.",
+          "id": "c10_ss_q29"
+        }
+      ]
+    },
+    {
+      "subject": "Kannada (Second Language)",
+      "questions": [
+        {
+          "topic": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+          "difficulty": "easy",
+          "q": "ಕನ್ನಡ ವರ್ಣಮಾಲೆಯಲ್ಲಿ ಸ್ವರಗಳು ಎಷ್ಟು?",
+          "options": [
+            "13",
+            "10",
+            "14",
+            "12"
+          ],
+          "explanation": "ಕನ್ನಡದಲ್ಲಿ 13 ಸ್ವರಗಳಿವೆ.",
+          "fun": "ಅ ಯಿಂದ ಔ ವರೆಗೆ ಎಣಿಸಿ ನೋಡಿ.",
+          "id": "c10_k_q01"
+        },
+        {
+          "topic": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+          "difficulty": "easy",
+          "q": "ಕನ್ನಡ ವರ್ಣಮಾಲೆಯಲ್ಲಿ ವ್ಯಂಜನಗಳು ಎಷ್ಟು?",
+          "options": [
+            "34",
+            "25",
+            "36",
+            "30"
+          ],
+          "explanation": "ಕನ್ನಡದಲ್ಲಿ 34 ವ್ಯಂಜನಗಳಿವೆ.",
+          "fun": "ಕ ದಿಂದ ಳ ವರೆಗೆ.",
+          "id": "c10_k_q02"
+        },
+        {
+          "topic": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+          "difficulty": "easy",
+          "q": "ಕನ್ನಡದಲ್ಲಿ ಯೋಗವಾಹಗಳು ಎಷ್ಟು?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "4"
+          ],
+          "explanation": "ಅನುಸ್ವಾರ (ಅಂ) ಮತ್ತು ವಿಸರ್ಗ (ಅಃ) ಎರಡು ಯೋಗವಾಹಗಳು.",
+          "fun": "ಅಂ ಅಃ ಎಂದು ನೆನಪಿಡಿ.",
+          "id": "c10_k_q03"
+        },
+        {
+          "topic": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+          "difficulty": "easy",
+          "q": "‘ನಾನು’ ಇದು ಯಾವ ಪುರುಷದ ಸರ್ವನಾಮ?",
+          "options": [
+            "ಉತ್ತಮ ಪುರುಷ",
+            "ಮಧ್ಯಮ ಪುರುಷ",
+            "ಪ್ರಥಮ ಪುರುಷ",
+            "ಪ್ರಶ್ನಾರ್ಥಕ"
+          ],
+          "explanation": "ಮಾತನಾಡುವವನನ್ನು ಸೂಚಿಸುವ ಸರ್ವನಾಮ ಉತ್ತಮ ಪುರುಷ.",
+          "fun": "ನಾನು, ನಾವು = ಉತ್ತಮ ಪುರುಷ.",
+          "id": "c10_k_q04"
+        },
+        {
+          "topic": "ಕನ್ನಡ ವ್ಯಾಕರಣ",
+          "difficulty": "easy",
+          "q": "‘ನೀನು’ ಇದು ಯಾವ ಪುರುಷದ ಸರ್ವನಾಮ?",
+          "options": [
+            "ಮಧ್ಯಮ ಪುರುಷ",
+            "ಉತ್ತಮ ಪುರುಷ",
+            "ಪ್ರಥಮ ಪುರುಷ",
+            "ಆತ್ಮಾರ್ಥಕ"
+          ],
+          "explanation": "ಕೇಳುವವನನ್ನು ಸೂಚಿಸುವುದು ಮಧ್ಯಮ ಪುರುಷ.",
+          "fun": "ನೀನು, ನೀವು = ಮಧ್ಯಮ ಪುರುಷ.",
+          "id": "c10_k_q05"
+        },
+        {
+          "topic": "ಸಾಹಿತ್ಯ",
+          "difficulty": "medium",
+          "q": "ಕುವೆಂಪು ಅವರಿಗೆ ಜ್ಞಾನಪೀಠ ಪ್ರಶಸ್ತಿ ತಂದುಕೊಟ್ಟ ಕೃತಿ",
+          "options": [
+            "ಶ್ರೀ ರಾಮಾಯಣ ದರ್ಶನಂ",
+            "ಮಲೆಗಳಲ್ಲಿ ಮದುಮಗಳು",
+            "ಕಾನೂರು ಹೆಗ್ಗಡಿತಿ",
+            "ಜಲಗಾರ"
+          ],
+          "explanation": "ಈ ಮಹಾಕಾವ್ಯಕ್ಕೆ 1967ರಲ್ಲಿ ಜ್ಞಾನಪೀಠ ಲಭಿಸಿತು.",
+          "fun": "ಕನ್ನಡಕ್ಕೆ ಮೊದಲು ಕುವೆಂಪು ಅವರ ಮೂಲಕ ಜ್ಞಾನಪೀಠ ಬಂತು.",
+          "id": "c10_k_q06"
+        },
+        {
+          "topic": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+          "difficulty": "easy",
+          "q": "ಕರ್ನಾಟಕ ರಾಜ್ಯೋತ್ಸವವನ್ನು ಯಾವ ದಿನ ಆಚರಿಸುತ್ತಾರೆ?",
+          "options": [
+            "ನವೆಂಬರ್ 1",
+            "ಜನವರಿ 26",
+            "ಆಗಸ್ಟ್ 15",
+            "ಮೇ 1"
+          ],
+          "explanation": "1956ರ ನವೆಂಬರ್ 1ರಂದು ಕರ್ನಾಟಕ ಏಕೀಕರಣವಾಯಿತು.",
+          "fun": "ಕನ್ನಡ ಬಾವುಟ ಹಾರಾಡುವ ದಿನ.",
+          "id": "c10_k_q07"
+        },
+        {
+          "topic": "ಸಾಮಾನ್ಯ ಜ್ಞಾನ",
+          "difficulty": "easy",
+          "q": "ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?",
+          "options": [
+            "ಬೆಂಗಳೂರು",
+            "ಮೈಸೂರು",
+            "ಹುಬ್ಬಳ್ಳಿ",
+            "ಮಂಗಳೂರು"
+          ],
+          "explanation": "ಬೆಂಗಳೂರು ರಾಜ್ಯದ ರಾಜಧಾನಿ.",
+          "fun": "ಟ್ರಾಫಿಕ್‌ಗೂ ಹೆಸರುವಾಸಿ.",
+          "id": "c10_k_q08"
+        },
+        {
+          "topic": "ಪದಸಂಪತ್ತು",
+          "difficulty": "easy",
+          "q": "‘ಬೆಳಕು’ ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ",
+          "options": [
+            "ಕತ್ತಲೆ",
+            "ಬೆಳಗು",
+            "ಹಗಲು",
+            "ಬಿಸಿಲು"
+          ],
+          "explanation": "ಬೆಳಕಿಗೆ ವಿರುದ್ಧ ಪದ ಕತ್ತಲೆ.",
+          "fun": "ಕತ್ತಲೆಯಲ್ಲಿ ಓದಬೇಡಿ.",
+          "id": "c10_k_q09"
+        },
+        {
+          "topic": "ಪದಸಂಪತ್ತು",
+          "difficulty": "easy",
+          "q": "‘ಹಗಲು’ ಪದದ ವಿರುದ್ಧಾರ್ಥಕ ಪದ",
+          "options": [
+            "ಇರುಳು",
+            "ಬೆಳಗು",
+            "ಸೂರ್ಯ",
+            "ಮುಂಜಾನೆ"
+          ],
+          "explanation": "ಹಗಲಿಗೆ ವಿರುದ್ಧ ಪದ ಇರುಳು (ರಾತ್ರಿ).",
+          "fun": "ಹಗಲು ಇರುಳು ಜೊತೆಜೊತೆಯಾಗಿ ಬರುತ್ತವೆ.",
+          "id": "c10_k_q10"
+        }
+      ]
+    }
+  ]
+}
