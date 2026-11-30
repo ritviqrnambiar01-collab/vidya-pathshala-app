@@ -1,4 +1,13 @@
 
+/* =========================================================
+   VIDYA PATHSHALA
+   Complete Application JavaScript
+   Karnataka Learning Companion | Classes 1–10
+   ========================================================= */
+
+
+/* ---------- 1. APPLICATION STATE ---------- */
+
 let chapters = [];
 let allFormulas = [];
 let deck = [];
@@ -10,6 +19,8 @@ let selectedClass = "";
 let selectedSubject = "";
 let selectedChapterId = "";
 
+let currentLang = localStorage.getItem("vp_lang_v1") || "en";
+
 const STORAGE_KEYS = {
   lang: "vp_lang_v1",
   bookmarks: "vp_bookmarks_v1",
@@ -17,219 +28,268 @@ const STORAGE_KEYS = {
   quizHistory: "vp_quiz_history_v1"
 };
 
-let currentLang = localStorage.getItem(STORAGE_KEYS.lang) === "kn" ? "kn" : "en";
 let bookmarks = JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || "[]");
-let completedChapters = JSON.parse(localStorage.getItem(STORAGE_KEYS.completed) || "[]");
-let quizHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.quizHistory) || "{}");
-let activeQuizSelections = {};
+let completed = JSON.parse(localStorage.getItem(STORAGE_KEYS.completed) || "[]");
+let quizHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.quizHistory) || "[]");
 
-function escapeHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+let currentGame = null;
+let gameQuestions = [];
+let gameIndex = 0;
+let gameScore = 0;
+let memoryCards = [];
+let memoryFirst = null;
+let memoryLocked = false;
+
+
+/* ---------- 2. GENERAL HELPERS ---------- */
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
 }
 
+function saveState() {
+  localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+  localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(bookmarks));
+  localStorage.setItem(STORAGE_KEYS.completed, JSON.stringify(completed));
+  localStorage.setItem(STORAGE_KEYS.quizHistory, JSON.stringify(quizHistory));
+}
+
+function getValue(value) {
+  if (value === null || value === undefined) return "";
+  if (typeof value === "object" && !Array.isArray(value)) {
+    return value[currentLang] || value.en || value.kn || "";
+  }
+  return value;
+}
 
 function pickText(field) {
-  if (!field) return "";
-
-  if (typeof field === "string") return field;
-
-  if (currentLang === "kn") {
-    const kannadaText = field.kn;
-
-    if (
-      typeof kannadaText === "string" &&
-      kannadaText.trim() !== ""
-    ) {
-      return kannadaText;
-    }
-  }
-
-  return field.en || field.kn || "";
+  return getValue(field);
 }
 
 function pickList(field) {
-  if (!field) return [];
+  const value = getValue(field);
+  return Array.isArray(value) ? value : [];
+}
 
-  if (Array.isArray(field)) return field;
+function getChapterId(chapter) {
+  return String(chapter.id ?? `${chapter.class}-${chapter.subject}-${chapter.chapter_number}`);
+}
 
-  if (currentLang === "kn") {
-    const kannadaList = field.kn;
+function getClassValue(chapter) {
+  return String(chapter.class ?? chapter.class_level ?? chapter.classLevel ?? "");
+}
 
-    if (
-      Array.isArray(kannadaList) &&
-      kannadaList.length > 0
-    ) {
-      return kannadaList;
-    }
+function getSubjectValue(chapter) {
+  return String(getValue(chapter.subject) || "");
+}
+
+function getChapterTitle(chapter) {
+  return String(getValue(chapter.chapter_title) || chapter.title || "Untitled Chapter");
+}
+
+function normalizeSubject(subject) {
+  return String(subject || "").trim().toLowerCase();
+}
+
+function matchesClassFilter(chapter, classValue) {
+  if (!classValue) return true;
+  return getClassValue(chapter) === String(classValue);
+}
+
+function getTopicTitle(topic) {
+  return getValue(topic.topic_title || topic.title || topic.name || "Topic");
+}
+
+function getTopicMaterial(topic) {
+  return topic.learning_material || topic.content || {};
+}
+
+function getQuizItems(chapter) {
+  return Array.isArray(chapter.quiz) ? chapter.quiz : [];
+}
+
+function getQuestionText(question) {
+  return getValue(question.question || question.q || question.title || "");
+}
+
+function getQuestionOptions(question) {
+  return pickList(question.options);
+}
+
+function getCorrectIndex(question) {
+  if (Number.isInteger(question.correct_index)) return question.correct_index;
+
+  if (Number.isInteger(question.answer)) return question.answer;
+
+  if (typeof question.answer === "string") {
+    const options = getQuestionOptions(question);
+    const index = options.findIndex(option =>
+      String(getValue(option)).trim().toLowerCase() === question.answer.trim().toLowerCase()
+    );
+    if (index >= 0) return index;
   }
 
-  if (Array.isArray(field.en) && field.en.length > 0) {
-    return field.en;
-  }
+  return 0;
+}
 
-  return Array.isArray(field.kn) ? field.kn : [];
+function getExplanation(question) {
+  return getValue(question.explanation || question.solution || "");
+}
+
+function showLoadError(message) {
+  const container = document.getElementById("notesContainer");
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="empty-state">
+      <span>⚠️</span>
+      <h3>Study materials could not be loaded</h3>
+      <p>${escapeHtml(message)}</p>
+      <p>Please check that study_data.json and formulas.json are in the correct folder.</p>
+    </div>`;
 }
 
 
-function saveState(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (_) {
-    // Keep app working even if WebView storage is constrained
-  }
-}
-
-function setLanguage(lang) {
-  currentLang = lang === "kn" ? "kn" : "en";
-
-  try {
-    localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-  } catch (_) {}
-
-  const enBtn = document.getElementById("langEnBtn");
-  const knBtn = document.getElementById("langKnBtn");
-
-  if (enBtn) enBtn.classList.toggle("active", currentLang === "en");
-  if (knBtn) knBtn.classList.toggle("active", currentLang === "kn");
-
-  renderNotes();
-  renderCard();
-}
+/* ---------- 3. SPLASH SCREEN ---------- */
 
 function hideSplashScreen() {
   const splash = document.getElementById("splashScreen");
   if (!splash) return;
 
   setTimeout(() => {
-    splash.classList.add("splash-hide");
-
-    setTimeout(() => {
-      if (splash.parentNode) {
-        splash.parentNode.removeChild(splash);
-      }
-    }, 250);
-  }, 650);
+    splash.style.display = "none";
+  }, 2200);
 }
 
-function showLoadError(message) {
-  const notesEl = document.getElementById("notesContainer");
 
-  if (notesEl) {
-    notesEl.innerHTML = `
-      <div class="card">
-        <strong>Offline Data Notice:</strong>
-        ${escapeHtml(message)}
-      </div>
-    `;
-  }
-
-  const cardQ = document.getElementById("cardQ");
-
-  if (cardQ) {
-    cardQ.textContent = "Unable to load formulas locally. Verify formulas.json.";
-  }
-}
+/* ---------- 4. LOAD STUDY DATA ---------- */
 
 async function loadStudyChapters() {
   try {
-    const studyRes = await fetch("./study_data.json");
+    let response = await fetch("./study_data.json");
 
-    if (studyRes.ok) {
-      const parsed = await studyRes.json();
-
-      if (Array.isArray(parsed.chapters)) return parsed.chapters;
-      if (Array.isArray(parsed)) return parsed;
+    if (!response.ok) {
+      response = await fetch("./chapters.json");
     }
-  } catch (_) {
-    // Fall back to chapters.json if needed
+
+    if (!response.ok) {
+      throw new Error("Could not find study_data.json or chapters.json.");
+    }
+
+    const data = await response.json();
+
+    if (Array.isArray(data)) {
+      chapters = data;
+    } else if (Array.isArray(data.chapters)) {
+      chapters = data.chapters;
+    } else {
+      throw new Error("The study data format is not recognised.");
+    }
+
+    return true;
+
+  } catch (error) {
+    console.error("Study data error:", error);
+    throw error;
   }
-
-  const chRes = await fetch("./chapters.json");
-
-  if (!chRes.ok) {
-    throw new Error(`Study data load failed (${chRes.status})`);
-  }
-
-  const chData = await chRes.json();
-
-  return Array.isArray(chData) ? chData : [];
 }
 
 async function loadData() {
-  const enBtn = document.getElementById("langEnBtn");
-  const knBtn = document.getElementById("langKnBtn");
-
-  if (enBtn) enBtn.classList.toggle("active", currentLang === "en");
-  if (knBtn) knBtn.classList.toggle("active", currentLang === "kn");
+  hideSplashScreen();
 
   try {
-    const [loadedChapters, fRes] = await Promise.all([
-      loadStudyChapters(),
-      fetch("./formulas.json").catch(() => null)
-    ]);
+    await loadStudyChapters();
 
-    chapters = loadedChapters;
+    try {
+      const response = await fetch("./formulas.json");
 
-    if (fRes && fRes.ok) {
-      const fData = await fRes.json();
-      allFormulas = Array.isArray(fData) ? fData : [];
+      if (response.ok) {
+        const formulaData = await response.json();
+        allFormulas = Array.isArray(formulaData)
+          ? formulaData
+          : (Array.isArray(formulaData.formulas) ? formulaData.formulas : []);
+      }
+    } catch (error) {
+      console.warn("Formula file unavailable:", error);
+      allFormulas = [];
     }
-  } catch (err) {
-    console.error("Vidya Pathshala offline load error:", err);
-    showLoadError(err.message || "Could not read local study files.");
+
+    populateSubjects();
+    populateChapters();
+
+    resetDeck();
+    updateProgress();
+    updateDashboard();
+    renderNotes();
+    renderMyLearning();
+    renderTextbookLibrary();
+    loadQuizCentre();
+
+  } catch (error) {
+    showLoadError(error.message);
   }
+}
+
+
+/* ---------- 5. LANGUAGE ---------- */
+
+function setLanguage(lang) {
+  currentLang = lang === "kn" ? "kn" : "en";
+  localStorage.setItem(STORAGE_KEYS.lang, currentLang);
+
+  document.documentElement.lang = currentLang;
+
+  const enButton = document.getElementById("langEnBtn");
+  const knButton = document.getElementById("langKnBtn");
+
+  if (enButton) enButton.classList.toggle("active", currentLang === "en");
+  if (knButton) knButton.classList.toggle("active", currentLang === "kn");
 
   populateSubjects();
-  resetDeck();
-  updateProgress();
+  populateChapters();
   renderNotes();
-  updateDashboard();
   renderMyLearning();
-  hideSplashScreen();
+  updateDashboard();
+  renderCard();
+  loadQuizCentre();
+  renderTextbookLibrary();
 }
 
-function updateProgress() {
-  const savedEl = document.getElementById("savedCount");
-  const progEl = document.getElementById("progressText");
 
-  if (savedEl) savedEl.textContent = bookmarks.length;
+/* ---------- 6. VIEW NAVIGATION ---------- */
 
-  if (progEl) {
-    progEl.textContent = `${completedChapters.length}/${chapters.length} Completed`;
-  }
-
-  updateDashboard();
-  renderMyLearning();
-}
-
-// Main navigation between app sections.
 function showView(view) {
   const views = {
     home: "homeView",
     study: "studyView",
+    textbooks: "textbooksView",
+    quiz: "quizView",
+    games: "gamesView",
     deck: "deckView",
     learning: "learningView"
   };
 
-  if (!views[view]) return;
-
-  Object.entries(views).forEach(([key, id]) => {
-    const el = document.getElementById(id);
-
-    if (el) {
-      el.style.display = key === view
-        ? (key === "deck" ? "flex" : "block")
-        : "none";
-    }
+  Object.values(views).forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.classList.remove("active");
   });
+
+  const target = document.getElementById(views[view]);
+
+  if (target) target.classList.add("active");
 
   const navIds = {
     home: "navHome",
     study: "navStudy",
+    textbooks: "navTextbooks",
+    quiz: "navQuiz",
+    games: "navGames",
     deck: "navDeck",
     learning: "navLearning"
   };
@@ -240,278 +300,120 @@ function showView(view) {
   });
 
   const activeButton = document.getElementById(navIds[view]);
+  if (activeButton) activeButton.classList.add("active");
 
-  if (activeButton) {
-    activeButton.classList.add("active");
-  }
+  if (view === "learning") renderMyLearning();
+  if (view === "quiz") loadQuizCentre();
+  if (view === "textbooks") renderTextbookLibrary();
 
-  if (view === "learning") {
-    renderMyLearning();
-  }
-
-  if (view === "home") {
-    updateDashboard();
-  }
-
-  if (view === "deck") {
-    renderCard();
-  }
-
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Compatibility with the older navigation function.
 function switchMode(mode) {
-  showView(mode === "deck" ? "deck" : "study");
+  showView(mode);
 }
+
+
+/* ---------- 7. DASHBOARD ---------- */
 
 function updateDashboard() {
-  const completed = document.getElementById("homeCompletedCount");
-  const saved = document.getElementById("homeSavedCount");
-  const total = document.getElementById("homeTotalCount");
+  const total = chapters.length;
+  const saved = bookmarks.length;
+  const done = completed.length;
 
-  if (completed) completed.textContent = completedChapters.length;
-  if (saved) saved.textContent = bookmarks.length;
-  if (total) total.textContent = chapters.length;
+  const completedCount = document.getElementById("homeCompletedCount");
+  const savedCount = document.getElementById("homeSavedCount");
+  const totalCount = document.getElementById("homeTotalCount");
+
+  if (completedCount) completedCount.textContent = done;
+  if (savedCount) savedCount.textContent = saved;
+  if (totalCount) totalCount.textContent = total;
 }
 
-function renderMyLearning() {
-  const completedEl = document.getElementById("learningCompleted");
-  const savedEl = document.getElementById("learningSaved");
-  const totalEl = document.getElementById("learningTotal");
-  const container = document.getElementById("learningBookmarks");
+function updateProgress() {
+  const percentage = chapters.length
+    ? Math.round((completed.length / chapters.length) * 100)
+    : 0;
 
-  if (completedEl) completedEl.textContent = completedChapters.length;
-  if (savedEl) savedEl.textContent = bookmarks.length;
-  if (totalEl) totalEl.textContent = chapters.length;
+  const progressText = document.getElementById("progressText");
+  if (progressText) progressText.textContent = `${percentage}% Complete`;
 
-  if (!container) return;
-
-  const savedChapters = chapters.filter(ch =>
-    bookmarks.includes(ch.id)
-  );
-
-  if (!savedChapters.length) {
-    container.innerHTML = `
-      <div class="card">
-        <strong>No bookmarks yet.</strong>
-        <p>Save chapters while studying and they will appear here.</p>
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = savedChapters.map(ch => `
-    <div class="learning-bookmark-item">
-      <div>
-        <strong>${escapeHtml(getChapterTitle(ch))}</strong>
-        <div class="verification-note">
-          Class ${escapeHtml(getClassValue(ch))} •
-          ${escapeHtml(getSubjectValue(ch))}
-        </div>
-      </div>
-      <button type="button"
-        onclick="openBookmarkedChapter('${escapeHtml(ch.id)}')">
-        Open
-      </button>
-    </div>
-  `).join("");
+  updateDashboard();
 }
 
-function openBookmarkedChapter(id) {
-  const chapter = chapters.find(ch => String(ch.id) === String(id));
 
-  if (!chapter) return;
-
-  const classSelect = document.getElementById("classSelect");
-  const subjectSelect = document.getElementById("subjectSelect");
-  const chapterSelect = document.getElementById("chapterSelect");
-
-  if (!classSelect || !subjectSelect || !chapterSelect) return;
-
-  classSelect.value = getClassValue(chapter);
-  onClassChange();
-
-  // Match the chapter subject with the available dropdown option.
-  const desiredSubject = getSubjectValue(chapter);
-  const subjectOption = [...subjectSelect.options].find(
-    option => normalizeSubject(option.value) === normalizeSubject(desiredSubject)
-  );
-
-  if (subjectOption) {
-    subjectSelect.value = subjectOption.value;
-  }
-
-  onSubjectChange();
-
-  chapterSelect.value = String(chapter.id);
-  onChapterChange();
-
-  showView("study");
-}
-
-function setSubFilter(filter, btn) {
-  document.querySelectorAll(".sub-tab").forEach(b => {
-    b.classList.remove("active");
-  });
-
-  if (btn) btn.classList.add("active");
-
-  subFilter = filter;
-  renderNotes();
-}
-
-function getClassValue(ch) {
-  return String(ch.class ?? ch.classLevel ?? "").trim();
-}
-
-function getSubjectValue(ch) {
-  return String(ch.subject ?? "").trim();
-}
-
-function getChapterTitle(ch) {
-  if (ch.chapter_title) return pickText(ch.chapter_title);
-
-  return String(
-    ch.chapter ?? ch.title ?? "Untitled Chapter"
-  ).trim();
-}
-
-// Normalize subject names so Maths, Math and Mathematics match.
-function normalizeSubject(subject) {
-  const value = String(subject ?? "").trim().toLowerCase();
-
-  if (["math", "maths", "mathematics"].includes(value)) {
-    return "mathematics";
-  }
-
-  if (["science", "general science"].includes(value)) {
-    return "science";
-  }
-
-  return value;
-}
-
-// Supports class_range and newer classLevel formula formats.
-function formulaMatchesClass(formula, targetClass) {
-  if (!targetClass) return false;
-
-  return matchesClassFilter(
-    formula.class_range ?? formula.classLevel ?? formula.class,
-    targetClass
-  );
-}
+/* ---------- 8. STUDY FILTERS ---------- */
 
 function populateSubjects() {
   const subjectSelect = document.getElementById("subjectSelect");
-  const chapterSelect = document.getElementById("chapterSelect");
+  if (!subjectSelect) return;
 
-  if (!subjectSelect || !chapterSelect) return;
+  const currentValue = subjectSelect.value || selectedSubject;
 
-  subjectSelect.innerHTML = `<option value="">Select Subject</option>`;
-  chapterSelect.innerHTML = `<option value="">All Chapters in Subject</option>`;
+  const filtered = chapters.filter(chapter =>
+    matchesClassFilter(chapter, selectedClass)
+  );
 
-  chapterSelect.value = "";
-  chapterSelect.disabled = true;
-  selectedChapterId = "";
+  const subjects = [...new Set(filtered.map(getSubjectValue).filter(Boolean))].sort();
 
-  if (!selectedClass) {
-    subjectSelect.value = "";
-    subjectSelect.disabled = true;
-    selectedSubject = "";
-    return;
-  }
+  subjectSelect.innerHTML = `<option value="">All Subjects</option>`;
 
-  const chapterSubjects = chapters
-    .filter(ch => getClassValue(ch) === selectedClass)
-    .map(ch => getSubjectValue(ch));
-
-  const formulaSubjects = allFormulas
-    .filter(f => formulaMatchesClass(f, selectedClass))
-    .map(f => f.subject);
-
-  const subjectMap = new Map();
-
-  [...chapterSubjects, ...formulaSubjects]
-    .filter(Boolean)
-    .forEach(subject => {
-      const key = normalizeSubject(subject);
-
-      if (!key || subjectMap.has(key)) return;
-
-      const chapterLabel = chapterSubjects.find(
-        s => normalizeSubject(s) === key
-      );
-
-      const label = chapterLabel || (
-        key === "mathematics" ? "Mathematics" :
-        key === "science" ? "Science" :
-        String(subject).trim()
-      );
-
-      subjectMap.set(key, label);
-    });
-
-  subjectMap.forEach(label => {
-    const opt = document.createElement("option");
-    opt.value = label;
-    opt.textContent = label;
-    subjectSelect.appendChild(opt);
+  subjects.forEach(subject => {
+    const option = document.createElement("option");
+    option.value = subject;
+    option.textContent = subject;
+    subjectSelect.appendChild(option);
   });
 
-  subjectSelect.disabled = subjectMap.size === 0;
-  selectedSubject = "";
+  if (subjects.includes(currentValue)) {
+    subjectSelect.value = currentValue;
+    selectedSubject = currentValue;
+  } else {
+    selectedSubject = "";
+    subjectSelect.value = "";
+  }
 }
 
 function populateChapters() {
   const chapterSelect = document.getElementById("chapterSelect");
-
   if (!chapterSelect) return;
 
-  chapterSelect.innerHTML = `<option value="">All Chapters in Subject</option>`;
-  selectedChapterId = "";
-
-  if (!selectedClass || !selectedSubject) {
-    chapterSelect.value = "";
-    chapterSelect.disabled = true;
-    return;
-  }
-
-  const matching = chapters.filter(
-    ch => getClassValue(ch) === selectedClass &&
-      normalizeSubject(getSubjectValue(ch)) === normalizeSubject(selectedSubject)
+  const filtered = chapters.filter(chapter =>
+    matchesClassFilter(chapter, selectedClass) &&
+    (!selectedSubject || normalizeSubject(getSubjectValue(chapter)) === normalizeSubject(selectedSubject))
   );
 
-  matching.forEach((ch, idx) => {
-    const opt = document.createElement("option");
-    opt.value = ch.id;
+  chapterSelect.innerHTML = `<option value="">All Chapters</option>`;
 
-    const chNum = ch.chapter_number ?? (idx + 1);
-
-    opt.textContent = `Ch. ${chNum}: ${getChapterTitle(ch)}`;
-
-    chapterSelect.appendChild(opt);
+  filtered.forEach(chapter => {
+    const option = document.createElement("option");
+    option.value = getChapterId(chapter);
+    option.textContent = getChapterTitle(chapter);
+    chapterSelect.appendChild(option);
   });
 
-  chapterSelect.disabled = matching.length === 0;
+  if (filtered.some(chapter => getChapterId(chapter) === selectedChapterId)) {
+    chapterSelect.value = selectedChapterId;
+  } else {
+    selectedChapterId = "";
+    chapterSelect.value = "";
+  }
 }
 
 function onClassChange() {
-  const classSelect = document.getElementById("classSelect");
-  if (!classSelect) return;
-
-  selectedClass = classSelect.value;
+  selectedClass = document.getElementById("classSelect").value;
+  selectedSubject = "";
+  selectedChapterId = "";
 
   populateSubjects();
+  populateChapters();
   renderNotes();
   resetDeck();
 }
 
 function onSubjectChange() {
-  const subjectSelect = document.getElementById("subjectSelect");
-  if (!subjectSelect) return;
-
-  selectedSubject = subjectSelect.value;
+  selectedSubject = document.getElementById("subjectSelect").value;
+  selectedChapterId = "";
 
   populateChapters();
   renderNotes();
@@ -519,418 +421,375 @@ function onSubjectChange() {
 }
 
 function onChapterChange() {
-  const chapterSelect = document.getElementById("chapterSelect");
-  if (!chapterSelect) return;
-
-  selectedChapterId = chapterSelect.value;
+  selectedChapterId = document.getElementById("chapterSelect").value;
   renderNotes();
 }
 
-function toggleBookmark(id) {
-  bookmarks = bookmarks.includes(id)
-    ? bookmarks.filter(x => x !== id)
-    : [...bookmarks, id];
+function setSubFilter(mode) {
+  subFilter = mode;
 
-  saveState(STORAGE_KEYS.bookmarks, bookmarks);
+  document.querySelectorAll(".tab-btn").forEach(button => {
+    button.classList.remove("active");
+  });
 
-  updateProgress();
+  const buttons = [...document.querySelectorAll(".tab-btn")];
+  const index = {
+    all: 0,
+    notes: 1,
+    qa: 2,
+    quiz: 3,
+    saved: 4
+  }[mode];
+
+  if (buttons[index]) buttons[index].classList.add("active");
+
   renderNotes();
+}
+
+
+/* ---------- 9. BOOKMARKS AND COMPLETION ---------- */
+
+function toggleBookmark(id) {
+  id = String(id);
+
+  if (bookmarks.includes(id)) {
+    bookmarks = bookmarks.filter(item => item !== id);
+  } else {
+    bookmarks.push(id);
+  }
+
+  saveState();
+  renderNotes();
+  renderMyLearning();
+  updateDashboard();
 }
 
 function toggleCompleted(id) {
-  completedChapters = completedChapters.includes(id)
-    ? completedChapters.filter(x => x !== id)
-    : [...completedChapters, id];
+  id = String(id);
 
-  saveState(STORAGE_KEYS.completed, completedChapters);
+  if (completed.includes(id)) {
+    completed = completed.filter(item => item !== id);
+  } else {
+    completed.push(id);
+  }
 
-  updateProgress();
+  saveState();
   renderNotes();
+  renderMyLearning();
+  updateProgress();
 }
 
-function selectQuizAnswer(questionId, optionIndex) {
-  activeQuizSelections[questionId] = optionIndex;
+
+/* ---------- 10. VERIFICATION BADGES ---------- */
+
+function getVerificationBadge(chapter) {
+  const status = String(chapter.question_bank_status || "").toLowerCase();
+  const translation = String(chapter.kannada_translation_status || "").toLowerCase();
+
+  if (status.includes("verified") || status.includes("complete")) {
+    return `<span class="verification-badge">✓ Question bank checked</span>`;
+  }
+
+  if (translation.includes("verified") || translation.includes("complete")) {
+    return `<span class="verification-badge">✓ Translation checked</span>`;
+  }
+
+  return "";
+}
+
+
+/* ---------- 11. TOPIC RENDERING ---------- */
+
+function renderTopicBlock(topic) {
+  const material = getTopicMaterial(topic);
+  const title = getTopicTitle(topic);
+
+  let html = `
+    <div class="topic-block">
+      <h3>${escapeHtml(title)}</h3>`;
+
+  const explanation = getValue(material.detailed_explanation || material.explanation || material.chapter_notes);
+
+  if (explanation) {
+    html += `<p>${escapeHtml(explanation)}</p>`;
+  }
+
+  const definitions = pickList(material.important_definitions);
+
+  if (definitions.length) {
+    html += `<h4>Important Definitions</h4><ul>`;
+
+    definitions.forEach(item => {
+      html += `<li><strong>${escapeHtml(getValue(item.term || item.title))}:</strong> ${escapeHtml(getValue(item.definition || item.description))}</li>`;
+    });
+
+    html += `</ul>`;
+  }
+
+  const keywords = pickList(material.important_keywords);
+
+  if (keywords.length) {
+    html += `<h4>Important Keywords</h4><ul>`;
+
+    keywords.forEach(item => {
+      html += `<li>${escapeHtml(getValue(item))}</li>`;
+    });
+
+    html += `</ul>`;
+  }
+
+  const examples = pickList(material.real_life_examples);
+
+  if (examples.length) {
+    html += `<h4>Real-life Examples</h4><ul>`;
+
+    examples.forEach(item => {
+      html += `<li>${escapeHtml(getValue(item))}</li>`;
+    });
+
+    html += `</ul>`;
+  }
+
+  const revision = pickList(material.revision_notes);
+
+  if (revision.length) {
+    html += `<h4>Revision Notes</h4><ul>`;
+
+    revision.forEach(item => {
+      html += `<li>${escapeHtml(getValue(item))}</li>`;
+    });
+
+    html += `</ul>`;
+  }
+
+  const exercises = pickList(material.practice_exercises);
+
+  if (exercises.length) {
+    html += `<h4>Practice Exercises</h4>`;
+
+    exercises.forEach(item => {
+      html += `
+        <div class="qa-item">
+          <strong>${escapeHtml(getValue(item.prompt || item.question))}</strong>
+          <p>${escapeHtml(getValue(item.solution_guide || item.answer || ""))}</p>
+        </div>`;
+    });
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+
+/* ---------- 12. CHAPTER QUIZ ---------- */
+
+function renderChapterQuiz(chapter) {
+  const questions = getQuizItems(chapter);
+
+  if (!questions.length) {
+    return `<p>No quiz questions are available for this chapter yet.</p>`;
+  }
+
+  let html = `<div class="quiz-section"><h3>Chapter Quiz</h3>`;
+
+  questions.forEach((question, index) => {
+    const options = getQuestionOptions(question);
+
+    html += `
+      <div class="quiz-question" data-question-index="${index}">
+        <h4>${index + 1}. ${escapeHtml(getQuestionText(question))}</h4>`;
+
+    options.forEach((option, optionIndex) => {
+      html += `
+        <label style="display:block;margin:8px 0;font-size:13px;">
+          <input type="radio"
+            name="quiz_${escapeHtml(getChapterId(chapter))}_${index}"
+            value="${optionIndex}">
+          ${escapeHtml(getValue(option))}
+        </label>`;
+    });
+
+    html += `<div class="quiz-feedback" id="feedback_${escapeHtml(getChapterId(chapter))}_${index}" hidden></div>`;
+    html += `</div>`;
+  });
+
+  html += `
+    <button class="primary-btn"
+      onclick="submitChapterQuiz('${escapeHtml(getChapterId(chapter))}')">
+      Submit Quiz
+    </button>
+    <div id="result_${escapeHtml(getChapterId(chapter))}"></div>
+  </div>`;
+
+  return html;
+}
+
+function selectQuizAnswer() {
+  // Kept for compatibility with earlier quiz interactions.
 }
 
 function submitChapterQuiz(chapterId) {
-  const chapter = chapters.find(
-    c => String(c.id) === String(chapterId)
-  );
+  const chapter = chapters.find(item => getChapterId(item) === String(chapterId));
+  if (!chapter) return;
 
-  if (!chapter || !Array.isArray(chapter.quiz) || !chapter.quiz.length) {
-    return;
-  }
-
+  const questions = getQuizItems(chapter);
   let score = 0;
 
-  const results = chapter.quiz.map((q, idx) => {
-    const chosen = activeQuizSelections[q.id];
-    const isCorrect = chosen === q.correct_index;
+  questions.forEach((question, index) => {
+    const selected = document.querySelector(
+      `input[name="quiz_${CSS.escape(String(chapterId))}_${index}"]:checked`
+    );
 
-    if (isCorrect) score++;
+    const answer = selected ? Number(selected.value) : -1;
+    const correct = getCorrectIndex(question);
+    const feedback = document.getElementById(`feedback_${chapterId}_${index}`);
 
-    return {
-      index: idx + 1,
-      isCorrect,
-      explanation: pickText(q.explanation)
-    };
+    if (answer === correct) score++;
+
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.className = "quiz-feedback " + (answer === correct ? "correct" : "incorrect");
+      feedback.textContent = answer === correct
+        ? "Correct!"
+        : `Correct answer: ${getValue(getQuestionOptions(question)[correct])}`;
+    }
   });
 
-  quizHistory[chapter.id] = {
+  const result = document.getElementById(`result_${chapterId}`);
+
+  if (result) {
+    result.innerHTML = `
+      <div class="quiz-result">
+        Your score: ${score} / ${questions.length}
+        <br>
+        ${score === questions.length ? "Excellent work!" : "Keep practising. You can improve!"}
+      </div>`;
+  }
+
+  quizHistory.push({
+    chapterId: String(chapterId),
     score,
-    total: chapter.quiz.length,
-    savedAt: new Date().toISOString()
-  };
+    total: questions.length,
+    date: new Date().toISOString()
+  });
 
-  saveState(STORAGE_KEYS.quizHistory, quizHistory);
-
-  const box = document.getElementById(`quiz-result-${chapter.id}`);
-
-  if (box) {
-    box.innerHTML = `
-      <div><strong>Score: ${score} / ${chapter.quiz.length}</strong></div>
-      ${results.map(r => `
-        <div>
-          Q${r.index}: ${r.isCorrect ? "Correct ✓" : "Review"}
-          — ${escapeHtml(r.explanation)}
-        </div>
-      `).join("")}
-    `;
-  }
-
-  updateProgress();
+  saveState();
 }
 
-function getVerificationBadge(ver) {
-  if (!ver) {
-    return `<span class="status-pill review">REVIEW REQUIRED</span>`;
-  }
 
-  const qVerified = String(
-    ver.question_bank_status || ""
-  ).startsWith("VERIFIED");
+/* ---------- 13. CHAPTER CARD ---------- */
 
-  const knVerified = String(
-    ver.kannada_translation_status || ""
-  ).startsWith("VERIFIED");
+function renderChapterCard(chapter) {
+  const id = getChapterId(chapter);
+  const title = getChapterTitle(chapter);
+  const summary = getValue(chapter.summary || chapter.description || "");
+  const topics = Array.isArray(chapter.topics) ? chapter.topics : [];
+  const qa = Array.isArray(chapter.important_qa) ? chapter.important_qa : [];
 
-  if (qVerified && knVerified) {
-    return `<span class="status-pill verified">VERIFIED</span>`;
-  }
+  const isSaved = bookmarks.includes(id);
+  const isCompleted = completed.includes(id);
 
-  return `<span class="status-pill review">REVIEW REQUIRED</span>`;
-}
-
-function renderTopicBlock(topic) {
-  const lm = topic.learning_material || {};
-
-  const defs = Array.isArray(lm.important_definitions)
-    ? lm.important_definitions : [];
-
-  const notes = pickList(lm.chapter_notes);
-
-  const keywords = Array.isArray(lm.important_keywords)
-    ? lm.important_keywords : [];
-
-  const examples = pickList(lm.real_life_examples);
-
-  const exercises = Array.isArray(lm.practice_exercises)
-    ? lm.practice_exercises : [];
-
-  return `
-    <section class="topic-block">
-      <h3>${escapeHtml(pickText(topic.topic_title))}</h3>
-
-      <p>
-        <strong>Explanation:</strong>
-        ${escapeHtml(pickText(lm.detailed_explanation))}
-      </p>
-
-      ${defs.length ? `
-        <div>
-          <strong>Important Definitions:</strong>
-          <ul>
-            ${defs.map(d => `
-              <li>
-                <strong>${escapeHtml(pickText(d.term))}:</strong>
-                ${escapeHtml(pickText(d.definition))}
-              </li>
-            `).join("")}
-          </ul>
-        </div>
-      ` : ""}
-
-      ${notes.length ? `
-        <div>
-          <strong>Chapter Notes:</strong>
-          <ul>
-            ${notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
-          </ul>
-        </div>
-      ` : ""}
-
-      ${keywords.length ? `
-        <p>
-          <strong>Keywords:</strong>
-          ${keywords.map(k => escapeHtml(pickText(k))).join(" • ")}
-        </p>
-      ` : ""}
-
-      ${examples.length ? `
-        <div>
-          <strong>Real-Life Examples:</strong>
-          <ul>
-            ${examples.map(ex => `<li>${escapeHtml(ex)}</li>`).join("")}
-          </ul>
-        </div>
-      ` : ""}
-
-      ${pickText(lm.revision_notes) ? `
-        <p>
-          <strong>Revision Notes:</strong>
-          ${escapeHtml(pickText(lm.revision_notes))}
-        </p>
-      ` : ""}
-
-      ${exercises.length ? `
-        <div>
-          <strong>Practice Exercises:</strong>
-          <ul>
-            ${exercises.map(pe => `
-              <li>
-                ${escapeHtml(pickText(pe.prompt))}
-                <div>
-                  <em>
-                    Answer Guide:
-                    ${escapeHtml(pickText(pe.solution_guide))}
-                  </em>
-                </div>
-              </li>
-            `).join("")}
-          </ul>
-        </div>
-      ` : ""}
-    </section>
-  `;
-}
-
-function renderChapterCard(ch) {
-  const isBookmarked = bookmarks.includes(ch.id);
-  const isCompleted = completedChapters.includes(ch.id);
-
-  const topics = Array.isArray(ch.topics) ? ch.topics : [];
-  const qaList = Array.isArray(ch.important_qa) ? ch.important_qa : [];
-  const quizList = Array.isArray(ch.quiz) ? ch.quiz : [];
-
-  const prevQuiz = quizHistory[ch.id];
-  const ver = ch.verification || {};
-
-  return `
-    <article class="card">
-      <div class="top-meta">
-        <span class="class-tag">
-          Class ${escapeHtml(getClassValue(ch))} •
-          ${escapeHtml(getSubjectValue(ch))} •
-          Ch. ${escapeHtml(ch.chapter_number ?? "")}
-        </span>
-
-        ${getVerificationBadge(ver)}
+  let html = `
+    <article class="chapter-card">
+      <div class="chapter-meta">
+        Class ${escapeHtml(getClassValue(chapter))}
+        · ${escapeHtml(getSubjectValue(chapter))}
+        ${chapter.chapter_number ? " · Chapter " + escapeHtml(chapter.chapter_number) : ""}
       </div>
 
-      <h2>${escapeHtml(getChapterTitle(ch))}</h2>
+      ${getVerificationBadge(chapter)}
 
-      ${pickText(ch.summary) ? `
-        <p>
-          <strong>Summary:</strong>
-          ${escapeHtml(pickText(ch.summary))}
-        </p>
-      ` : ""}
+      <h2>${escapeHtml(title)}</h2>
+      ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
 
-      ${topics.map(renderTopicBlock).join("")}
-
-      ${qaList.length ? `
-        <div class="topic-block">
-          <h3>Important Questions &amp; Answers</h3>
-
-          ${qaList.map(item => `
-            <div class="q-box">
-              <strong>Q:</strong> ${escapeHtml(pickText(item.q))}
-              <br/>
-              <strong>A:</strong> ${escapeHtml(pickText(item.a))}
-            </div>
-          `).join("")}
-        </div>
-      ` : ""}
-
-      ${quizList.length ? `
-        <div class="offline-quiz">
-          <h3>
-            Offline Practice Quiz
-            ${prevQuiz ? `(Last Score: ${prevQuiz.score}/${prevQuiz.total})` : ""}
-          </h3>
-
-          ${quizList.map((q, qIdx) => `
-            <div class="quiz-q">
-              <div>
-                <strong>
-                  ${qIdx + 1}. ${escapeHtml(pickText(q.question))}
-                </strong>
-              </div>
-
-              ${(q.options || []).map((opt, oIdx) => `
-                <label class="quiz-option">
-                  <input
-                    type="radio"
-                    name="quiz-${escapeHtml(ch.id)}-${escapeHtml(q.id)}"
-                    onchange="selectQuizAnswer('${escapeHtml(q.id)}', ${oIdx})"
-                  />
-                  ${escapeHtml(pickText(opt))}
-                </label>
-              `).join("")}
-            </div>
-          `).join("")}
-
-          <button
-            type="button"
-            class="act-btn"
-            onclick="submitChapterQuiz('${escapeHtml(ch.id)}')"
-          >
-            Submit Quiz
-          </button>
-
-          <div
-            id="quiz-result-${escapeHtml(ch.id)}"
-            class="quiz-result"
-          ></div>
-        </div>
-      ` : ""}
-
-      <div class="card-actions">
-        <button
-          type="button"
-          class="act-btn ${isBookmarked ? "saved" : ""}"
-          onclick="toggleBookmark('${escapeHtml(ch.id)}')"
-        >
-          ${isBookmarked ? "★ Bookmarked" : "☆ Bookmark"}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button class="secondary-btn" onclick="toggleBookmark('${escapeHtml(id)}')">
+          ${isSaved ? "♥ Saved" : "♡ Bookmark"}
         </button>
 
-        <button
-          type="button"
-          class="act-btn ${isCompleted ? "done" : ""}"
-          onclick="toggleCompleted('${escapeHtml(ch.id)}')"
-        >
-          ${isCompleted ? "✓ Completed" : "Mark Completed"}
+        <button class="secondary-btn" onclick="toggleCompleted('${escapeHtml(id)}')">
+          ${isCompleted ? "✓ Completed" : "Mark Complete"}
         </button>
-      </div>
+      </div>`;
 
-      ${ver.textbook_reference ? `
-        <div class="verification-note">
-          Ref: ${escapeHtml(ver.textbook_reference)}
-          (${escapeHtml(ver.academic_year || "")})
-        </div>
-      ` : ""}
-    </article>
-  `;
-}
-
-function renderNotes() {
-  const searchInput = document.getElementById("searchInput");
-  const container = document.getElementById("notesContainer");
-
-  if (!container) return;
-
-  const query = searchInput
-    ? searchInput.value.toLowerCase().trim()
-    : "";
-
-  if (subFilter === "saved") {
-    const savedList = chapters.filter(ch => {
-      if (!bookmarks.includes(ch.id)) return false;
-
-      if (selectedClass && getClassValue(ch) !== selectedClass) {
-        return false;
-      }
-
-      if (
-        selectedSubject &&
-        normalizeSubject(getSubjectValue(ch)) !== normalizeSubject(selectedSubject)
-      ) {
-        return false;
-      }
-
-      if (selectedChapterId && String(ch.id) !== selectedChapterId) {
-        return false;
-      }
-
-      if (query && !JSON.stringify(ch).toLowerCase().includes(query)) {
-        return false;
-      }
-
-      return true;
+  if (subFilter === "all" || subFilter === "notes") {
+    topics.forEach(topic => {
+      html += renderTopicBlock(topic);
     });
 
-    if (!savedList.length) {
-      container.innerHTML = `
-        <div class="card">
-          No bookmarked chapters match this filter yet.
-        </div>
-      `;
-      return;
+    const chapterNotes = getValue(chapter.chapter_notes);
+
+    if (chapterNotes) {
+      html += `
+        <div class="note-section">
+          <h3>Chapter Notes</h3>
+          <p>${escapeHtml(chapterNotes)}</p>
+        </div>`;
     }
-
-    container.innerHTML = savedList.map(renderChapterCard).join("");
-    return;
   }
 
-  if (!selectedClass) {
-    container.innerHTML = `
-      <div class="card">
-        <strong>Step 1:</strong>
-        Select a <strong>Class (1–10)</strong> above to view available subjects.
-      </div>
-    `;
-    return;
+  if ((subFilter === "all" || subFilter === "qa") && qa.length) {
+    html += `<div class="qa-section"><h3>Important Questions & Answers</h3>`;
+
+    qa.forEach((item, index) => {
+      const question = getValue(item.q || item.question);
+      const answer = getValue(item.a || item.answer);
+
+      html += `
+        <div class="qa-item">
+          <h4>${index + 1}. ${escapeHtml(question)}</h4>
+          <p>${escapeHtml(answer)}</p>
+        </div>`;
+    });
+
+    html += `</div>`;
   }
 
-  if (!selectedSubject) {
-    const classSubjects = [...new Set(
-      chapters
-        .filter(ch => getClassValue(ch) === selectedClass)
-        .map(getSubjectValue)
-        .filter(Boolean)
-    )];
-
-    container.innerHTML = `
-      <div class="card">
-        <strong>Step 2:</strong>
-        Choose a <strong>Subject</strong> for
-        <strong>Class ${escapeHtml(selectedClass)}</strong>.
-
-        ${classSubjects.length
-          ? `<p>Available offline subjects: ${classSubjects.map(s => escapeHtml(s)).join(", ")}</p>`
-          : `<p>No verified offline chapters added for Class ${escapeHtml(selectedClass)} yet.</p>`
-        }
-      </div>
-    `;
-    return;
+  if (subFilter === "all" || subFilter === "quiz") {
+    html += renderChapterQuiz(chapter);
   }
 
-  const filtered = chapters.filter(ch => {
-    if (getClassValue(ch) !== selectedClass) return false;
+  html += `</article>`;
+  return html;
+}
 
-    if (
-      normalizeSubject(getSubjectValue(ch)) !==
-      normalizeSubject(selectedSubject)
-    ) {
+
+/* ---------- 14. RENDER STUDY MATERIALS ---------- */
+
+function renderNotes() {
+  const container = document.getElementById("notesContainer");
+  if (!container) return;
+
+  const search = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+  let filtered = chapters.filter(chapter => {
+    if (!matchesClassFilter(chapter, selectedClass)) return false;
+
+    if (selectedSubject &&
+      normalizeSubject(getSubjectValue(chapter)) !== normalizeSubject(selectedSubject)) {
       return false;
     }
 
-    if (selectedChapterId && String(ch.id) !== selectedChapterId) {
+    if (selectedChapterId && getChapterId(chapter) !== selectedChapterId) {
       return false;
     }
 
-    if (query && !JSON.stringify(ch).toLowerCase().includes(query)) {
+    if (subFilter === "saved" && !bookmarks.includes(getChapterId(chapter))) {
       return false;
+    }
+
+    if (search) {
+      const searchable = [
+        getChapterTitle(chapter),
+        getSubjectValue(chapter),
+        getValue(chapter.summary),
+        ...((chapter.topics || []).map(topic => getTopicTitle(topic))),
+        ...((chapter.important_qa || []).map(item =>
+          getValue(item.q || item.question) + " " + getValue(item.a || item.answer)
+        ))
+      ].join(" ").toLowerCase();
+
+      if (!searchable.includes(search)) return false;
     }
 
     return true;
@@ -938,175 +797,660 @@ function renderNotes() {
 
   if (!filtered.length) {
     container.innerHTML = `
-      <div class="card">
-        No chapters match this selection yet.
-      </div>
-    `;
+      <div class="empty-state">
+        <span>📘</span>
+        <h3>No matching materials found</h3>
+        <p>Try changing your class, subject or search.</p>
+      </div>`;
     return;
   }
 
   container.innerHTML = filtered.map(renderChapterCard).join("");
 }
 
-function matchesClassFilter(classRangeOrLevel, targetClass) {
-  if (!targetClass) return true;
 
-  const target = Number(targetClass);
-  const raw = String(classRangeOrLevel ?? "").trim();
+/* ---------- 15. MY LEARNING ---------- */
 
-  if (!raw) return true;
+function renderMyLearning() {
+  const completedCount = document.getElementById("learningCompleted");
+  const savedCount = document.getElementById("learningSaved");
+  const totalCount = document.getElementById("learningTotal");
+  const bookmarksContainer = document.getElementById("learningBookmarks");
+  const completedContainer = document.getElementById("learningCompletedList");
 
-  if (/^\d+$/.test(raw)) {
-    return Number(raw) === target;
+  if (completedCount) completedCount.textContent = completed.length;
+  if (savedCount) savedCount.textContent = bookmarks.length;
+  if (totalCount) totalCount.textContent = chapters.length;
+
+  if (bookmarksContainer) {
+    const savedChapters = chapters.filter(chapter =>
+      bookmarks.includes(getChapterId(chapter))
+    );
+
+    bookmarksContainer.innerHTML = savedChapters.length
+      ? savedChapters.map(chapter => `
+        <div class="bookmark-card">
+          <h3>${escapeHtml(getChapterTitle(chapter))}</h3>
+          <p>Class ${escapeHtml(getClassValue(chapter))} · ${escapeHtml(getSubjectValue(chapter))}</p>
+          <button class="secondary-btn" onclick="openBookmarkedChapter('${escapeHtml(getChapterId(chapter))}')">
+            Open Lesson
+          </button>
+        </div>`).join("")
+      : `<div class="empty-state"><span>♡</span><h3>No bookmarks yet</h3><p>Save lessons to revisit them here.</p></div>`;
   }
 
-  const rangeMatch = raw.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+  if (completedContainer) {
+    const completedChapters = chapters.filter(chapter =>
+      completed.includes(getChapterId(chapter))
+    );
 
-  if (rangeMatch) {
-    return target >= Number(rangeMatch[1]) &&
-      target <= Number(rangeMatch[2]);
+    completedContainer.innerHTML = completedChapters.length
+      ? completedChapters.map(chapter => `
+        <div class="learning-item">
+          <h3>✓ ${escapeHtml(getChapterTitle(chapter))}</h3>
+          <p>Class ${escapeHtml(getClassValue(chapter))} · ${escapeHtml(getSubjectValue(chapter))}</p>
+        </div>`).join("")
+      : `<div class="empty-state"><span>✓</span><h3>No completed lessons yet</h3><p>Mark a lesson as complete after studying it.</p></div>`;
+  }
+}
+
+function openBookmarkedChapter(id) {
+  const chapter = chapters.find(item => getChapterId(item) === String(id));
+  if (!chapter) return;
+
+  selectedClass = getClassValue(chapter);
+  selectedSubject = getSubjectValue(chapter);
+  selectedChapterId = getChapterId(chapter);
+
+  const classSelect = document.getElementById("classSelect");
+  if (classSelect) classSelect.value = selectedClass;
+
+  populateSubjects();
+  populateChapters();
+
+  const subjectSelect = document.getElementById("subjectSelect");
+  const chapterSelect = document.getElementById("chapterSelect");
+
+  if (subjectSelect) subjectSelect.value = selectedSubject;
+  if (chapterSelect) chapterSelect.value = selectedChapterId;
+
+  subFilter = "all";
+  showView("study");
+  renderNotes();
+}
+
+
+/* ---------- 16. FORMULA DECK ---------- */
+
+function formulaMatchesClass(formula, classValue) {
+  if (!classValue) return true;
+
+  const range = String(formula.class_range || formula.classLevel || formula.class || "");
+
+  if (!range) return true;
+
+  if (range.includes("-")) {
+    const [start, end] = range.split("-").map(Number);
+    return Number(classValue) >= start && Number(classValue) <= end;
   }
 
-  return raw.split(",")
-    .map(s => s.trim())
-    .includes(String(target));
+  return range.split(",").map(item => item.trim()).includes(String(classValue));
 }
 
 function resetDeck() {
   deck = allFormulas.filter(formula => {
-    if (!formulaMatchesClass(formula, selectedClass)) return false;
-    if (!selectedSubject) return false;
-
-    return normalizeSubject(formula.subject) ===
-      normalizeSubject(selectedSubject);
+    return formulaMatchesClass(formula, selectedClass) &&
+      (!selectedSubject ||
+        normalizeSubject(formula.subject) === normalizeSubject(selectedSubject));
   });
 
   deckIndex = 0;
   mastered = 0;
-
-  const masteredEl = document.getElementById("masteredCount");
-  if (masteredEl) masteredEl.textContent = mastered;
-
-  const flipEl = document.getElementById("flipCard");
-  if (flipEl) flipEl.classList.remove("flipped");
-
   renderCard();
 }
 
 function renderCard() {
-  const flipEl = document.getElementById("flipCard");
+  const counter = document.getElementById("deckCounter");
+  const masteredCount = document.getElementById("masteredCount");
+  const meta = document.getElementById("cardMeta");
+  const question = document.getElementById("cardQ");
+  const answer = document.getElementById("cardAns");
+  const tip = document.getElementById("cardTip");
+  const card = document.getElementById("flipCard");
 
-  if (!flipEl) return;
+  if (counter) counter.textContent = deck.length ? `${Math.min(deckIndex + 1, deck.length)} / ${deck.length}` : "0 / 0";
+  if (masteredCount) masteredCount.textContent = mastered;
 
-  flipEl.classList.remove("flipped");
+  if (card) card.classList.remove("flipped");
 
-  if (!deck.length) {
-    const cardMeta = document.getElementById("cardMeta");
-    const cardQ = document.getElementById("cardQ");
-    const cardAns = document.getElementById("cardAns");
-    const cardTip = document.getElementById("cardTip");
-    const deckCounter = document.getElementById("deckCounter");
-
-    if (cardMeta) {
-      cardMeta.textContent = !selectedClass
-        ? "Formula Deck"
-        : !selectedSubject
-          ? `Class ${selectedClass}`
-          : `Class ${selectedClass} • ${selectedSubject}`;
-    }
-
-    if (cardQ) {
-      cardQ.textContent = !selectedClass
-        ? "Select a class to begin."
-        : !selectedSubject
-          ? "Now choose a subject."
-          : "No formula cards for this selection yet.";
-    }
-
-    if (cardAns) cardAns.textContent = "—";
-
-    if (cardTip) {
-      cardTip.textContent = !selectedClass
-        ? "Choose a class from the selection above."
-        : !selectedSubject
-          ? "Choose Mathematics or Science to see formula cards."
-          : "Try another class or subject, or add more formula cards.";
-    }
-
-    if (deckCounter) deckCounter.textContent = "0 cards";
-
+  if (!deck.length || deckIndex >= deck.length) {
+    if (meta) meta.textContent = "FORMULA DECK";
+    if (question) question.textContent = "No formulas available";
+    if (answer) answer.textContent = "Your deck is empty";
+    if (tip) tip.textContent = "Add formulas to formulas.json to use this section.";
     return;
   }
 
-  const item = deck[deckIndex];
+  const formula = deck[deckIndex];
 
-  const classInfo = `Class ${selectedClass}`;
-  const topicInfo = item.topic ? ` • ${item.topic}` : "";
-
-  const tipParts = [
-    item.explanation ?? item.tip,
-    item.example ? `Example: ${item.example}` : ""
-  ].filter(Boolean);
-
-  const cardMeta = document.getElementById("cardMeta");
-  const cardQ = document.getElementById("cardQ");
-  const cardAns = document.getElementById("cardAns");
-  const cardTip = document.getElementById("cardTip");
-  const deckCounter = document.getElementById("deckCounter");
-
-  if (cardMeta) {
-    cardMeta.textContent =
-      `${classInfo} • ${item.subject ?? ""}${topicInfo}`;
+  if (meta) {
+    meta.textContent = `${formula.subject || "Subject"} · ${formula.topic || "Formula"}`;
   }
 
-  if (cardQ) {
-    cardQ.textContent = item.title ?? item.q ?? "Formula Card";
+  if (question) {
+    question.textContent = getValue(formula.title || formula.q || "Formula");
   }
 
-  if (cardAns) cardAns.textContent = item.formula ?? "";
+  if (answer) {
+    answer.textContent = getValue(formula.formula || formula.answer || "No formula provided");
+  }
 
-  if (cardTip) cardTip.textContent = tipParts.join(" — ");
-
-  if (deckCounter) {
-    deckCounter.textContent = `Card ${deckIndex + 1} of ${deck.length}`;
+  if (tip) {
+    tip.textContent = getValue(formula.explanation || formula.tip || formula.example || "");
   }
 }
 
 function flipCard() {
-  if (deck.length) {
-    const flipEl = document.getElementById("flipCard");
-
-    if (flipEl) {
-      flipEl.classList.toggle("flipped");
-    }
-  }
+  document.getElementById("flipCard")?.classList.toggle("flipped");
 }
 
-function rateCard(gotIt) {
-  if (!deck.length) return;
+function rateCard(known) {
+  if (!deck.length || deckIndex >= deck.length) return;
 
-  if (gotIt) {
-    mastered++;
-    
-    const masteredEl = document.getElementById("masteredCount");
-    if (masteredEl) masteredEl.textContent = mastered;
+  if (known) mastered++;
 
-    deck.splice(deckIndex, 1);
-
-    if (deckIndex >= deck.length) {
-      deckIndex = 0;
-    }
-  } else {
-    const missed = deck.splice(deckIndex, 1)[0];
-    deck.push(missed);
-
-    if (deckIndex >= deck.length) {
-      deckIndex = 0;
-    }
-  }
-
+  deckIndex++;
   renderCard();
 }
 
-// Start the app.
-loadData();
+
+/* ---------- 17. TEXTBOOK LIBRARY ---------- */
+
+function renderTextbookLibrary() {
+  const container = document.getElementById("textbookContainer");
+  if (!container) return;
+
+  const classValue = document.getElementById("textbookClassSelect")?.value || "";
+
+  if (!classValue) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <span>📖</span>
+        <h3>Your textbook library</h3>
+        <p>Select a class to view its available subjects and textbook resources.</p>
+      </div>`;
+    return;
+  }
+
+  const subjects = [...new Set(
+    chapters
+      .filter(chapter => matchesClassFilter(chapter, classValue))
+      .map(getSubjectValue)
+      .filter(Boolean)
+  )].sort();
+
+  const portalUrl = "https://textbooks.karnataka.gov.in/";
+
+  if (!subjects.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <span>📚</span>
+        <h3>Textbook resources</h3>
+        <p>Use the official Karnataka textbook portal to find resources for Class ${escapeHtml(classValue)}.</p>
+        <a href="${portalUrl}" target="_blank" rel="noopener noreferrer">Visit Karnataka Textbook Portal ↗</a>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="textbook-card">
+      <h3>Class ${escapeHtml(classValue)} · Karnataka Textbooks</h3>
+      <p>Explore available subjects and find official textbook resources through the Karnataka textbook portal.</p>
+      <a href="${portalUrl}" target="_blank" rel="noopener noreferrer">
+        Open Official Textbook Portal ↗
+      </a>
+    </div>
+
+    ${subjects.map(subject => `
+      <div class="textbook-card">
+        <h3>${escapeHtml(subject)}</h3>
+        <p>Study notes and chapter materials for Class ${escapeHtml(classValue)} are available in the Study Centre.</p>
+        <a href="#" onclick="openTextbookSubject('${escapeHtml(classValue)}','${escapeHtml(subject)}');return false;">
+          Explore related lessons →
+        </a>
+      </div>`).join("")}`;
+}
+
+function openTextbookSubject(classValue, subject) {
+  selectedClass = String(classValue);
+  selectedSubject = subject;
+  selectedChapterId = "";
+
+  const classSelect = document.getElementById("classSelect");
+  if (classSelect) classSelect.value = selectedClass;
+
+  populateSubjects();
+  populateChapters();
+
+  const subjectSelect = document.getElementById("subjectSelect");
+  if (subjectSelect) subjectSelect.value = selectedSubject;
+
+  renderNotes();
+  showView("study");
+}
+
+
+/* ---------- 18. QUIZ CENTRE ---------- */
+
+function loadQuizCentre() {
+  const classSelect = document.getElementById("quizClassSelect");
+  const subjectSelect = document.getElementById("quizSubjectSelect");
+  const container = document.getElementById("quizCentreContainer");
+
+  if (!container || !classSelect || !subjectSelect) return;
+
+  const classValue = classSelect.value;
+
+  const relevantChapters = chapters.filter(chapter =>
+    matchesClassFilter(chapter, classValue)
+  );
+
+  const subjects = [...new Set(
+    relevantChapters.map(getSubjectValue).filter(Boolean)
+  )].sort();
+
+  const previousSubject = subjectSelect.value;
+
+  subjectSelect.innerHTML = `<option value="">All Subjects</option>`;
+
+  subjects.forEach(subject => {
+    const option = document.createElement("option");
+    option.value = subject;
+    option.textContent = subject;
+    subjectSelect.appendChild(option);
+  });
+
+  if (subjects.includes(previousSubject)) {
+    subjectSelect.value = previousSubject;
+  }
+
+  if (!classValue) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <span>📝</span>
+        <h3>Choose your class</h3>
+        <p>Select a class to find practice quizzes.</p>
+      </div>`;
+    return;
+  }
+
+  const subjectValue = subjectSelect.value;
+
+  const available = relevantChapters.filter(chapter =>
+    (!subjectValue || normalizeSubject(getSubjectValue(chapter)) === normalizeSubject(subjectValue)) &&
+    getQuizItems(chapter).length
+  );
+
+  if (!available.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <span>📘</span>
+        <h3>No quizzes available yet</h3>
+        <p>Try another subject or explore the Study Centre.</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = available.map(chapter => `
+    <div class="material-card">
+      <span class="chapter-meta">${escapeHtml(getSubjectValue(chapter))}</span>
+      <h3>${escapeHtml(getChapterTitle(chapter))}</h3>
+      <p>${getQuizItems(chapter).length} practice questions</p>
+      <button class="primary-btn" onclick="startCentreQuiz('${escapeHtml(getChapterId(chapter))}')">
+        Start Quiz →
+      </button>
+    </div>`).join("");
+}
+
+function startCentreQuiz(chapterId) {
+  const chapter = chapters.find(item => getChapterId(item) === String(chapterId));
+  if (!chapter) return;
+
+  const questions = getQuizItems(chapter);
+
+  const container = document.getElementById("quizCentreContainer");
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="material-card">
+      <h2>${escapeHtml(getChapterTitle(chapter))}</h2>
+      <p>Answer all questions and submit when you are ready.</p>
+      ${questions.map((question, index) => `
+        <div class="quiz-question">
+          <h4>${index + 1}. ${escapeHtml(getQuestionText(question))}</h4>
+          ${getQuestionOptions(question).map((option, optionIndex) => `
+            <label style="display:block;margin:9px 0;font-size:13px;">
+              <input type="radio" name="centreQuiz_${index}" value="${optionIndex}">
+              ${escapeHtml(getValue(option))}
+            </label>`).join("")}
+          <div id="centreFeedback_${index}" hidden></div>
+        </div>`).join("")}
+
+      <button class="primary-btn" onclick="submitCentreQuiz('${escapeHtml(chapterId)}')">
+        Submit Answers
+      </button>
+      <button class="secondary-btn" onclick="loadQuizCentre()">Back to Quizzes</button>
+      <div id="centreQuizResult"></div>
+    </div>`;
+}
+
+function submitCentreQuiz(chapterId) {
+  const chapter = chapters.find(item => getChapterId(item) === String(chapterId));
+  if (!chapter) return;
+
+  const questions = getQuizItems(chapter);
+  let score = 0;
+
+  questions.forEach((question, index) => {
+    const selected = document.querySelector(`input[name="centreQuiz_${index}"]:checked`);
+    const answer = selected ? Number(selected.value) : -1;
+    const correct = getCorrectIndex(question);
+
+    if (answer === correct) score++;
+
+    const feedback = document.getElementById(`centreFeedback_${index}`);
+
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.className = answer === correct ? "correct" : "incorrect";
+      feedback.textContent = answer === correct
+        ? "Correct!"
+        : `Correct answer: ${getValue(getQuestionOptions(question)[correct])}`;
+    }
+  });
+
+  const result = document.getElementById("centreQuizResult");
+
+  if (result) {
+    result.innerHTML = `
+      <div class="quiz-result">
+        <h3>Quiz Completed!</h3>
+        <p>Your score: ${score} / ${questions.length}</p>
+        <p>${Math.round(score / questions.length * 100)}% accuracy</p>
+      </div>`;
+  }
+
+  quizHistory.push({
+    chapterId: String(chapterId),
+    score,
+    total: questions.length,
+    date: new Date().toISOString()
+  });
+
+  saveState();
+}
+
+
+/* ---------- 19. GAMES ZONE ---------- */
+
+function startLearningGame(type) {
+  currentGame = type;
+
+  const area = document.getElementById("gamePlayArea");
+  if (!area) return;
+
+  if (type === "memory") {
+    startMemoryGame();
+    return;
+  }
+
+  if (type === "quickquiz") {
+    startQuickQuiz();
+    return;
+  }
+
+  if (type === "word") {
+    startWordGame();
+    return;
+  }
+}
+
+
+/* ---------- 20. MEMORY CHALLENGE ---------- */
+
+function startMemoryGame() {
+  const area = document.getElementById("gamePlayArea");
+  if (!area) return;
+
+  const pairs = [
+    ["Sun", "Star"],
+    ["Water", "H₂O"],
+    ["Square", "4 equal sides"],
+    ["Triangle", "3 sides"],
+    ["Kannada", "ಕರ್ನಾಟಕ"],
+    ["Earth", "Planet"]
+  ];
+
+  memoryCards = pairs.flatMap((pair, index) => [
+    { id: index, value: pair[0] },
+    { id: index, value: pair[1] }
+  ]).sort(() => Math.random() - 0.5);
+
+  memoryFirst = null;
+  memoryLocked = false;
+
+  area.innerHTML = `
+    <h3>🧠 Memory Challenge</h3>
+    <p>Find the matching pairs. Select two cards at a time.</p>
+    <div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px;">
+      ${memoryCards.map((card, index) => `
+        <button class="memory-card" data-index="${index}" onclick="flipMemoryCard(${index})"
+          style="min-height:65px;font-size:12px;font-weight:700;">
+          ?
+        </button>`).join("")}
+    </div>
+    <p id="memoryStatus" style="margin-top:15px;">Find all six pairs!</p>
+    <button class="secondary-btn" onclick="startMemoryGame()">Restart Game</button>`;
+}
+
+function flipMemoryCard(index) {
+  if (memoryLocked) return;
+
+  const buttons = document.querySelectorAll(".memory-card");
+  const button = buttons[index];
+
+  if (!button || button.dataset.matched === "true" || button.textContent !== "?") return;
+
+  button.textContent = memoryCards[index].value;
+
+  if (memoryFirst === null) {
+    memoryFirst = index;
+    return;
+  }
+
+  const first = memoryFirst;
+  const second = index;
+
+  if (memoryCards[first].id === memoryCards[second].id) {
+    buttons[first].dataset.matched = "true";
+    buttons[second].dataset.matched = "true";
+
+    memoryFirst = null;
+
+    const matched = document.querySelectorAll('.memory-card[data-matched="true"]').length;
+
+    const status = document.getElementById("memoryStatus");
+    if (status) {
+      status.textContent = matched === memoryCards.length
+        ? "Excellent! You found every pair!"
+        : `Great match! ${matched / 2} of 6 pairs found.`;
+    }
+  } else {
+    memoryLocked = true;
+
+    setTimeout(() => {
+      if (buttons[first]) buttons[first].textContent = "?";
+      if (buttons[second]) buttons[second].textContent = "?";
+      memoryFirst = null;
+      memoryLocked = false;
+    }, 850);
+  }
+}
+
+
+/* ---------- 21. QUICK QUIZ GAME ---------- */
+
+function startQuickQuiz() {
+  const available = chapters.flatMap(chapter =>
+    getQuizItems(chapter).map(question => ({
+      ...question,
+      subjectName: getSubjectValue(chapter),
+      chapterName: getChapterTitle(chapter)
+    }))
+  );
+
+  if (!available.length) {
+    document.getElementById("gamePlayArea").innerHTML = `
+      <div class="empty-state">
+        <span>⚡</span>
+        <h3>Questions coming soon</h3>
+        <p>Add quiz questions to study_data.json to play Quick Quiz.</p>
+      </div>`;
+    return;
+  }
+
+  gameQuestions = available.sort(() => Math.random() - 0.5).slice(0, 10);
+  gameIndex = 0;
+  gameScore = 0;
+
+  renderQuickQuestion();
+}
+
+function renderQuickQuestion() {
+  const area = document.getElementById("gamePlayArea");
+  if (!area) return;
+
+  if (gameIndex >= gameQuestions.length) {
+    area.innerHTML = `
+      <div class="empty-state">
+        <span>🏆</span>
+        <h3>Challenge Complete!</h3>
+        <p>Your score: ${gameScore} / ${gameQuestions.length}</p>
+        <button class="primary-btn" onclick="startQuickQuiz()">Play Again</button>
+      </div>`;
+    return;
+  }
+
+  const question = gameQuestions[gameIndex];
+
+  area.innerHTML = `
+    <span class="eyebrow">QUESTION ${gameIndex + 1} OF ${gameQuestions.length}</span>
+    <h3>⚡ Quick Quiz</h3>
+    <p>${escapeHtml(question.chapterName)} · ${escapeHtml(question.subjectName)}</p>
+    <div class="quiz-question">
+      <h4>${escapeHtml(getQuestionText(question))}</h4>
+      ${getQuestionOptions(question).map((option, index) => `
+        <button onclick="answerQuickQuestion(${index})" style="display:block;width:100%;text-align:left;">
+          ${String.fromCharCode(65 + index)}. ${escapeHtml(getValue(option))}
+        </button>`).join("")}
+    </div>
+    <p id="quickQuizScore">Score: ${gameScore}</p>`;
+}
+
+function answerQuickQuestion(index) {
+  const question = gameQuestions[gameIndex];
+  if (!question) return;
+
+  if (index === getCorrectIndex(question)) {
+    gameScore++;
+  }
+
+  gameIndex++;
+  renderQuickQuestion();
+}
+
+
+/* ---------- 22. WORD CHALLENGE ---------- */
+
+function startWordGame() {
+  const words = [];
+
+  chapters.forEach(chapter => {
+    (chapter.topics || []).forEach(topic => {
+      const title = getTopicTitle(topic);
+
+      if (title && title.length > 2) {
+        words.push(title);
+      }
+
+      const material = getTopicMaterial(topic);
+
+      pickList(material.important_definitions).forEach(item => {
+        const term = getValue(item.term || item.title);
+        if (term && term.length > 2) words.push(term);
+      });
+    });
+  });
+
+  const uniqueWords = [...new Set(words)];
+
+  if (!uniqueWords.length) {
+    document.getElementById("gamePlayArea").innerHTML = `
+      <div class="empty-state">
+        <span>🔤</span>
+        <h3>Word Challenge</h3>
+        <p>Study topic names and definitions are needed to play this game.</p>
+      </div>`;
+    return;
+  }
+
+  const word = uniqueWords[Math.floor(Math.random() * uniqueWords.length)];
+  const scrambled = word.split("").sort(() => Math.random() - 0.5).join("");
+
+  currentGame = "word";
+  window.currentWordAnswer = word;
+
+  document.getElementById("gamePlayArea").innerHTML = `
+    <h3>🔤 Word Challenge</h3>
+    <p>Unscramble the letters to find the correct word.</p>
+    <h2 style="margin:18px 0;color:var(--vp-maroon);letter-spacing:4px;">
+      ${escapeHtml(scrambled)}
+    </h2>
+    <input id="wordAnswer" type="text" placeholder="Enter your answer..." />
+    <button class="primary-btn" onclick="checkWordAnswer()">Check Answer</button>
+    <button class="secondary-btn" onclick="startWordGame()">New Word</button>
+    <p id="wordFeedback" style="margin-top:12px;"></p>`;
+}
+
+function checkWordAnswer() {
+  const input = document.getElementById("wordAnswer");
+  const feedback = document.getElementById("wordFeedback");
+
+  if (!input || !feedback) return;
+
+  const answer = input.value.trim().toLowerCase();
+  const correct = String(window.currentWordAnswer || "").trim().toLowerCase();
+
+  if (answer === correct) {
+    feedback.textContent = "Correct! Excellent work!";
+    feedback.style.color = "var(--vp-green)";
+  } else {
+    feedback.textContent = "Not quite. Try again!";
+    feedback.style.color = "var(--vp-red)";
+  }
+}
+
+
+/* ---------- 23. INITIALISE APPLICATION ---------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+  setLanguage(currentLang);
+
+  const searchInput = document.getElementById("searchInput");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", renderNotes);
+  }
+
+  loadData();
+});
