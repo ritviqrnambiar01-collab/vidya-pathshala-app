@@ -14,13 +14,151 @@ function renderStudySubjects(){let root=$('studyFlow');if(!studyClass){root.inne
 let subs=studyMode==='revision'?revSubs:bookSubs;$('subjectArea').innerHTML=subs.filter(s=>!q||s.toLowerCase().includes(q)).map(s=>{let count=studyMode==='revision'?CHAPTERS.filter(c=>+c.class===+studyClass&&c.subject===s).length:1;return `<button class="subject" onclick="chooseSubject('${esc(s).replace(/'/g,"\\'")}')"><strong>${esc(s)}</strong><span>${studyMode==='revision'?count+' '+t('revision units','ಪುನರಾವರ್ತನಾ ಘಟಕಗಳು'):t('Open textbook links','ಪಠ್ಯಪುಸ್ತಕ ಲಿಂಕ್ ತೆರೆಯಿರಿ')}</span></button>`}).join('')||`<div class="empty">${t('No matching subjects found.','ಹೊಂದಾಣಿಕೆಯ ವಿಷಯಗಳು ಕಂಡುಬಂದಿಲ್ಲ.')}</div>`;}
 function setStudyMode(m){studyMode=m;renderStudySubjects()}
 function chooseSubject(s){selectedSubject=s;if(studyMode==='textbooks'){let key=studyClass+'-'+s,url=TEXTBOOKS[key];if(url){window.open(url,'_blank','noopener');}else alert(t('No textbook link is listed for this subject in the supplied link set.','ಒದಗಿಸಿದ ಲಿಂಕ್ ಪಟ್ಟಿಯಲ್ಲಿ ಈ ವಿಷಯದ ಪಠ್ಯಪುಸ್ತಕ ಲಭ್ಯವಿಲ್ಲ.'));return}let items=CHAPTERS.filter(c=>+c.class===+studyClass&&c.subject===s);$('subjectArea').outerHTML=`<div id="chapterArea" class="chapterlist">${items.map((c,i)=>`<button class="chapter" onclick="openChapter('${esc(c.id)}')"><div><strong>${i+1}. ${esc(get(c,'chapter_title.en','Untitled'))}</strong><small>${c.content_type==='quick_revision_card'?t('Quick revision card','ತ್ವರಿತ ಪುನರಾವರ್ತನಾ ಕಾರ್ಡ್'):t('Detailed revision notes','ವಿವರವಾದ ಪುನರಾವರ್ತನಾ ಟಿಪ್ಪಣಿ')}</small></div><span class="arrow">›</span></button>`).join('')}</div>`}
-function openChapter(id){let c=CHAPTERS.find(x=>x.id===id);if(!c)return;let summary=get(c,'summary.en',[]);if(typeof summary==='string')summary=[summary];let topics=c.topics||[];let html=`<div class="panel noteContent"><div class="crumb">Class ${c.class} / ${esc(c.subject)} / Revision</div><h3>${esc(get(c,'chapter_title.en','Chapter'))}</h3><div><span class="tag">Class ${c.class}</span><span class="tag">${esc(c.subject)}</span></div>`;
-if(summary?.length)html+=`<h4>${t('Quick revision points','ತ್ವರಿತ ಪುನರಾವರ್ತನಾ ಅಂಶಗಳು')}</h4><ul>${summary.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
-for(let topic of topics){html+=`<h4>${esc(topic.topic_title||'Key topic')}</h4>`;let mat=topic.learning_material||{};for(let [label,key] of [['Explanation','detailed_explanation'],['Important definitions','important_definitions'],['Chapter notes','chapter_notes'],['Keywords','important_keywords'],['Real-life examples','real_life_examples'],['Revision notes','revision_notes'],['Practice exercises','practice_exercises']]){let v=mat[key];if(v){html+=`<h5>${label}</h5>`;html+=Array.isArray(v)?`<ul>${v.map(z=>`<li>${esc(typeof z==='string'?z:JSON.stringify(z))}</li>`).join('')}</ul>`:`<p>${esc(v)}</p>`}}}
-if(c.formulas?.length)html+=`<h4>Formulas</h4><ul>${c.formulas.map(f=>`<li><b>${esc(f.name||'')}</b>: ${esc(f.formula||'')}</li>`).join('')}</ul>`;
-if(!summary?.length&&!topics.length)html+='<p>Revision content is not available for this chapter yet.</p>';
-html+=`<div class="notice">${t('Content status: revision material supplied for this project. Textbook alignment and academic review are pending.','ವಿಷಯದ ಸ್ಥಿತಿ: ಯೋಜನೆಗಾಗಿ ಪುನರಾವರ್ತನಾ ಸಾಮಗ್ರಿ ಒದಗಿಸಲಾಗಿದೆ. ಪಠ್ಯಪುಸ್ತಕ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ.')}</div><div class="toolbar"><button class="btn light" onclick="toggleBookmark('${esc(id)}')">🔖 ${t('Bookmark','ಉಳಿಸಿ')}</button><button class="btn dark" onclick="markComplete('${esc(id)}')">✓ ${t('Mark completed','ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಗುರುತಿಸಿ')}</button><button class="btn light" onclick="backToSubjects()">← ${t('Back','ಹಿಂದೆ')}</button></div></div>`;
-$('studyFlow').innerHTML=html;}
+
+function renderStudyValue(value) {
+  if (value === null || value === undefined || value === "") return "";
+
+  // Select the active language, falling back to English.
+  if (typeof value === "object" && !Array.isArray(value)) {
+    if ("en" in value || "kn" in value) {
+      return renderStudyValue(
+        value[lang] || value.en || value.kn || ""
+      );
+    }
+
+    // Definitions
+    if ("term" in value && "definition" in value) {
+      return `<strong>${renderStudyValue(value.term)}:</strong>
+              ${renderStudyValue(value.definition)}`;
+    }
+
+    // Practice questions
+    if ("prompt" in value) {
+      return `<strong>${renderStudyValue(value.prompt)}</strong>
+        ${value.solution_guide
+          ? `<p><em>Answer Guide: ${renderStudyValue(value.solution_guide)}</em></p>`
+          : ""}`;
+    }
+
+    return Object.entries(value).map(([key, val]) =>
+      `<p><strong>${esc(key.replace(/_/g, " "))}:</strong>
+       ${renderStudyValue(val)}</p>`
+    ).join("");
+  }
+
+  if (Array.isArray(value)) {
+    return value.length
+      ? `<ul>${value.map(item =>
+          `<li>${renderStudyValue(item)}</li>`
+        ).join("")}</ul>`
+      : "";
+  }
+
+  return esc(value);
+}
+
+function openChapter(id) {
+  const c = CHAPTERS.find(x => String(x.id) === String(id));
+  if (!c) return;
+
+  const summary = c.summary || "";
+  const topics = Array.isArray(c.topics) ? c.topics : [];
+
+  let html = `
+    <div class="panel noteContent">
+      <div class="crumb">
+        Class ${c.class} / ${esc(c.subject)} / Revision
+      </div>
+
+      <h3>${renderStudyValue(c.chapter_title)}</h3>
+
+      <div>
+        <span class="tag">Class ${c.class}</span>
+        <span class="tag">${esc(c.subject)}</span>
+      </div>
+  `;
+
+  if (summary) {
+    html += `
+      <h4>${t("Quick revision points", "ತ್ವರಿತ ಪುನರಾವರ್ತನಾ ಅಂಶಗಳು")}</h4>
+      ${renderStudyValue(summary)}
+    `;
+  }
+
+  topics.forEach(topic => {
+    html += `
+      <h4>${renderStudyValue(topic.topic_title || "Key topic")}</h4>
+    `;
+
+    const mat = topic.learning_material || {};
+
+    const sections = [
+      ["Explanation", "ವಿವರಣೆ", "detailed_explanation"],
+      ["Important Definitions", "ಮುಖ್ಯ ವ್ಯಾಖ್ಯಾನಗಳು", "important_definitions"],
+      ["Chapter Notes", "ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿಗಳು", "chapter_notes"],
+      ["Keywords", "ಮುಖ್ಯ ಪದಗಳು", "important_keywords"],
+      ["Real-Life Examples", "ನೈಜ ಜೀವನದ ಉದಾಹರಣೆಗಳು", "real_life_examples"],
+      ["Revision Notes", "ಪುನರಾವರ್ತನಾ ಟಿಪ್ಪಣಿಗಳು", "revision_notes"],
+      ["Practice Exercises", "ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು", "practice_exercises"]
+    ];
+
+    sections.forEach(([enLabel, knLabel, key]) => {
+      const value = mat[key];
+
+      if (
+        value !== undefined &&
+        value !== null &&
+        value !== "" &&
+        !(Array.isArray(value) && value.length === 0)
+      ) {
+        html += `
+          <h5>${t(enLabel, knLabel)}</h5>
+          ${renderStudyValue(value)}
+        `;
+      }
+    });
+  });
+
+  if (Array.isArray(c.formulas) && c.formulas.length) {
+    html += `
+      <h4>Formulas</h4>
+      ${renderStudyValue(c.formulas)}
+    `;
+  }
+
+  if (!summary && !topics.length) {
+    html += `<p>Revision content is not available yet.</p>`;
+  }
+
+  html += `
+      <div class="notice">
+        ${t(
+          "Content status: revision material supplied for this project. Textbook alignment and academic review are pending.",
+          "ವಿಷಯದ ಸ್ಥಿತಿ: ಯೋಜನೆಗಾಗಿ ಪುನರಾವರ್ತನಾ ಸಾಮಗ್ರಿ ಒದಗಿಸಲಾಗಿದೆ. ಪಠ್ಯಪುಸ್ತಕ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ."
+        )}
+      </div>
+
+      <div class="toolbar">
+        <button class="btn light"
+          onclick="toggleBookmark('${esc(id)}')">
+          🔖 ${t("Bookmark", "ಉಳಿಸಿ")}
+        </button>
+
+        <button class="btn dark"
+          onclick="markComplete('${esc(id)}')">
+          ✓ ${t("Mark completed", "ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಗುರುತಿಸಿ")}
+        </button>
+
+        <button class="btn light" onclick="backToSubjects()">
+          ← ${t("Back", "ಹಿಂದೆ")}
+        </button>
+      </div>
+    </div>
+  `;
+
+  $("studyFlow").innerHTML = html;
+}
+
 function backToSubjects(){renderStudySubjects()}
 const readStore=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('vp_'+k)||JSON.stringify(d))}catch{return d}},writeStore=(k,v)=>localStorage.setItem('vp_'+k,JSON.stringify(v));
 function toggleBookmark(id){let a=readStore('bookmarks');a=a.includes(id)?a.filter(x=>x!==id):[...a,id];writeStore('bookmarks',a);alert(t('Bookmark updated.','ಉಳಿಸಿದ ಟಿಪ್ಪಣಿ ನವೀಕರಿಸಲಾಗಿದೆ.'));}
