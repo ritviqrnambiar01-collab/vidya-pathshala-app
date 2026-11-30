@@ -2,569 +2,1211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#6f3037" />
-  <meta name="description" content="Vidya Pathshala - A Karnataka learning companion for students from Classes 1 to 10." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6f3037">
+<title>Vidya Pathshala | Karnataka Learning Companion</title>
 
-  <title>Vidya Pathshala | Karnataka Learning Companion</title>
+<style>
+:root {
+  --cream:#f5efe4;
+  --paper:#fffaf1;
+  --maroon:#74343a;
+  --deep:#54282d;
+  --gold:#b58a4b;
+  --gold-light:#ddc397;
+  --text:#352d29;
+  --muted:#81766b;
+  --border:#e6d8c4;
+  --green:#526b55;
+  --shadow:0 12px 35px rgba(67,42,34,.09);
+}
 
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+
+button,select,input { font:inherit; }
+button { cursor:pointer; }
+
+header {
+  background:var(--paper);
+  border-bottom:1px solid var(--border);
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-symbol {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:var(--maroon);
+  color:white;
+  border-radius:14px;
+  font-size:24px;
+  font-weight:bold;
+}
+
+.brand h1 {
+  color:var(--maroon);
+  font-size:20px;
+}
+
+.brand span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.header-tag {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+nav {
+  background:var(--maroon);
+  padding:10px 5%;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+nav button {
+  border:0;
+  background:transparent;
+  color:white;
+  padding:10px 17px;
+  border-radius:25px;
+  font-weight:bold;
+}
+
+nav button:hover,
+nav button.active {
+  background:var(--gold);
+  color:#fff;
+}
+
+main {
+  width:min(1180px,92%);
+  margin:auto;
+  padding:35px 0 65px;
+}
+
+.hero {
+  background:linear-gradient(120deg,var(--deep),var(--maroon));
+  color:white;
+  padding:55px 7%;
+  border-radius:25px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.hero::after {
+  content:"✦";
+  position:absolute;
+  right:7%;
+  top:15px;
+  font-size:150px;
+  color:rgba(255,255,255,.08);
+}
+
+.hero .eyebrow {
+  color:var(--gold-light);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero h2 {
+  font-size:clamp(30px,5vw,48px);
+  margin:12px 0;
+}
+
+.hero p {
+  max-width:600px;
+  color:#f4e9df;
+}
+
+.primary-btn {
+  display:inline-block;
+  margin-top:22px;
+  border:0;
+  background:var(--gold);
+  color:white;
+  padding:13px 23px;
+  border-radius:12px;
+  font-weight:bold;
+}
+
+.section-heading {
+  margin:38px 0 20px;
+}
+
+.section-heading h2 {
+  color:var(--maroon);
+  font-size:25px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.class-grid {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+}
+
+.class-card {
+  border:1px solid var(--border);
+  background:var(--paper);
+  border-radius:17px;
+  padding:22px 10px;
+  color:var(--maroon);
+  font-size:18px;
+  font-weight:bold;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+
+.class-card:hover,
+.class-card.active {
+  background:var(--maroon);
+  color:white;
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.class-panel {
+  display:none;
+  margin-top:30px;
+  background:var(--paper);
+  padding:25px;
+  border-radius:22px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+
+.class-panel.show { display:block; }
+
+.class-title {
+  color:var(--maroon);
+  font-size:25px;
+  margin-bottom:5px;
+}
+
+.class-description {
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.subject-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.subject-card {
+  background:white;
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:17px;
+  text-align:center;
+  box-shadow:0 5px 18px rgba(0,0,0,.04);
+}
+
+.subject-icon { font-size:35px; }
+
+.subject-card h3 {
+  color:var(--maroon);
+  margin:9px 0 13px;
+}
+
+.download-btn {
+  display:block;
+  background:var(--maroon);
+  color:white;
+  text-decoration:none;
+  padding:11px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.download-btn:hover { background:var(--deep); }
+
+.missing-link {
+  color:var(--muted);
+  background:#f1eee8;
+  padding:10px;
+  border-radius:9px;
+  font-size:13px;
+}
+
+.view { display:none; }
+.view.active { display:block; }
+
+.page-heading {
+  margin-bottom:25px;
+}
+
+.page-heading h2 {
+  color:var(--maroon);
+  font-size:30px;
+}
+
+.page-heading p { color:var(--muted); }
+
+.filters {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  background:var(--paper);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  margin-bottom:22px;
+}
+
+.filters label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+  color:var(--maroon);
+}
+
+.filters select,
+.filters input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:9px;
+  color:var(--text);
+}
+
+.material-card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+  margin-bottom:17px;
+  box-shadow:var(--shadow);
+}
+
+.material-card h3 {
+  color:var(--maroon);
+  margin-bottom:10px;
+}
+
+.material-card h4 {
+  color:var(--green);
+  margin:17px 0 7px;
+}
+
+.material-card ul {
+  padding-left:22px;
+  margin:8px 0;
+}
+
+.material-card li { margin-bottom:5px; }
+
+.material-meta {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
+}
+
+.action-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+
+.action-btn {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--maroon);
+  padding:9px 14px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.action-btn.selected {
+  background:var(--maroon);
+  color:white;
+}
+
+.empty-state {
+  padding:25px;
+  background:var(--paper);
+  border:1px dashed var(--gold);
+  border-radius:15px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.revision-card {
+  background:#fff8e9;
+  border-left:5px solid var(--gold);
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.revision-card h3 { color:var(--maroon); }
+
+.deck-card {
+  background:linear-gradient(140deg,var(--deep),var(--maroon));
+  color:white;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+
+.deck-card h3 {
+  color:var(--gold-light);
+  margin-bottom:14px;
+}
+
+.deck-card .formula {
+  font-size:clamp(20px,4vw,30px);
+  font-weight:bold;
+}
+
+.deck-controls {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+.deck-controls button {
+  border:0;
+  padding:11px 18px;
+  border-radius:10px;
+  background:var(--gold);
+  color:white;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:28px 15px;
+  background:var(--deep);
+  color:#f4e9df;
+  font-size:13px;
+}
+
+footer strong {
+  display:block;
+  color:var(--gold-light);
+  font-size:17px;
+}
+
+@media(max-width:800px) {
+  .class-grid { grid-template-columns:repeat(2,1fr); }
+  .subject-grid { grid-template-columns:repeat(2,1fr); }
+  .filters { grid-template-columns:1fr; }
+}
+
+@media(max-width:480px) {
+  header { position:static; }
+  .subject-grid { grid-template-columns:1fr; }
+  nav button { padding:9px 11px; font-size:12px; }
+  .hero { padding:35px 25px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- SPLASH SCREEN -->
-  <div id="splashScreen" class="splash-screen">
-    <div class="splash-content">
-      <div class="splash-emblem">✦</div>
-      <p class="splash-kannada">ಜ್ಞಾನವೇ ಶಕ್ತಿ</p>
+<header>
+  <div class="brand">
+    <div class="brand-symbol">ವ</div>
+    <div>
       <h1>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</h1>
-      <h2>Vidya Pathshala</h2>
-      <p>A Journey of Learning · Classes 1–10</p>
+      <span>Vidya Pathshala</span>
+    </div>
+  </div>
+  <div class="header-tag">ಜ್ಞಾನವೇ ಶಕ್ತಿ • KNOWLEDGE IS POWER</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showView('home',this)">Home</button>
+  <button onclick="showView('textbooks',this)">Textbook Library</button>
+  <button onclick="showView('study',this)">Study Materials</button>
+  <button id="revisionNav" onclick="showClass10Feature('revision',this)" style="display:none">Class 10 Revision</button>
+  <button id="deckNav" onclick="showClass10Feature('deck',this)" style="display:none">Formula Deck</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="homeView" class="view active">
+  <div class="hero">
+    <span class="eyebrow">KARNATAKA • LEARNING FOR EVERYONE</span>
+    <h2>ನಮಸ್ಕಾರ! Welcome to Vidya Pathshala</h2>
+    <p>
+      A learning companion for students of Classes 1–10.
+      Explore textbooks, study materials and learning resources
+      in one place.
+    </p>
+    <button class="primary-btn" onclick="document.getElementById('class-section').scrollIntoView({behavior:'smooth'})">
+      Choose Your Class ↓
+    </button>
+  </div>
+
+  <section id="class-section">
+    <div class="section-heading">
+      <h2>Select Your Class</h2>
+      <p>Choose a class to see its subjects and learning resources.</p>
+    </div>
+    <div class="class-grid" id="homeClassGrid"></div>
+  </section>
+
+  <section id="homeClassPanel" class="class-panel">
+    <h2 class="class-title" id="homeClassTitle"></h2>
+    <p class="class-description">Choose a subject to access its textbook.</p>
+    <div class="subject-grid" id="homeSubjectGrid"></div>
+  </section>
+</section>
+
+<!-- TEXTBOOK LIBRARY -->
+<section id="textbooksView" class="view">
+  <div class="page-heading">
+    <h2>Textbook Library</h2>
+    <p>Select a class to see only the textbooks for that class.</p>
+  </div>
+
+  <div class="class-grid" id="textbookClassGrid"></div>
+
+  <section id="textbookPanel" class="class-panel">
+    <h2 class="class-title" id="textbookTitle"></h2>
+    <p class="class-description">Official textbook links from your original portal.</p>
+    <div class="subject-grid" id="textbookSubjectGrid"></div>
+  </section>
+</section>
+
+<!-- STUDY MATERIALS -->
+<section id="studyView" class="view">
+  <div class="page-heading">
+    <h2>Study Materials</h2>
+    <p>Explore available notes and chapter materials for your class.</p>
+  </div>
+
+  <div class="filters">
+    <div>
+      <label for="studyClass">Class</label>
+      <select id="studyClass" onchange="onStudyClassChange()">
+        <option value="">Select Class</option>
+        <option value="1">Class 1</option>
+        <option value="2">Class 2</option>
+        <option value="3">Class 3</option>
+        <option value="4">Class 4</option>
+        <option value="5">Class 5</option>
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+      </select>
+    </div>
+    <div>
+      <label for="studySubject">Subject</label>
+      <select id="studySubject" onchange="renderStudy()" disabled>
+        <option value="">Select Subject</option>
+      </select>
+    </div>
+    <div>
+      <label for="studySearch">Search</label>
+      <input id="studySearch" placeholder="Search chapter or topic..." oninput="renderStudy()">
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header class="app-header">
-    <div class="header-brand">
-      <div class="brand-symbol">ವಿ</div>
-      <div class="brand-text">
-        <h1>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</h1>
-        <p>VIDYA PATHSHALA · KARNATAKA</p>
-      </div>
-    </div>
-
-    <div class="header-actions">
-      <div class="language-switch" aria-label="Choose language">
-        <button id="langEnBtn" class="language-btn active" onclick="setLanguage('en')">EN</button>
-        <button id="langKnBtn" class="language-btn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
-      </div>
-      <div class="header-progress">
-        <span>Learning progress</span>
-        <strong id="progressText">0% Complete</strong>
-      </div>
-    </div>
-  </header>
-
-  <!-- MAIN NAVIGATION -->
-  <nav class="main-nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <button id="navHome" class="nav-item active" onclick="showView('home')">
-        <span>⌂</span> Home
-      </button>
-      <button id="navStudy" class="nav-item" onclick="showView('study')">
-        <span>▤</span> Study Centre
-      </button>
-      <button id="navTextbooks" class="nav-item" onclick="showView('textbooks')">
-        <span>▣</span> Textbooks
-      </button>
-      <button id="navQuiz" class="nav-item" onclick="showView('quiz')">
-        <span>✎</span> Quiz Centre
-      </button>
-      <button id="navGames" class="nav-item" onclick="showView('games')">
-        <span>♧</span> Games Zone
-      </button>
-      <button id="navDeck" class="nav-item" onclick="showView('deck')">
-        <span>◇</span> Formula Deck
-      </button>
-      <button id="navLearning" class="nav-item" onclick="showView('learning')">
-        <span>◷</span> My Learning
-      </button>
-    </div>
-  </nav>
-
-  <main class="main-container">
-
-    <!-- HOME DASHBOARD -->
-    <section id="homeView" class="app-view active">
-
-      <div class="welcome-banner">
-        <div class="welcome-content">
-          <span class="welcome-label">KARNATAKA STATE LEARNING COMPANION</span>
-          <h2>Every day is a new opportunity to learn.</h2>
-          <p>Explore lessons, practise concepts, test your knowledge and grow with Vidya Pathshala.</p>
-          <button class="primary-btn" onclick="showView('study')">
-            Start Learning <span>→</span>
-          </button>
-        </div>
-        <div class="welcome-decoration" aria-hidden="true">
-          <div class="decoration-circle">✦</div>
-          <div class="decoration-book">▤</div>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">YOUR LEARNING SPACE</span>
-          <h2>Explore Vidya Pathshala</h2>
-          <p>Everything you need to make learning easier.</p>
-        </div>
-      </div>
-
-      <div class="dashboard-grid">
-
-        <button class="dashboard-card" onclick="showView('study')">
-          <span class="card-icon">📚</span>
-          <span class="card-title">Study Centre</span>
-          <span class="card-description">Explore class-wise notes, topics and important questions.</span>
-          <span class="card-link">Explore lessons →</span>
-        </button>
-
-        <button class="dashboard-card" onclick="showView('textbooks')">
-          <span class="card-icon">📖</span>
-          <span class="card-title">Textbook Library</span>
-          <span class="card-description">Find textbook resources and official learning materials.</span>
-          <span class="card-link">Browse library →</span>
-        </button>
-
-        <button class="dashboard-card" onclick="showView('quiz')">
-          <span class="card-icon">✍️</span>
-          <span class="card-title">Quiz Centre</span>
-          <span class="card-description">Test your understanding through interactive practice.</span>
-          <span class="card-link">Start practising →</span>
-        </button>
-
-        <button class="dashboard-card" onclick="showView('games')">
-          <span class="card-icon">🎮</span>
-          <span class="card-title">Games Zone</span>
-          <span class="card-description">Learn through fun educational activities and challenges.</span>
-          <span class="card-link">Play and learn →</span>
-        </button>
-
-        <button class="dashboard-card" onclick="showView('deck')">
-          <span class="card-icon">🧮</span>
-          <span class="card-title">Formula Deck</span>
-          <span class="card-description">Revise important formulas with interactive flashcards.</span>
-          <span class="card-link">Open formula deck →</span>
-        </button>
-
-        <button class="dashboard-card" onclick="showView('learning')">
-          <span class="card-icon">🏆</span>
-          <span class="card-title">My Learning</span>
-          <span class="card-description">Track completed lessons, bookmarks and learning progress.</span>
-          <span class="card-link">View progress →</span>
-        </button>
-
-      </div>
-
-      <!-- LEARNING OVERVIEW -->
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">YOUR JOURNEY</span>
-          <h2>Learning Overview</h2>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-icon">✓</span>
-          <div>
-            <strong id="homeCompletedCount">0</strong>
-            <span>Lessons completed</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-icon">♡</span>
-          <div>
-            <strong id="homeSavedCount">0</strong>
-            <span>Saved lessons</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-icon">▤</span>
-          <div>
-            <strong id="homeTotalCount">0</strong>
-            <span>Available lessons</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="thought-card">
-        <span class="thought-symbol">❝</span>
-        <div>
-          <h3>A Thought for Today</h3>
-          <p>Education is the foundation upon which we build our future.</p>
-          <span>Keep learning. Keep growing.</span>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- STUDY CENTRE -->
-    <section id="studyView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">LEARN AT YOUR OWN PACE</span>
-        <h2>Study Centre</h2>
-        <p>Choose your class, subject and chapter to explore learning materials.</p>
-      </div>
-
-      <div class="study-filter-panel">
-
-        <div class="filter-group">
-          <label for="classSelect">Select Class</label>
-          <select id="classSelect" onchange="onClassChange()">
-            <option value="">All Classes</option>
-            <option value="1">Class 1</option>
-            <option value="2">Class 2</option>
-            <option value="3">Class 3</option>
-            <option value="4">Class 4</option>
-            <option value="5">Class 5</option>
-            <option value="6">Class 6</option>
-            <option value="7">Class 7</option>
-            <option value="8">Class 8</option>
-            <option value="9">Class 9</option>
-            <option value="10">Class 10</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="subjectSelect">Select Subject</label>
-          <select id="subjectSelect" onchange="onSubjectChange()">
-            <option value="">All Subjects</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="chapterSelect">Select Chapter</label>
-          <select id="chapterSelect" onchange="onChapterChange()">
-            <option value="">All Chapters</option>
-          </select>
-        </div>
-
-      </div>
-
-      <div class="search-panel">
-        <span>⌕</span>
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search chapters, topics or questions..."
-          oninput="renderNotes()"
-          aria-label="Search study materials"
-        />
-      </div>
-
-      <div class="study-toolbar">
-        <div class="study-tabs">
-          <button class="tab-btn active" onclick="setSubFilter('all')">All Materials</button>
-          <button class="tab-btn" onclick="setSubFilter('notes')">Notes</button>
-          <button class="tab-btn" onclick="setSubFilter('qa')">Important Q&A</button>
-          <button class="tab-btn" onclick="setSubFilter('quiz')">Chapter Quiz</button>
-          <button class="tab-btn" onclick="setSubFilter('saved')">Bookmarks</button>
-        </div>
-      </div>
-
-      <div id="notesContainer" class="notes-container">
-        <div class="empty-state">
-          <span>📚</span>
-          <h3>Loading study materials...</h3>
-          <p>Your learning resources will appear here.</p>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- TEXTBOOK LIBRARY -->
-    <section id="textbooksView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">REFERENCE AND READING</span>
-        <h2>Textbook Library</h2>
-        <p>Access textbook resources separately from your offline study notes.</p>
-      </div>
-
-      <div class="library-notice">
-        <span>ℹ</span>
-        <div>
-          <strong>Online textbook resources</strong>
-          <p>Textbook links open external resources and may require an internet connection. They are not downloaded as part of the offline study materials.</p>
-        </div>
-      </div>
-
-      <div class="library-filter">
-        <label for="textbookClassSelect">Choose your class</label>
-        <select id="textbookClassSelect" onchange="renderTextbookLibrary()">
-          <option value="">Select Class</option>
-          <option value="1">Class 1</option>
-          <option value="2">Class 2</option>
-          <option value="3">Class 3</option>
-          <option value="4">Class 4</option>
-          <option value="5">Class 5</option>
-          <option value="6">Class 6</option>
-          <option value="7">Class 7</option>
-          <option value="8">Class 8</option>
-          <option value="9">Class 9</option>
-          <option value="10">Class 10</option>
-        </select>
-      </div>
-
-      <div id="textbookContainer" class="textbook-container">
-        <div class="empty-state">
-          <span>📖</span>
-          <h3>Your textbook library</h3>
-          <p>Select a class to view available textbook resources.</p>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- QUIZ CENTRE -->
-    <section id="quizView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">PRACTISE AND IMPROVE</span>
-        <h2>Quiz Centre</h2>
-        <p>Challenge yourself and strengthen what you have learned.</p>
-      </div>
-
-      <div class="feature-intro">
-        <div class="feature-intro-icon">✍️</div>
-        <div>
-          <h3>Test your knowledge</h3>
-          <p>Choose a class and subject to practise questions from your available study materials.</p>
-        </div>
-      </div>
-
-      <div class="quiz-selection-panel">
-        <div class="filter-group">
-          <label for="quizClassSelect">Select Class</label>
-          <select id="quizClassSelect" onchange="loadQuizCentre()">
-            <option value="">Choose Class</option>
-            <option value="1">Class 1</option>
-            <option value="2">Class 2</option>
-            <option value="3">Class 3</option>
-            <option value="4">Class 4</option>
-            <option value="5">Class 5</option>
-            <option value="6">Class 6</option>
-            <option value="7">Class 7</option>
-            <option value="8">Class 8</option>
-            <option value="9">Class 9</option>
-            <option value="10">Class 10</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="quizSubjectSelect">Select Subject</label>
-          <select id="quizSubjectSelect" onchange="loadQuizCentre()">
-            <option value="">All Subjects</option>
-          </select>
-        </div>
-      </div>
-
-      <div id="quizCentreContainer" class="quiz-centre-container">
-        <div class="empty-state">
-          <span>📝</span>
-          <h3>Ready for a challenge?</h3>
-          <p>Select your class to find available practice quizzes.</p>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- GAMES ZONE -->
-    <section id="gamesView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">LEARNING CAN BE FUN</span>
-        <h2>Games Zone</h2>
-        <p>Explore simple educational games designed to make practice enjoyable.</p>
-      </div>
-
-      <div class="games-grid">
-
-        <button class="game-card" onclick="startLearningGame('memory')">
-          <span class="game-icon">🧠</span>
-          <h3>Memory Challenge</h3>
-          <p>Train your memory by matching related learning cards.</p>
-          <span class="card-link">Play game →</span>
-        </button>
-
-        <button class="game-card" onclick="startLearningGame('quickquiz')">
-          <span class="game-icon">⚡</span>
-          <h3>Quick Quiz</h3>
-          <p>Answer questions and see how much you know.</p>
-          <span class="card-link">Play game →</span>
-        </button>
-
-        <button class="game-card" onclick="startLearningGame('word')">
-          <span class="game-icon">🔤</span>
-          <h3>Word Challenge</h3>
-          <p>Build vocabulary and practise important words.</p>
-          <span class="card-link">Play game →</span>
-        </button>
-
-      </div>
-
-      <div id="gamePlayArea" class="game-play-area">
-        <div class="empty-state">
-          <span>🎯</span>
-          <h3>Choose a game to begin</h3>
-          <p>Your activities will appear here.</p>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- FORMULA DECK -->
-    <section id="deckView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">REMEMBER THE IMPORTANT CONCEPTS</span>
-        <h2>Formula 3D Deck</h2>
-        <p>Revise formulas using interactive flashcards.</p>
-      </div>
-
-      <div class="deck-summary">
-        <div>
-          <span>Cards in deck</span>
-          <strong id="deckCounter">0 / 0</strong>
-        </div>
-        <div>
-          <span>Mastered</span>
-          <strong id="masteredCount">0</strong>
-        </div>
-      </div>
-
-      <div class="deck-stage">
-        <div id="flipCard" class="flip-card" onclick="flipCard()">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <span id="cardMeta">FORMULA CARD</span>
-              <h3 id="cardQ">Your formula will appear here</h3>
-              <p>Tap to reveal the answer</p>
-            </div>
-
-            <div class="flip-card-back">
-              <span>FORMULA / EXPLANATION</span>
-              <h3 id="cardAns">Formula answer</h3>
-              <p id="cardTip">Explanation will appear here.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="deck-controls">
-        <button class="secondary-btn" onclick="resetDeck()">↻ Restart</button>
-        <button class="secondary-btn" onclick="rateCard(false)">Need Practice</button>
-        <button class="primary-btn" onclick="rateCard(true)">I Know This ✓</button>
-      </div>
-
-    </section>
-
-
-    <!-- MY LEARNING -->
-    <section id="learningView" class="app-view">
-
-      <div class="page-heading">
-        <span class="eyebrow">YOUR PERSONAL PROGRESS</span>
-        <h2>My Learning</h2>
-        <p>Keep track of your learning journey and revisit saved materials.</p>
-      </div>
-
-      <div class="learning-stats">
-        <div class="stat-card">
-          <span class="stat-icon">✓</span>
-          <div>
-            <strong id="learningCompleted">0</strong>
-            <span>Completed lessons</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-icon">♡</span>
-          <div>
-            <strong id="learningSaved">0</strong>
-            <span>Bookmarked lessons</span>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-icon">▤</span>
-          <div>
-            <strong id="learningTotal">0</strong>
-            <span>Total lessons</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="learning-section">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">YOUR SAVED RESOURCES</span>
-            <h2>My Bookmarks</h2>
-          </div>
-        </div>
-
-        <div id="learningBookmarks" class="learning-bookmarks">
-          <div class="empty-state">
-            <span>♡</span>
-            <h3>No bookmarks yet</h3>
-            <p>Save lessons from the Study Centre to find them here.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="learning-section">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">KEEP MOVING FORWARD</span>
-            <h2>Completed Lessons</h2>
-          </div>
-        </div>
-
-        <div id="learningCompletedList" class="learning-bookmarks">
-          <div class="empty-state">
-            <span>✓</span>
-            <h3>Your completed lessons will appear here</h3>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="app-footer">
-    <div class="footer-brand">
-      <span>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</span>
-      <strong>Vidya Pathshala</strong>
-    </div>
-
-    <p>ಜ್ಞಾನವೇ ಶಕ್ತಿ · Knowledge is Power</p>
-    <p>Learning companion for Karnataka State Board students · Classes 1–10</p>
-    <p class="footer-disclaimer">
-      Study materials are original learning resources prepared for educational support.
-      Textbook resources, where available, are provided separately through external sources.
-    </p>
-    <span class="footer-year">© 2026 Vidya Pathshala</span>
-  </footer>
-
-
-  <!-- APPLICATION SCRIPT -->
-  <script src="app.js"></script>
-
-  <!-- OPTIONAL PWA SERVICE WORKER -->
-  <script>
-    if ("serviceWorker" in navigator && location.search.includes("pwa=1")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => console.log("Service worker registration failed:", error));
-      });
+  <div id="studyResults">
+    <div class="empty-state">Select a class and subject to view study materials.</div>
+  </div>
+</section>
+
+<!-- CLASS 10 LAST-MINUTE REVISION -->
+<section id="revisionView" class="view">
+  <div class="page-heading">
+    <h2>Class 10 • Last-Minute Revision</h2>
+    <p>Quick revision material for Class 10 students.</p>
+  </div>
+  <div id="revisionResults">
+    <div class="empty-state">Class 10 revision materials will appear here when available in your study data.</div>
+  </div>
+</section>
+
+<!-- CLASS 10 FORMULA DECK -->
+<section id="deckView" class="view">
+  <div class="page-heading">
+    <h2>Class 10 • Formula Deck</h2>
+    <p>Revise important formulas using simple flashcards.</p>
+  </div>
+
+  <div id="deckArea">
+    <div class="empty-state">Loading Class 10 formulas...</div>
+  </div>
+
+  <div class="deck-controls">
+    <button onclick="previousFormula()">← Previous</button>
+    <button onclick="flipFormula()">Flip Card</button>
+    <button onclick="nextFormula()">Next →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ • Vidya Pathshala</strong>
+  <p>Independent student community project.</p>
+  <p>Not affiliated with KTBS, KSEAB or the Government of Karnataka.</p>
+  <p>Made for learning • Built for accessibility</p>
+</footer>
+
+<script>
+// --------------------------------------------------
+// 1. CLASS-WISE SUBJECT CONFIGURATION
+// --------------------------------------------------
+
+const subjectData = {
+  1: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"EVS",icon:"🌱"}
+  ],
+  2: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"EVS",icon:"🌱"}
+  ],
+  3: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"EVS",icon:"🌱"}
+  ],
+  4: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"EVS",icon:"🌱"}
+  ],
+  5: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"EVS",icon:"🌱"}
+  ],
+  6: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"Science",icon:"🔬"},
+    {name:"Social Studies",icon:"🗺️"}
+  ],
+  7: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"Science",icon:"🔬"},
+    {name:"Social Studies",icon:"🗺️"}
+  ],
+  8: [
+    {name:"Mathematics",icon:"📐"},
+    {name:"English",icon:"🗣️"},
+    {name:"Kannada",icon:"🖊️"},
+    {name:"Science",icon:"🔬"},
+    {name:"Social Studies",icon:"🗺️"}
+  ],
+  9: [
+    {name:"Mathematics",icon:"♾️"},
+    {name:"English",icon:"📚"},
+    {name:"Kannada",icon:"📜"},
+    {name:"Hindi",icon:"🇮🇳"},
+    {name:"Sanskrit",icon:"🕉️"},
+    {name:"Science",icon:"🧪"},
+    {name:"Social Science",icon:"🗺️"}
+  ],
+  10: [
+    {name:"Mathematics",icon:"♾️"},
+    {name:"English",icon:"📚"},
+    {name:"Kannada",icon:"📜"},
+    {name:"Hindi",icon:"🇮🇳"},
+    {name:"Sanskrit",icon:"🕉️"},
+    {name:"Science",icon:"🧪"},
+    {name:"Social Science",icon:"🗺️"}
+  ]
+};
+
+// --------------------------------------------------
+// 2. ALL 49 ORIGINAL TEXTBOOK LINKS
+// --------------------------------------------------
+
+const pdfLinks = {
+"1-Mathematics":"https://textbooks.karnataka.gov.in/uploads/media_to_upload1718192226.pdf",
+"1-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-1/ENGLISH/1st%20Eng%20FL%20Part%20-1%202025-26.pdf",
+"1-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-1/KANNADA/1st%20Kan%20FL%20Part-%201%202025-26.pdf",
+"1-EVS":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-1/ENGLISH/1st%20Eng%20EVS%20Part-1%202025-26.pdf",
+
+"2-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-2/ENGLISH%20medium/2nd%20%20Eng%20Maths%20Part-1%202025-26.pdf",
+"2-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-2/ENGLISH%20medium/2nd%20%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"2-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-2/KANNADA/2nd%20%20Kan%20FL%202025%20Part-1%202025-26.pdf",
+"2-EVS":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-2/ENGLISH%20medium/2nd%20Eng%20EVS%20Part%20-1%202025-26.pdf",
+
+"3-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-3/ENGLISH%20Medium/3rd%20%20Eng%20Maths%20Part-1%20%202025-26.pdf",
+"3-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-3/ENGLISH%20Medium/3rd%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"3-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-3/KANNADA/3rd%20Kan%20FL%20%20Part-1%202025%20-26.pdf",
+"3-EVS":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-3/ENGLISH%20Medium/3rd%20%20Eng%20EVS%20Part-1%20%202025-26.pdf",
+
+"4-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-4/ENGLISH%20Medium/4th%20Eng%20Maths%20%20Part-%201%202025-26.pdf",
+"4-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-4/ENGLISH%20Medium/4th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"4-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-4/KANNADA/4th%20Kan%20FL%20Part-1%20%202025-26.pdf",
+"4-EVS":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-4/ENGLISH%20Medium/4th%20Eng%20EVS%20Part-1%202025-26.pdf",
+
+"5-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-5/ENGLISH%20Medium/5th%20Eng%20Maths%20Part%20-1%202025-26.pdf",
+"5-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-5/ENGLISH%20Medium/5th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"5-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-5/KANNADA/5th%20Kan%20FL%20Part-1%20%202025%20-26.pdf",
+"5-EVS":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-5/ENGLISH%20Medium/5th%20Eng%20EVS%20Part-1%202025-26.pdf",
+
+"6-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-6/ENGLISH%20Medium/6th%20Eng%20Maths%20Part%20-%201%202025-26.pdf",
+"6-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-6/ENGLISH%20Medium/6th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"6-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-6/KANNADA/6th%20Kan%20FL%20Part-1%202025-26.pdf",
+"6-Science":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-6/ENGLISH%20Medium/6th%20Eng%20Science%20Part%20-%201%202025-26.pdf",
+"6-Social Studies":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-6/ENGLISH%20Medium/6th%20Eng%20SS%20Part-1%202025-26.pdf",
+
+"7-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-7/ENGLISH%20Medium/7th%20Eng%20Maths%20Part-1%202025-26.pdf",
+"7-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-7/ENGLISH%20Medium/7th%20Eng_FL%20Part%20-%201%202025-26.pdf",
+"7-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-7/KANNADA/7th%20Kan%20%20FL%20%20Part-1%202025-26.pdf",
+"7-Science":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-7/ENGLISH%20Medium/7th%20Eng%20Science%20Part-1%202025-26.pdf",
+"7-Social Studies":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-7/ENGLISH%20Medium/7th%20Eng%20SS%20Part-%201%20%202025-26.pdf",
+
+"8-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-8/ENGLISH%20Medium/8th%20Eng%20Maths%20Part%20%201%202025-26.pdf",
+"8-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-8/ENGLISH%20Medium/8th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"8-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-8/KANNADA/8th%20Kan%20FL%20%20Part-1%202025-26.pdf",
+"8-Science":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-8/ENGLISH%20Medium/8th%20Eng%20Science%20Part%20-%201%202025-26.pdf",
+"8-Social Studies":"https://textbooks.karnataka.gov.in/uploads/media_to_upload1750312819.pdf",
+
+"9-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/ENGLISH%20Medium/9th%20Eng%20Maths%20Part%20-%201%202025-26.pdf",
+"9-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/ENGLISH%20Medium/9th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"9-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/KANNADA/9th%20%20Kan%20%20FL%20Part-%201%202025-26.pdf",
+"9-Hindi":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/HINDI/9th%20Hindi%20%20FL%20Part-1%202025-26.pdf",
+"9-Sanskrit":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/SANSKRIT/9th%20Sanskrit%20%20%20FL%20Part-1%202025-26.pdf",
+"9-Science":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-9/ENGLISH%20Medium/9th%20Eng%20Science%20Part%20-%201%202025-26.pdf",
+"9-Social Science":"https://textbooks.karnataka.gov.in/uploads/media_to_upload1750314248.pdf",
+
+"10-Mathematics":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/ENGLISH%20Medium/10th%20Eng%20Maths%20Part%20-%201%202025-26.pdf",
+"10-English":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/ENGLISH%20Medium/10th%20Eng%20FL%20Part%20-%201%202025-26.pdf",
+"10-Kannada":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/KANNADA/10th%20Kan%20FL%20%20Part-1%202025-26.pdf",
+"10-Hindi":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/HINDI/10th%20Hindi%20%20FL%20Part-1%20%202025-26.pdf",
+"10-Sanskrit":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/SANSKRIT/10th%20%20Sanskrit%20FL%20Part-1%202025-26.pdf",
+"10-Science":"https://textbooks.karnataka.gov.in/uploads/Karnataka_Textbook_Society/Text_Books_25_26/CLASS-10/ENGLISH%20Medium/10th%20Eng%20Science%20Part%20-%201%202025-26.pdf",
+"10-Social Science":"https://textbooks.karnataka.gov.in/uploads/media_to_upload1750314782.pdf"
+};
+
+// --------------------------------------------------
+// 3. GENERAL HELPERS
+// --------------------------------------------------
+
+let chapters = [];
+let formulas = [];
+let currentFormulaIndex = 0;
+let formulaFlipped = false;
+let currentView = "home";
+
+let bookmarks = JSON.parse(localStorage.getItem("vp_bookmarks_v1") || "[]");
+let completed = JSON.parse(localStorage.getItem("vp_completed_v1") || "[]");
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function getText(value) {
+  if (!value) return "";
+  if (typeof value === "string") return value;
+  return value.en || value.kn || "";
+}
+
+function getList(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  return value.en || value.kn || [];
+}
+
+function chapterClass(ch) {
+  return String(ch.class ?? ch.classLevel ?? ch.class_level ?? "").trim();
+}
+
+function chapterSubject(ch) {
+  return String(ch.subject ?? "").trim();
+}
+
+function chapterTitle(ch) {
+  return getText(ch.chapter_title) || ch.chapter || ch.title || "Untitled Chapter";
+}
+
+function normalizeSubject(value) {
+  const s = String(value || "").trim().toLowerCase();
+  if (["math","maths","mathematics"].includes(s)) return "mathematics";
+  if (s === "social studies" || s === "social science") return "social";
+  return s;
+}
+
+function showView(name,button) {
+  currentView = name;
+
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(name + "View").classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
+
+  if (name === "revision") renderRevision();
+  if (name === "deck") renderFormula();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showClass10Feature(name,button) {
+  const selected = document.getElementById("studyClass").value;
+
+  if (selected !== "10") {
+    alert("This feature is available only for Class 10 students. Please select Class 10 in Study Materials first.");
+    return;
+  }
+
+  showView(name,button);
+}
+
+// --------------------------------------------------
+// 4. CLASS SELECTION AND TEXTBOOK DISPLAY
+// --------------------------------------------------
+
+function makeClassButtons(containerId,callback) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  for (let i=1;i<=10;i++) {
+    const button = document.createElement("button");
+    button.className = "class-card";
+    button.textContent = "Class " + i;
+    button.onclick = () => {
+      container.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+      button.classList.add("active");
+      callback(i);
+    };
+    container.appendChild(button);
+  }
+}
+
+function makeSubjectCards(classNum,containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  (subjectData[classNum] || []).forEach(subject => {
+    const key = classNum + "-" + subject.name;
+    const url = pdfLinks[key];
+
+    const card = document.createElement("article");
+    card.className = "subject-card";
+
+    card.innerHTML = `
+      <div class="subject-icon">${subject.icon}</div>
+      <h3>${escapeHTML(subject.name)}</h3>
+      ${
+        url
+        ? `<a class="download-btn" href="${url}" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a>`
+        : `<div class="missing-link">Link not available</div>`
+      }
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function selectHomeClass(classNum) {
+  document.getElementById("homeClassTitle").textContent = "Class " + classNum + " Subjects";
+  document.getElementById("homeClassPanel").classList.add("show");
+  makeSubjectCards(classNum,"homeSubjectGrid");
+
+  document.getElementById("homeClassPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function selectTextbookClass(classNum) {
+  document.getElementById("textbookTitle").textContent = "Class " + classNum + " Textbooks";
+  document.getElementById("textbookPanel").classList.add("show");
+  makeSubjectCards(classNum,"textbookSubjectGrid");
+}
+
+// --------------------------------------------------
+// 5. LOAD STUDY MATERIAL DATA
+// --------------------------------------------------
+
+async function loadStudyData() {
+  try {
+    const response = await fetch("./study_data.json");
+
+    if (!response.ok) throw new Error("study_data.json could not be loaded");
+
+    const data = await response.json();
+    chapters = Array.isArray(data) ? data : (data.chapters || []);
+
+    renderStudy();
+    renderRevision();
+
+  } catch(error) {
+    console.error(error);
+    document.getElementById("studyResults").innerHTML =
+      `<div class="empty-state">Study materials could not be loaded. Please check that study_data.json is present in your repository.</div>`;
+  }
+}
+
+function onStudyClassChange() {
+  const classNum = document.getElementById("studyClass").value;
+  const subjectSelect = document.getElementById("studySubject");
+
+  subjectSelect.innerHTML = '<option value="">Select Subject</option>';
+
+  if (!classNum) {
+    subjectSelect.disabled = true;
+    document.getElementById("studyResults").innerHTML =
+      '<div class="empty-state">Select a class and subject to view study materials.</div>';
+    updateClass10Navigation();
+    return;
+  }
+
+  const subjects = [...new Set(
+    chapters
+      .filter(ch => chapterClass(ch) === classNum)
+      .map(ch => chapterSubject(ch))
+      .filter(Boolean)
+  )];
+
+  subjects.forEach(subject => {
+    const option = document.createElement("option");
+    option.value = subject;
+    option.textContent = subject;
+    subjectSelect.appendChild(option);
+  });
+
+  subjectSelect.disabled = subjects.length === 0;
+
+  updateClass10Navigation();
+  renderStudy();
+}
+
+function updateClass10Navigation() {
+  const isClass10 = document.getElementById("studyClass").value === "10";
+
+  document.getElementById("revisionNav").style.display = isClass10 ? "inline-block" : "none";
+  document.getElementById("deckNav").style.display = isClass10 ? "inline-block" : "none";
+}
+
+function renderStudy() {
+  const classNum = document.getElementById("studyClass").value;
+  const subject = document.getElementById("studySubject").value;
+  const search = document.getElementById("studySearch").value.toLowerCase().trim();
+  const container = document.getElementById("studyResults");
+
+  if (!classNum || !subject) {
+    container.innerHTML = '<div class="empty-state">Choose a class and subject to view the available chapters.</div>';
+    return;
+  }
+
+  const results = chapters.filter(ch => {
+    if (chapterClass(ch) !== classNum) return false;
+    if (normalizeSubject(chapterSubject(ch)) !== normalizeSubject(subject)) return false;
+    if (search && !JSON.stringify(ch).toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  if (!results.length) {
+    container.innerHTML = '<div class="empty-state">No study chapters are currently available for this selection.</div>';
+    return;
+  }
+
+  container.innerHTML = results.map(renderChapter).join("");
+}
+
+function renderChapter(ch) {
+  const id = String(ch.id ?? chapterTitle(ch));
+  const saved = bookmarks.includes(id);
+  const done = completed.includes(id);
+
+  const topics = Array.isArray(ch.topics) ? ch.topics : [];
+  const questions = Array.isArray(ch.important_qa) ? ch.important_qa : [];
+
+  let html = `
+    <article class="material-card">
+      <div class="material-meta">Class ${escapeHTML(chapterClass(ch))} • ${escapeHTML(chapterSubject(ch))}</div>
+      <h3>${escapeHTML(chapterTitle(ch))}</h3>
+      ${getText(ch.summary) ? `<p>${escapeHTML(getText(ch.summary))}</p>` : ""}
+  `;
+
+  topics.forEach(topic => {
+    const material = topic.learning_material || {};
+
+    html += `
+      <h4>${escapeHTML(getText(topic.topic_title) || topic.title || "Topic")}</h4>
+      ${getText(material.detailed_explanation) ? `<p>${escapeHTML(getText(material.detailed_explanation))}</p>` : ""}
+    `;
+
+    const notes = getList(material.chapter_notes);
+    if (notes.length) {
+      html += `<h4>Chapter Notes</h4><ul>${notes.map(n=>`<li>${escapeHTML(getText(n))}</li>`).join("")}</ul>`;
     }
-  </script>
+
+    const definitions = material.important_definitions || [];
+    if (definitions.length) {
+      html += `<h4>Important Definitions</h4><ul>${
+        definitions.map(d=>`<li><strong>${escapeHTML(getText(d.term))}:</strong> ${escapeHTML(getText(d.definition))}</li>`).join("")
+      }</ul>`;
+    }
+
+    const examples = getList(material.real_life_examples);
+    if (examples.length) {
+      html += `<h4>Examples</h4><ul>${examples.map(e=>`<li>${escapeHTML(getText(e))}</li>`).join("")}</ul>`;
+    }
+
+    // Last-minute revision notes are intentionally excluded here.
+    // They are displayed only in the Class 10 revision section.
+  });
+
+  if (questions.length) {
+    html += `<h4>Important Questions & Answers</h4>`;
+    questions.forEach(q => {
+      html += `<p><strong>Q:</strong> ${escapeHTML(getText(q.q))}<br><strong>A:</strong> ${escapeHTML(getText(q.a))}</p>`;
+    });
+  }
+
+  html += `
+    <div class="action-row">
+      <button class="action-btn ${saved ? "selected" : ""}" onclick="toggleBookmark('${escapeHTML(id)}')">
+        ${saved ? "★ Saved" : "☆ Bookmark"}
+      </button>
+      <button class="action-btn ${done ? "selected" : ""}" onclick="toggleCompleted('${escapeHTML(id)}')">
+        ${done ? "✓ Completed" : "Mark Completed"}
+      </button>
+    </div>
+    </article>
+  `;
+
+  return html;
+}
+
+function toggleBookmark(id) {
+  bookmarks = bookmarks.includes(id)
+    ? bookmarks.filter(x=>x!==id)
+    : [...bookmarks,id];
+
+  localStorage.setItem("vp_bookmarks_v1",JSON.stringify(bookmarks));
+  renderStudy();
+}
+
+function toggleCompleted(id) {
+  completed = completed.includes(id)
+    ? completed.filter(x=>x!==id)
+    : [...completed,id];
+
+  localStorage.setItem("vp_completed_v1",JSON.stringify(completed));
+  renderStudy();
+}
+
+// --------------------------------------------------
+// 6. CLASS 10 ONLY: LAST-MINUTE REVISION
+// --------------------------------------------------
+
+function renderRevision() {
+  const container = document.getElementById("revisionResults");
+
+  if (document.getElementById("studyClass").value !== "10") {
+    container.innerHTML = '<div class="empty-state">Last-minute revision is reserved for Class 10 students.</div>';
+    return;
+  }
+
+  const class10Chapters = chapters.filter(ch => chapterClass(ch) === "10");
+
+  let output = "";
+
+  class10Chapters.forEach(ch => {
+    const topics = Array.isArray(ch.topics) ? ch.topics : [];
+    let chapterRevision = [];
+
+    if (getText(ch.revision_notes)) {
+      chapterRevision.push(getText(ch.revision_notes));
+    }
+
+    topics.forEach(topic => {
+      const material = topic.learning_material || {};
+      const revision = getText(material.revision_notes);
+
+      if (revision) {
+        chapterRevision.push(
+          `<strong>${escapeHTML(getText(topic.topic_title) || "Topic")}:</strong> ${escapeHTML(revision)}`
+        );
+      }
+    });
+
+    if (chapterRevision.length) {
+      output += `
+        <article class="revision-card">
+          <h3>${escapeHTML(chapterSubject(ch))} • ${escapeHTML(chapterTitle(ch))}</h3>
+          ${chapterRevision.map(note=>`<p>${note}</p>`).join("<hr style='margin:12px 0;border:0;border-top:1px solid #e6d8c4'>")}
+        </article>
+      `;
+    }
+  });
+
+  container.innerHTML = output || `
+    <div class="empty-state">
+      No last-minute revision notes have been added to the Class 10 study data yet.
+      Add revision_notes to the Class 10 chapter or topic learning_material in study_data.json.
+    </div>
+  `;
+}
+
+// --------------------------------------------------
+// 7. CLASS 10 ONLY: FORMULA DECK
+// --------------------------------------------------
+
+async function loadFormulas() {
+  try {
+    const response = await fetch("./formulas.json");
+    if (!response.ok) throw new Error("Formula data unavailable");
+
+    const data = await response.json();
+
+    formulas = (Array.isArray(data) ? data : []).filter(formula => {
+      const range = String(formula.class_range ?? formula.classLevel ?? formula.class ?? "").trim();
+
+      if (/^\d+$/.test(range)) return Number(range) === 10;
+
+      const match = range.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+      if (match) return 10 >= Number(match[1]) && 10 <= Number(match[2]);
+
+      return range.split(",").map(x=>x.trim()).includes("10");
+    });
+
+    renderFormula();
+
+  } catch(error) {
+    console.error(error);
+    document.getElementById("deckArea").innerHTML =
+      '<div class="empty-state">Formula data could not be loaded. Please check formulas.json.</div>';
+  }
+}
+
+function renderFormula() {
+  const area = document.getElementById("deckArea");
+
+  if (!formulas.length) {
+    area.innerHTML = '<div class="empty-state">No Class 10 formulas are available yet.</div>';
+    return;
+  }
+
+  if (currentFormulaIndex >= formulas.length) currentFormulaIndex = 0;
+  if (currentFormulaIndex < 0) currentFormulaIndex = formulas.length - 1;
+
+  const formula = formulas[currentFormulaIndex];
+
+  area.innerHTML = `
+    <div class="deck-card" onclick="flipFormula()">
+      <h3>${escapeHTML(formula.subject || "Class 10")} • ${escapeHTML(formula.topic || "Formula")}</h3>
+      <div class="formula">
+        ${formulaFlipped
+          ? escapeHTML(formula.formula || formula.explanation || "No formula provided.")
+          : escapeHTML(formula.title || "Tap to reveal formula")}
+      </div>
+      <p style="margin-top:20px;color:#f1dfc1">
+        ${formulaFlipped
+          ? escapeHTML(formula.explanation || "")
+          : "Tap the card to reveal the formula"}
+      </p>
+      <p style="margin-top:15px;font-size:12px;color:#ddc397">
+        Card ${currentFormulaIndex+1} of ${formulas.length}
+      </p>
+    </div>
+  `;
+}
+
+function flipFormula() {
+  formulaFlipped = !formulaFlipped;
+  renderFormula();
+}
+
+function nextFormula() {
+  if (!formulas.length) return;
+  currentFormulaIndex = (currentFormulaIndex+1) % formulas.length;
+  formulaFlipped = false;
+  renderFormula();
+}
+
+function previousFormula() {
+  if (!formulas.length) return;
+  currentFormulaIndex = (currentFormulaIndex-1+formulas.length) % formulas.length;
+  formulaFlipped = false;
+  renderFormula();
+}
+
+// --------------------------------------------------
+// 8. INITIALISE WEBSITE
+// --------------------------------------------------
+
+function initialiseWebsite() {
+  makeClassButtons("homeClassGrid",selectHomeClass);
+  makeClassButtons("textbookClassGrid",selectTextbookClass);
+
+  loadStudyData();
+  loadFormulas();
+
+  // Start with Class 1 selected on the home dashboard.
+  selectHomeClass(1);
+}
+
+document.addEventListener("DOMContentLoaded",initialiseWebsite);
+</script>
 
 </body>
 </html>
