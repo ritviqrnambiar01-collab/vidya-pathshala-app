@@ -5,203 +5,293 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#6f3037" />
+  <meta name="description" content="Vidya Pathshala - A Karnataka learning companion for students from Classes 1 to 10." />
 
   <title>Vidya Pathshala | Karnataka Learning Companion</title>
 
-  <!-- PWA SUPPORT -->
   <link rel="manifest" href="manifest.json" />
- <link rel="icon" href="icon.svg" type="image/svg+xml" />
-
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-  <!-- KARNATAKA HERITAGE SPLASH SCREEN -->
-  <div id="splashScreen" class="splash-screen" aria-hidden="true">
-    <div class="splash-pattern"></div>
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
     <div class="splash-content">
       <div class="splash-emblem">✦</div>
-      <div class="splash-kannada">ಜ್ಞಾನವೇ ಶಕ್ತಿ</div>
-      <h1 class="splash-title">ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</h1>
-      <h2 class="splash-english">Vidya Pathshala</h2>
-      <p class="splash-sub">A Journey of Learning • Classes 1–10</p>
-      <div class="splash-line"></div>
+      <p class="splash-kannada">ಜ್ಞಾನವೇ ಶಕ್ತಿ</p>
+      <h1>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</h1>
+      <h2>Vidya Pathshala</h2>
+      <p>A Journey of Learning · Classes 1–10</p>
     </div>
   </div>
 
-  <!-- TOP HEADER -->
+  <!-- HEADER -->
   <header class="app-header">
-    <div class="brand-area">
-      <div class="brand-symbol">ವ</div>
+    <div class="header-brand">
+      <div class="brand-symbol">ವಿ</div>
       <div class="brand-text">
         <h1>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</h1>
-        <span>Vidya Pathshala</span>
+        <p>VIDYA PATHSHALA · KARNATAKA</p>
       </div>
     </div>
 
-    <div class="header-controls">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="langEnBtn"
-          class="lang-btn active" onclick="setLanguage('en')">EN</button>
-        <button type="button" id="langKnBtn"
-          class="lang-btn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
+    <div class="header-actions">
+      <div class="language-switch" aria-label="Choose language">
+        <button id="langEnBtn" class="language-btn active" onclick="setLanguage('en')">EN</button>
+        <button id="langKnBtn" class="language-btn" onclick="setLanguage('kn')">ಕನ್ನಡ</button>
       </div>
-      <div class="progress-pill" id="progressText">0/0 Completed</div>
+      <div class="header-progress">
+        <span>Learning progress</span>
+        <strong id="progressText">0% Complete</strong>
+      </div>
     </div>
   </header>
 
   <!-- MAIN NAVIGATION -->
   <nav class="main-nav" aria-label="Main navigation">
-    <button class="nav-item active" id="navHome"
-      onclick="showView('home')">
-      <span class="nav-icon">⌂</span>
-      <span>Home</span>
-    </button>
-
-    <button class="nav-item" id="navStudy"
-      onclick="showView('study')">
-      <span class="nav-icon">▤</span>
-      <span>Study</span>
-    </button>
-
-    <button class="nav-item" id="navDeck"
-      onclick="showView('deck')">
-      <span class="nav-icon">◇</span>
-      <span>Formula Deck</span>
-    </button>
-
-    <button class="nav-item" id="navLearning"
-      onclick="showView('learning')">
-      <span class="nav-icon">☆</span>
-      <span>My Learning</span>
-    </button>
+    <div class="nav-inner">
+      <button id="navHome" class="nav-item active" onclick="showView('home')">
+        <span>⌂</span> Home
+      </button>
+      <button id="navStudy" class="nav-item" onclick="showView('study')">
+        <span>▤</span> Study Centre
+      </button>
+      <button id="navTextbooks" class="nav-item" onclick="showView('textbooks')">
+        <span>▣</span> Textbooks
+      </button>
+      <button id="navQuiz" class="nav-item" onclick="showView('quiz')">
+        <span>✎</span> Quiz Centre
+      </button>
+      <button id="navGames" class="nav-item" onclick="showView('games')">
+        <span>♧</span> Games Zone
+      </button>
+      <button id="navDeck" class="nav-item" onclick="showView('deck')">
+        <span>◇</span> Formula Deck
+      </button>
+      <button id="navLearning" class="nav-item" onclick="showView('learning')">
+        <span>◷</span> My Learning
+      </button>
+    </div>
   </nav>
 
-  <!-- HOME DASHBOARD -->
-  <main id="homeView" class="app-view home-view">
+  <main class="main-container">
 
-    <section class="welcome-banner">
-      <div class="welcome-decoration">❖</div>
-      <div class="welcome-content">
-        <span class="eyebrow">KARNATAKA • LEARNING FOR EVERYONE</span>
-        <h2>ನಮಸ್ಕಾರ!</h2>
-        <h3>Welcome to Vidya Pathshala</h3>
-        <p>
-          Discover, learn and grow. Your learning journey
-          begins with one small step every day.
-        </p>
-        <button class="primary-action"
-          onclick="showView('study')">
-          Explore Learning <span>→</span>
-        </button>
+    <!-- HOME DASHBOARD -->
+    <section id="homeView" class="app-view active">
+
+      <div class="welcome-banner">
+        <div class="welcome-content">
+          <span class="welcome-label">KARNATAKA STATE LEARNING COMPANION</span>
+          <h2>Every day is a new opportunity to learn.</h2>
+          <p>Explore lessons, practise concepts, test your knowledge and grow with Vidya Pathshala.</p>
+          <button class="primary-btn" onclick="showView('study')">
+            Start Learning <span>→</span>
+          </button>
+        </div>
+        <div class="welcome-decoration" aria-hidden="true">
+          <div class="decoration-circle">✦</div>
+          <div class="decoration-book">▤</div>
+        </div>
       </div>
-      <div class="welcome-motif">✦</div>
-    </section>
 
-    <section class="dashboard-section">
       <div class="section-heading">
         <div>
-          <span class="section-eyebrow">YOUR CLASSROOM</span>
-          <h2>Your Learning Space</h2>
+          <span class="eyebrow">YOUR LEARNING SPACE</span>
+          <h2>Explore Vidya Pathshala</h2>
+          <p>Everything you need to make learning easier.</p>
         </div>
-        <span class="heading-decoration">❖</span>
       </div>
 
       <div class="dashboard-grid">
 
-        <button class="dashboard-card study-card"
-          onclick="showView('study')">
-          <span class="dashboard-icon">📚</span>
-          <span class="dashboard-card-title">Study Materials</span>
-          <span class="dashboard-card-desc">
-            Explore subjects and chapters
-          </span>
-          <span class="card-arrow">Explore →</span>
+        <button class="dashboard-card" onclick="showView('study')">
+          <span class="card-icon">📚</span>
+          <span class="card-title">Study Centre</span>
+          <span class="card-description">Explore class-wise notes, topics and important questions.</span>
+          <span class="card-link">Explore lessons →</span>
         </button>
 
-        <button class="dashboard-card formula-card"
-          onclick="showView('deck')">
-          <span class="dashboard-icon">🧮</span>
-          <span class="dashboard-card-title">Formula 3D Deck</span>
-          <span class="dashboard-card-desc">
-            Learn and revise important formulas
-          </span>
-          <span class="card-arrow">Explore →</span>
+        <button class="dashboard-card" onclick="showView('textbooks')">
+          <span class="card-icon">📖</span>
+          <span class="card-title">Textbook Library</span>
+          <span class="card-description">Find textbook resources and official learning materials.</span>
+          <span class="card-link">Browse library →</span>
         </button>
 
-        <button class="dashboard-card bookmark-card"
-          onclick="showView('learning')">
-          <span class="dashboard-icon">🔖</span>
-          <span class="dashboard-card-title">My Bookmarks</span>
-          <span class="dashboard-card-desc">
-            Revisit your saved chapters
-          </span>
-          <span class="card-arrow">View saved →</span>
+        <button class="dashboard-card" onclick="showView('quiz')">
+          <span class="card-icon">✍️</span>
+          <span class="card-title">Quiz Centre</span>
+          <span class="card-description">Test your understanding through interactive practice.</span>
+          <span class="card-link">Start practising →</span>
         </button>
 
-        <button class="dashboard-card progress-card"
-          onclick="showView('learning')">
-          <span class="dashboard-icon">🏆</span>
-          <span class="dashboard-card-title">My Progress</span>
-          <span class="dashboard-card-desc">
-            Keep track of your learning
-          </span>
-          <span class="card-arrow">View progress →</span>
+        <button class="dashboard-card" onclick="showView('games')">
+          <span class="card-icon">🎮</span>
+          <span class="card-title">Games Zone</span>
+          <span class="card-description">Learn through fun educational activities and challenges.</span>
+          <span class="card-link">Play and learn →</span>
+        </button>
+
+        <button class="dashboard-card" onclick="showView('deck')">
+          <span class="card-icon">🧮</span>
+          <span class="card-title">Formula Deck</span>
+          <span class="card-description">Revise important formulas with interactive flashcards.</span>
+          <span class="card-link">Open formula deck →</span>
+        </button>
+
+        <button class="dashboard-card" onclick="showView('learning')">
+          <span class="card-icon">🏆</span>
+          <span class="card-title">My Learning</span>
+          <span class="card-description">Track completed lessons, bookmarks and learning progress.</span>
+          <span class="card-link">View progress →</span>
         </button>
 
       </div>
-    </section>
 
-    <section class="dashboard-section progress-overview">
+      <!-- LEARNING OVERVIEW -->
       <div class="section-heading">
         <div>
-          <span class="section-eyebrow">YOUR JOURNEY</span>
-          <h2>A Little Progress Every Day</h2>
+          <span class="eyebrow">YOUR JOURNEY</span>
+          <h2>Learning Overview</h2>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
           <span class="stat-icon">✓</span>
-          <strong id="homeCompletedCount">0</strong>
-          <span>Completed Chapters</span>
+          <div>
+            <strong id="homeCompletedCount">0</strong>
+            <span>Lessons completed</span>
+          </div>
         </div>
 
         <div class="stat-card">
-          <span class="stat-icon">🔖</span>
-          <strong id="homeSavedCount">0</strong>
-          <span>Saved Chapters</span>
+          <span class="stat-icon">♡</span>
+          <div>
+            <strong id="homeSavedCount">0</strong>
+            <span>Saved lessons</span>
+          </div>
         </div>
 
         <div class="stat-card">
-          <span class="stat-icon">📖</span>
-          <strong id="homeTotalCount">0</strong>
-          <span>Available Chapters</span>
+          <span class="stat-icon">▤</span>
+          <div>
+            <strong id="homeTotalCount">0</strong>
+            <span>Available lessons</span>
+          </div>
         </div>
       </div>
+
+      <div class="thought-card">
+        <span class="thought-symbol">❝</span>
+        <div>
+          <h3>A Thought for Today</h3>
+          <p>Education is the foundation upon which we build our future.</p>
+          <span>Keep learning. Keep growing.</span>
+        </div>
+      </div>
+
     </section>
 
-    <section class="thought-card">
-      <span class="thought-symbol">❝</span>
-      <p>ಜ್ಞಾನವೇ ಶಕ್ತಿ</p>
-      <span>Knowledge is Power</span>
+
+    <!-- STUDY CENTRE -->
+    <section id="studyView" class="app-view">
+
+      <div class="page-heading">
+        <span class="eyebrow">LEARN AT YOUR OWN PACE</span>
+        <h2>Study Centre</h2>
+        <p>Choose your class, subject and chapter to explore learning materials.</p>
+      </div>
+
+      <div class="study-filter-panel">
+
+        <div class="filter-group">
+          <label for="classSelect">Select Class</label>
+          <select id="classSelect" onchange="onClassChange()">
+            <option value="">All Classes</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="subjectSelect">Select Subject</label>
+          <select id="subjectSelect" onchange="onSubjectChange()">
+            <option value="">All Subjects</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="chapterSelect">Select Chapter</label>
+          <select id="chapterSelect" onchange="onChapterChange()">
+            <option value="">All Chapters</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="search-panel">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search chapters, topics or questions..."
+          oninput="renderNotes()"
+          aria-label="Search study materials"
+        />
+      </div>
+
+      <div class="study-toolbar">
+        <div class="study-tabs">
+          <button class="tab-btn active" onclick="setSubFilter('all')">All Materials</button>
+          <button class="tab-btn" onclick="setSubFilter('notes')">Notes</button>
+          <button class="tab-btn" onclick="setSubFilter('qa')">Important Q&A</button>
+          <button class="tab-btn" onclick="setSubFilter('quiz')">Chapter Quiz</button>
+          <button class="tab-btn" onclick="setSubFilter('saved')">Bookmarks</button>
+        </div>
+      </div>
+
+      <div id="notesContainer" class="notes-container">
+        <div class="empty-state">
+          <span>📚</span>
+          <h3>Loading study materials...</h3>
+          <p>Your learning resources will appear here.</p>
+        </div>
+      </div>
+
     </section>
 
-  </main>
 
-  <!-- STUDY MATERIALS -->
-  <main id="studyView" class="app-view" style="display:none;">
+    <!-- TEXTBOOK LIBRARY -->
+    <section id="textbooksView" class="app-view">
 
-    <section class="page-heading">
-      <span class="section-eyebrow">LEARN AT YOUR OWN PACE</span>
-      <h2>Study Materials</h2>
-      <p>Choose your class, subject and chapter to begin.</p>
-    </section>
+      <div class="page-heading">
+        <span class="eyebrow">REFERENCE AND READING</span>
+        <h2>Textbook Library</h2>
+        <p>Access textbook resources separately from your offline study notes.</p>
+      </div>
 
-    <section class="controls-bar">
-      <div class="filter-group">
-        <label for="classSelect">1. Class</label>
-        <select id="classSelect" onchange="onClassChange()">
+      <div class="library-notice">
+        <span>ℹ</span>
+        <div>
+          <strong>Online textbook resources</strong>
+          <p>Textbook links open external resources and may require an internet connection. They are not downloaded as part of the offline study materials.</p>
+        </div>
+      </div>
+
+      <div class="library-filter">
+        <label for="textbookClassSelect">Choose your class</label>
+        <select id="textbookClassSelect" onchange="renderTextbookLibrary()">
           <option value="">Select Class</option>
           <option value="1">Class 1</option>
           <option value="2">Class 2</option>
@@ -216,157 +306,265 @@
         </select>
       </div>
 
-      <div class="filter-group">
-        <label for="subjectSelect">2. Subject</label>
-        <select id="subjectSelect" onchange="onSubjectChange()" disabled>
-          <option value="">Select Subject</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="chapterSelect">3. Chapter</label>
-        <select id="chapterSelect" onchange="onChapterChange()" disabled>
-          <option value="">All Chapters in Subject</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="searchInput">Search</label>
-        <input type="text" id="searchInput"
-          placeholder="Search topics or keywords..."
-          oninput="renderNotes()" />
-      </div>
-    </section>
-
-    <div class="sub-tabs">
-      <button class="sub-tab active" data-filter="all"
-        onclick="setSubFilter('all', this)">All Chapters</button>
-      <button class="sub-tab" data-filter="saved"
-        onclick="setSubFilter('saved', this)">
-        Bookmarked (<span id="savedCount">0</span>)
-      </button>
-    </div>
-
-    <div id="notesContainer"></div>
-  </main>
-
-  <!-- FORMULA DECK -->
-  <main id="deckView" class="app-view" style="display:none;">
-
-    <section class="page-heading">
-      <span class="section-eyebrow">REVISE • REMEMBER • MASTER</span>
-      <h2>Formula 3D Deck</h2>
-      <p>Flip the cards and strengthen your understanding.</p>
-    </section>
-
-    <section class="deck-filter-note">
-      Select a class and subject using the Study Materials filters
-      to load the matching formula cards.
-    </section>
-
-    <div class="deck-header">
-      <span id="deckCounter">Card 1 of 1</span>
-      <span class="mastered-pill">
-        Mastered: <strong id="masteredCount">0</strong>
-      </span>
-    </div>
-
-    <div class="scene" onclick="flipCard()">
-      <div class="flip-card" id="flipCard">
-        <div class="face front">
-          <div class="card-meta" id="cardMeta">Formula Deck</div>
-          <div class="card-q" id="cardQ">Choose a class and subject.</div>
-          <div class="hint">Tap the card to reveal the answer</div>
-        </div>
-
-        <div class="face back">
-          <div class="card-meta">Formula & Memory Trick</div>
-          <div class="card-ans" id="cardAns"></div>
-          <div class="card-tip" id="cardTip"></div>
+      <div id="textbookContainer" class="textbook-container">
+        <div class="empty-state">
+          <span>📖</span>
+          <h3>Your textbook library</h3>
+          <p>Select a class to view available textbook resources.</p>
         </div>
       </div>
-    </div>
 
-    <div class="deck-actions">
-      <button class="btn retry-btn" onclick="rateCard(false)">
-        Practice Again
-      </button>
-      <button class="btn gotit-btn" onclick="rateCard(true)">
-        Got It!
-      </button>
-    </div>
-
-    <button class="text-action" onclick="showView('study')">
-      Change Class or Subject →
-    </button>
-  </main>
-
-  <!-- MY LEARNING -->
-  <main id="learningView" class="app-view" style="display:none;">
-
-    <section class="page-heading">
-      <span class="section-eyebrow">YOUR PERSONAL LEARNING SPACE</span>
-      <h2>My Learning</h2>
-      <p>See your progress and return to saved chapters.</p>
     </section>
 
-    <div class="learning-summary">
-      <div class="learning-stat">
-        <strong id="learningCompleted">0</strong>
-        <span>Completed</span>
-      </div>
-      <div class="learning-stat">
-        <strong id="learningSaved">0</strong>
-        <span>Bookmarked</span>
-      </div>
-      <div class="learning-stat">
-        <strong id="learningTotal">0</strong>
-        <span>Total Chapters</span>
-      </div>
-    </div>
 
-    <section class="saved-section">
-      <div class="section-heading">
+    <!-- QUIZ CENTRE -->
+    <section id="quizView" class="app-view">
+
+      <div class="page-heading">
+        <span class="eyebrow">PRACTISE AND IMPROVE</span>
+        <h2>Quiz Centre</h2>
+        <p>Challenge yourself and strengthen what you have learned.</p>
+      </div>
+
+      <div class="feature-intro">
+        <div class="feature-intro-icon">✍️</div>
         <div>
-          <span class="section-eyebrow">KEEP THEM CLOSE</span>
-          <h2>Your Bookmarked Chapters</h2>
+          <h3>Test your knowledge</h3>
+          <p>Choose a class and subject to practise questions from your available study materials.</p>
         </div>
       </div>
-      <div id="learningBookmarks"></div>
+
+      <div class="quiz-selection-panel">
+        <div class="filter-group">
+          <label for="quizClassSelect">Select Class</label>
+          <select id="quizClassSelect" onchange="loadQuizCentre()">
+            <option value="">Choose Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="quizSubjectSelect">Select Subject</label>
+          <select id="quizSubjectSelect" onchange="loadQuizCentre()">
+            <option value="">All Subjects</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="quizCentreContainer" class="quiz-centre-container">
+        <div class="empty-state">
+          <span>📝</span>
+          <h3>Ready for a challenge?</h3>
+          <p>Select your class to find available practice quizzes.</p>
+        </div>
+      </div>
+
     </section>
 
-    <button class="primary-action learning-study-button"
-      onclick="showView('study')">
-      Continue Studying →
-    </button>
+
+    <!-- GAMES ZONE -->
+    <section id="gamesView" class="app-view">
+
+      <div class="page-heading">
+        <span class="eyebrow">LEARNING CAN BE FUN</span>
+        <h2>Games Zone</h2>
+        <p>Explore simple educational games designed to make practice enjoyable.</p>
+      </div>
+
+      <div class="games-grid">
+
+        <button class="game-card" onclick="startLearningGame('memory')">
+          <span class="game-icon">🧠</span>
+          <h3>Memory Challenge</h3>
+          <p>Train your memory by matching related learning cards.</p>
+          <span class="card-link">Play game →</span>
+        </button>
+
+        <button class="game-card" onclick="startLearningGame('quickquiz')">
+          <span class="game-icon">⚡</span>
+          <h3>Quick Quiz</h3>
+          <p>Answer questions and see how much you know.</p>
+          <span class="card-link">Play game →</span>
+        </button>
+
+        <button class="game-card" onclick="startLearningGame('word')">
+          <span class="game-icon">🔤</span>
+          <h3>Word Challenge</h3>
+          <p>Build vocabulary and practise important words.</p>
+          <span class="card-link">Play game →</span>
+        </button>
+
+      </div>
+
+      <div id="gamePlayArea" class="game-play-area">
+        <div class="empty-state">
+          <span>🎯</span>
+          <h3>Choose a game to begin</h3>
+          <p>Your activities will appear here.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- FORMULA DECK -->
+    <section id="deckView" class="app-view">
+
+      <div class="page-heading">
+        <span class="eyebrow">REMEMBER THE IMPORTANT CONCEPTS</span>
+        <h2>Formula 3D Deck</h2>
+        <p>Revise formulas using interactive flashcards.</p>
+      </div>
+
+      <div class="deck-summary">
+        <div>
+          <span>Cards in deck</span>
+          <strong id="deckCounter">0 / 0</strong>
+        </div>
+        <div>
+          <span>Mastered</span>
+          <strong id="masteredCount">0</strong>
+        </div>
+      </div>
+
+      <div class="deck-stage">
+        <div id="flipCard" class="flip-card" onclick="flipCard()">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span id="cardMeta">FORMULA CARD</span>
+              <h3 id="cardQ">Your formula will appear here</h3>
+              <p>Tap to reveal the answer</p>
+            </div>
+
+            <div class="flip-card-back">
+              <span>FORMULA / EXPLANATION</span>
+              <h3 id="cardAns">Formula answer</h3>
+              <p id="cardTip">Explanation will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button class="secondary-btn" onclick="resetDeck()">↻ Restart</button>
+        <button class="secondary-btn" onclick="rateCard(false)">Need Practice</button>
+        <button class="primary-btn" onclick="rateCard(true)">I Know This ✓</button>
+      </div>
+
+    </section>
+
+
+    <!-- MY LEARNING -->
+    <section id="learningView" class="app-view">
+
+      <div class="page-heading">
+        <span class="eyebrow">YOUR PERSONAL PROGRESS</span>
+        <h2>My Learning</h2>
+        <p>Keep track of your learning journey and revisit saved materials.</p>
+      </div>
+
+      <div class="learning-stats">
+        <div class="stat-card">
+          <span class="stat-icon">✓</span>
+          <div>
+            <strong id="learningCompleted">0</strong>
+            <span>Completed lessons</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">♡</span>
+          <div>
+            <strong id="learningSaved">0</strong>
+            <span>Bookmarked lessons</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">▤</span>
+          <div>
+            <strong id="learningTotal">0</strong>
+            <span>Total lessons</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR SAVED RESOURCES</span>
+            <h2>My Bookmarks</h2>
+          </div>
+        </div>
+
+        <div id="learningBookmarks" class="learning-bookmarks">
+          <div class="empty-state">
+            <span>♡</span>
+            <h3>No bookmarks yet</h3>
+            <p>Save lessons from the Study Centre to find them here.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="learning-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">KEEP MOVING FORWARD</span>
+            <h2>Completed Lessons</h2>
+          </div>
+        </div>
+
+        <div id="learningCompletedList" class="learning-bookmarks">
+          <div class="empty-state">
+            <span>✓</span>
+            <h3>Your completed lessons will appear here</h3>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
-  <footer class="disclaimer">
-    <strong>Vidya Pathshala</strong>
-    <p>
-      Independent student community project. Not affiliated with
-      KTBS, KSEAB or the Government of Karnataka.
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-brand">
+      <span>ವಿದ್ಯಾ ಪಾಠಶಾಲೆ</span>
+      <strong>Vidya Pathshala</strong>
+    </div>
+
+    <p>ಜ್ಞಾನವೇ ಶಕ್ತಿ · Knowledge is Power</p>
+    <p>Learning companion for Karnataka State Board students · Classes 1–10</p>
+    <p class="footer-disclaimer">
+      Study materials are original learning resources prepared for educational support.
+      Textbook resources, where available, are provided separately through external sources.
     </p>
-    <span>Made for learning • Built for offline access</span>
+    <span class="footer-year">© 2026 Vidya Pathshala</span>
   </footer>
 
+
+  <!-- APPLICATION SCRIPT -->
   <script src="app.js"></script>
 
-  <!-- PWA SERVICE WORKER REGISTRATION -->
- <script>
-  const enablePWA =
-    new URLSearchParams(window.location.search).get("pwa") === "1";
-
-  if (enablePWA && "serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js")
-        .catch(error => {
-          console.log("PWA registration failed:", error);
-        });
-    });
-  }
-</script>
+  <!-- OPTIONAL PWA SERVICE WORKER -->
+  <script>
+    if ("serviceWorker" in navigator && location.search.includes("pwa=1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.log("Service worker registration failed:", error));
+      });
+    }
+  </script>
 
 </body>
 </html>
-
