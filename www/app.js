@@ -57,6 +57,43 @@ function renderStudyValue(value) {
   return esc(value);
 }
 
+
+function renderStudyValue(value) {
+  if (value === null || value === undefined || value === "") return "";
+
+  if (typeof value === "object" && !Array.isArray(value)) {
+    if ("en" in value || "kn" in value) {
+      return renderStudyValue(value[lang] || value.en || value.kn || "");
+    }
+
+    if ("term" in value && "definition" in value) {
+      return `<strong>${renderStudyValue(value.term)}:</strong>
+        ${renderStudyValue(value.definition)}`;
+    }
+
+    if ("prompt" in value) {
+      return `<strong>${renderStudyValue(value.prompt)}</strong>
+        ${value.solution_guide
+          ? `<p>${renderStudyValue(value.solution_guide)}</p>` : ""}`;
+    }
+
+    return Object.entries(value).map(([key, val]) =>
+      `<p><strong>${esc(key.replace(/_/g, " "))}:</strong>
+      ${renderStudyValue(val)}</p>`
+    ).join("");
+  }
+
+  if (Array.isArray(value)) {
+    return value.length
+      ? `<ul>${value.map(item =>
+          `<li>${renderStudyValue(item)}</li>`
+        ).join("")}</ul>`
+      : "";
+  }
+
+  return esc(value);
+}
+
 function openChapter(id) {
   const c = CHAPTERS.find(x => String(x.id) === String(id));
   if (!c) return;
@@ -66,98 +103,67 @@ function openChapter(id) {
 
   let html = `
     <div class="panel noteContent">
-      <div class="crumb">
-        Class ${c.class} / ${esc(c.subject)} / Revision
-      </div>
-
+      <div class="crumb">Class ${c.class} / ${esc(c.subject)} / Revision</div>
       <h3>${renderStudyValue(c.chapter_title)}</h3>
-
-      <div>
-        <span class="tag">Class ${c.class}</span>
-        <span class="tag">${esc(c.subject)}</span>
-      </div>
+      <span class="tag">Class ${c.class}</span>
+      <span class="tag">${esc(c.subject)}</span>
   `;
 
   if (summary) {
-    html += `
-      <h4>${t("Quick revision points", "ತ್ವರಿತ ಪುನರಾವರ್ತನಾ ಅಂಶಗಳು")}</h4>
-      ${renderStudyValue(summary)}
-    `;
+    html += `<h4>${t("Quick revision points", "ತ್ವರಿತ ಪುನರಾವರ್ತನಾ ಅಂಶಗಳು")}</h4>
+      ${renderStudyValue(summary)}`;
   }
 
-  topics.forEach(topic => {
-    html += `
-      <h4>${renderStudyValue(topic.topic_title || "Key topic")}</h4>
-    `;
+  const sections = [
+    ["Explanation", "ವಿವರಣೆ", "detailed_explanation"],
+    ["Important Definitions", "ಮುಖ್ಯ ವ್ಯಾಖ್ಯಾನಗಳು", "important_definitions"],
+    ["Chapter Notes", "ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿಗಳು", "chapter_notes"],
+    ["Keywords", "ಮುಖ್ಯ ಪದಗಳು", "important_keywords"],
+    ["Real-Life Examples", "ನೈಜ ಜೀವನದ ಉದಾಹರಣೆಗಳು", "real_life_examples"],
+    ["Revision Notes", "ಪುನರಾವರ್ತನಾ ಟಿಪ್ಪಣಿಗಳು", "revision_notes"],
+    ["Practice Exercises", "ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು", "practice_exercises"]
+  ];
 
+  topics.forEach(topic => {
+    html += `<h4>${renderStudyValue(topic.topic_title || "Key topic")}</h4>`;
     const mat = topic.learning_material || {};
 
-    const sections = [
-      ["Explanation", "ವಿವರಣೆ", "detailed_explanation"],
-      ["Important Definitions", "ಮುಖ್ಯ ವ್ಯಾಖ್ಯಾನಗಳು", "important_definitions"],
-      ["Chapter Notes", "ಅಧ್ಯಾಯದ ಟಿಪ್ಪಣಿಗಳು", "chapter_notes"],
-      ["Keywords", "ಮುಖ್ಯ ಪದಗಳು", "important_keywords"],
-      ["Real-Life Examples", "ನೈಜ ಜೀವನದ ಉದಾಹರಣೆಗಳು", "real_life_examples"],
-      ["Revision Notes", "ಪುನರಾವರ್ತನಾ ಟಿಪ್ಪಣಿಗಳು", "revision_notes"],
-      ["Practice Exercises", "ಅಭ್ಯಾಸ ಪ್ರಶ್ನೆಗಳು", "practice_exercises"]
-    ];
-
-    sections.forEach(([enLabel, knLabel, key]) => {
-      const value = mat[key];
-
-      if (
-        value !== undefined &&
-        value !== null &&
-        value !== "" &&
-        !(Array.isArray(value) && value.length === 0)
-      ) {
-        html += `
-          <h5>${t(enLabel, knLabel)}</h5>
-          ${renderStudyValue(value)}
-        `;
+    sections.forEach(([en, kn, key]) => {
+      const rendered = renderStudyValue(mat[key]);
+      if (rendered) {
+        html += `<h5>${t(en, kn)}</h5>${rendered}`;
       }
     });
   });
 
   if (Array.isArray(c.formulas) && c.formulas.length) {
-    html += `
-      <h4>Formulas</h4>
-      ${renderStudyValue(c.formulas)}
-    `;
-  }
-
-  if (!summary && !topics.length) {
-    html += `<p>Revision content is not available yet.</p>`;
+    html += `<h4>Formulas</h4>${renderStudyValue(c.formulas)}`;
   }
 
   html += `
-      <div class="notice">
-        ${t(
-          "Content status: revision material supplied for this project. Textbook alignment and academic review are pending.",
-          "ವಿಷಯದ ಸ್ಥಿತಿ: ಯೋಜನೆಗಾಗಿ ಪುನರಾವರ್ತನಾ ಸಾಮಗ್ರಿ ಒದಗಿಸಲಾಗಿದೆ. ಪಠ್ಯಪುಸ್ತಕ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ."
-        )}
-      </div>
-
-      <div class="toolbar">
-        <button class="btn light"
-          onclick="toggleBookmark('${esc(id)}')">
-          🔖 ${t("Bookmark", "ಉಳಿಸಿ")}
-        </button>
-
-        <button class="btn dark"
-          onclick="markComplete('${esc(id)}')">
-          ✓ ${t("Mark completed", "ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಗುರುತಿಸಿ")}
-        </button>
-
-        <button class="btn light" onclick="backToSubjects()">
-          ← ${t("Back", "ಹಿಂದೆ")}
-        </button>
-      </div>
+    <div class="notice">
+      ${t(
+        "Content status: revision material supplied for this project. Textbook alignment and academic review are pending.",
+        "ವಿಷಯದ ಸ್ಥಿತಿ: ಯೋಜನೆಗಾಗಿ ಪುನರಾವರ್ತನಾ ಸಾಮಗ್ರಿ ಒದಗಿಸಲಾಗಿದೆ. ಪಠ್ಯಪುಸ್ತಕ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ಶೈಕ್ಷಣಿಕ ಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ."
+      )}
+    </div>
+    <div class="toolbar">
+      <button class="btn light" onclick="toggleBookmark('${esc(id)}')">
+        🔖 ${t("Bookmark", "ಉಳಿಸಿ")}
+      </button>
+      <button class="btn dark" onclick="markComplete('${esc(id)}')">
+        ✓ ${t("Mark completed", "ಪೂರ್ಣಗೊಂಡಿದೆ ಎಂದು ಗುರುತಿಸಿ")}
+      </button>
+      <button class="btn light" onclick="backToSubjects()">
+        ← ${t("Back", "ಹಿಂದೆ")}
+      </button>
+    </div>
     </div>
   `;
 
   $("studyFlow").innerHTML = html;
 }
+
 
 function backToSubjects(){renderStudySubjects()}
 const readStore=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('vp_'+k)||JSON.stringify(d))}catch{return d}},writeStore=(k,v)=>localStorage.setItem('vp_'+k,JSON.stringify(v));
